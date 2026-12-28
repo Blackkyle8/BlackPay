@@ -1,5 +1,6 @@
 import { one, rows, transaction, type Db } from '../db.ts'
 import { AppError, checkPassword, hashPassword, secret, sha256 } from '../util.ts'
+import { queueMail } from './mail.ts'
 import { assertPublicUrl } from './webhooks.ts'
 
 const SESSION_DAYS = 14
@@ -28,7 +29,7 @@ export async function openSession(db: Db, userId: string) {
 }
 
 export async function session(db: Db, token: string) {
-  return one(db, `select u.id as user_id, u.email, u.is_admin, s.csrf, x.id as seller_id, x.status as seller_status,
+  return one(db, `select u.id as user_id, u.email, u.is_admin, u.totp_enabled, s.csrf, x.id as seller_id, x.status as seller_status,
       x.name as seller_name, x.status_reason
     from sessions s join users u on u.id = s.user_id left join sellers x on x.owner_id = u.id
     where s.token_hash = $1 and s.expires_at > now()`, [sha256(token)])
@@ -95,15 +96,21 @@ export async function addEndpoint(db: Db, sellerId: string, url: string, check =
   return signing
 }
 
-/** A link that lets a buyer see their orders for one hour. */
-export async function portalLinks(db: Db, email: string) {
+/** Links that let a buyer see their orders for one hour, mailed to that address. */
+export async function portalLinks(db: Db, email: string, publicUrl: string) {
+  const address = email.trim().toLowerCase()
   const links: { seller: string; token: string }[] = []
-  for (const c of await rows(db, `select c.id, s.name from customers c join sellers s on s.id = c.seller_id
-      where c.email = $1 limit 20`, [email.trim().toLowerCase()])) {
-    const token = secret('portal')
-    await db.query(`update customers set portal_token_hash = $2, portal_expires_at = now() + interval '1 hour' where id = $1`, [c.id, sha256(token)])
-    links.push({ seller: c.name, token })
-  }
+  await transaction(db, async (tx) => {
+    for (const c of await rows(tx, `select c.id, s.name from customers c join sellers s on s.id = c.seller_id
+        where c.email = $1 limit 20`, [address])) {
+      const token = secret('portal')
+      await tx.query(`update customers set portal_token_hash = $2, portal_expires_at = now() + interval '1 hour' where id = $1`, [c.id, sha256(token)])
+      links.push({ seller: c.name, token })
+    }
+    if (links.length)
+      await queueMail(tx, address, '[BlackPay] 내 주문 링크',
+        `한 시간 동안 열 수 있어요.\n\n${links.map((l) => `${l.seller}: ${publicUrl}/portal/${l.token}`).join('\n')}\n`)
+  })
   return links
 }
 

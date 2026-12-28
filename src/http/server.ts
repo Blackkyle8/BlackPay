@@ -5,16 +5,17 @@ import { apiRoutes } from './api.ts'
 import { buyerRoutes } from './buyer.ts'
 import { dashboardRoutes } from './dashboard.ts'
 import { html, page } from './html.ts'
-import { htmlResponse, json, readBody, send, type Config, type Route } from './kit.ts'
+import { clientIp, htmlResponse, json, readBody, send, type Config, type Route } from './kit.ts'
 import { legalRoutes } from './legal.ts'
 
 const routes: Route[] = [...apiRoutes, ...buyerRoutes, ...dashboardRoutes, ...legalRoutes]
 
 export function server(ctx: Context, config: Config) {
   return createServer(async (req, res) => {
-    const url = new URL(req.url ?? '/', 'http://local')
+    let url = new URL('http://local/')
     const secure = config.publicUrl.startsWith('https')
     try {
+      try { url = new URL(req.url ?? '/', 'http://local') } catch { throw new AppError('bad_url', '주소를 확인해 주세요') }
       for (const [method, path, run] of routes) {
         const match = method === req.method && url.pathname.match(path)
         if (!match) continue
@@ -22,7 +23,7 @@ export function server(ctx: Context, config: Config) {
         return send(res, await run({
           ctx, config, method, url, params: match.slice(1), headers: req.headers, cookies,
           body: method === 'POST' ? await readBody(req) : '',
-          ip: req.socket.remoteAddress ?? '',
+          ip: clientIp(req.socket.remoteAddress ?? '', req.headers['x-forwarded-for'] as string | undefined, config.proxyHops ?? 0),
         }), secure)
       }
       throw new AppError('not_found', '없는 주소예요', 404)

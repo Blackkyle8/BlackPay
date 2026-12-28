@@ -11,7 +11,7 @@ DATABASE_URL=postgres://... PROVIDER=fake PUBLIC_URL=http://localhost:3000 npm s
 DATABASE_URL=postgres://... node --experimental-strip-types src/make-admin.ts 내메일   # 먼저 /signup 으로 가입
 ```
 `PROVIDER=stripe` 는 `STRIPE_SECRET_KEY`, `STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET` 이 필요하고 웹훅 주소는 `/webhooks/stripe`
-(`payment_intent.succeeded`, `charge.dispute.created`, `charge.dispute.closed`)다.
+(`payment_intent.succeeded`, `refund.created`, `refund.failed`, `charge.dispute.funds_withdrawn`, `charge.dispute.closed`)다.
 
 ## 화면과 API
 | 누구 | 주소 |

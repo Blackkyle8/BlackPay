@@ -1,6 +1,9 @@
 import * as accounts from '../core/accounts.ts'
 import { balance } from '../core/ledger.ts'
+import { queueMail } from '../core/mail.ts'
 import { decidePayout } from '../core/payouts.ts'
+import { reconcile } from '../core/reconcile.ts'
+import { checkTotp, newTotpSecret, open, seal } from '../core/security.ts'
 import { refund } from '../core/refunds.ts'
 import { setCancelled } from '../core/subscriptions.ts'
 import { one, rows } from '../db.ts'
@@ -27,6 +30,7 @@ const seller = (run: Handler) => signedIn(async (req, me, input) =>
   me.seller_status === 'approved' ? run(req, me, input) : redirect('/dashboard'))
 const admin = (run: Handler) => signedIn(async (req, me, input) => {
   if (!me.is_admin) throw new AppError('not_found', '없는 주소예요', 404)
+  if (!me.totp_enabled) return redirect('/dashboard/security')
   return run(req, me, input)
 })
 
@@ -36,8 +40,8 @@ const action = (me: Me, to: string, label: string, extra: Html | string = '') =>
 
 function view(req: Request, me: Me, title: string, body: Html) {
   const links = me.seller_status === 'approved'
-    ? [['/dashboard', '홈'], ['/dashboard/products', '상품'], ['/dashboard/orders', '주문'], ['/dashboard/subscriptions', '구독'], ['/dashboard/payouts', '정산'], ['/dashboard/developers', '개발']]
-    : [['/dashboard', '홈']]
+    ? [['/dashboard', '홈'], ['/dashboard/security', '보안'], ['/dashboard/products', '상품'], ['/dashboard/orders', '주문'], ['/dashboard/subscriptions', '구독'], ['/dashboard/payouts', '정산'], ['/dashboard/developers', '개발']]
+    : [['/dashboard', '홈'], ['/dashboard/security', '보안']]
   if (me.is_admin) links.push(['/admin', '운영'])
   const nav = html`<nav>${links.map(([to, label]) => html`<a href="${to}">${label}</a>`)}${action(me, '/logout', '로그아웃')}</nav>`
   return htmlResponse(page(title, body, { nav, test: req.ctx.provider.name === 'fake' }))
@@ -46,6 +50,7 @@ function view(req: Request, me: Me, title: string, body: Html) {
 const credentials = (title: string, to: string, other: Html) => page(title, html`<form method="post" action="${to}">
 <label for="email">메일</label><input id="email" name="email" type="email" required autocomplete="email">
 <label for="password">비밀번호 (10자 이상)</label><input id="password" name="password" type="password" required minlength="10">
+${to === '/login' ? html`<label for="code">인증 번호 (2차 인증을 켠 경우)</label><input id="code" name="code" inputmode="numeric" autocomplete="one-time-code">` : ''}
 <button>${title}</button></form><p>${other}</p>`)
 
 export const dashboardRoutes: Route[] = [
@@ -54,8 +59,11 @@ export const dashboardRoutes: Route[] = [
   ['GET', /^\/login$/, async () => htmlResponse(credentials('로그인하기', '/login', html`<a href="/signup">가입하기</a>`))],
   ['POST', /^\/(signup|login)$/, async (req) => {
     limit(`auth:${req.ip}`)
-    const { email = '', password = '' } = form(req)
+    const { email = '', password = '', code = '' } = form(req)
+    limit(`auth-mail:${email.trim().toLowerCase()}`)
     const userId = await (req.params[0] === 'signup' ? accounts.signUp : accounts.signIn)(req.ctx.db, email, password)
+    const user = (await one(req.ctx.db, 'select totp_enabled from users where id = $1', [userId]))!
+    if (user.totp_enabled) await checkTotp(req.ctx.db, userId, code)
     return redirect('/dashboard', cookie(req, await accounts.openSession(req.ctx.db, userId), 14 * 86_400))
   }],
   ['POST', /^\/logout$/, signedIn(async (req) => {
@@ -79,6 +87,44 @@ export const dashboardRoutes: Route[] = [
   ['POST', /^\/dashboard\/apply$/, signedIn(async (req, me, input) => {
     await accounts.applySeller(req.ctx.db, me.user_id, { name: input.name ?? '', website: input.website ?? '', description: input.description ?? '' })
     return redirect('/dashboard')
+  })],
+  ['GET', /^\/dashboard\/security$/, signedIn(async (req, me) => {
+    if (me.totp_enabled) return view(req, me, '보안', html`<p>2차 인증이 켜져 있어요.</p>`)
+    let { totp_secret: key } = (await one(req.ctx.db, 'select totp_secret from users where id = $1', [me.user_id]))!
+    if (!key) {
+      key = newTotpSecret()
+      await req.ctx.db.query('update users set totp_secret = $2 where id = $1', [me.user_id, key])
+    }
+    return view(req, me, '보안', html`<p>인증 앱에 아래 키를 직접 추가한 뒤, 보이는 6자리를 넣어 주세요.</p>
+<section><code>${key}</code></section>
+<p class="sub"><a href="otpauth://totp/BlackPay:${encodeURIComponent(me.email)}?secret=${key}&issuer=BlackPay">이 기기의 인증 앱으로 열기</a></p>
+<form method="post">${csrf(me)}<label for="code">인증 번호</label><input id="code" name="code" inputmode="numeric" required><button>2차 인증 켜기</button></form>`)
+  })],
+  ['POST', /^\/dashboard\/security$/, signedIn(async (req, me, input) => {
+    limit(`totp:${me.user_id}`)
+    await checkTotp(req.ctx.db, me.user_id, input.code ?? '')
+    await req.ctx.db.query('update users set totp_enabled = true where id = $1', [me.user_id])
+    await queueMail(req.ctx.db, me.email, '[BlackPay] 2차 인증이 켜졌어요', '직접 켜지 않았다면 바로 알려 주세요.\n')
+    return redirect('/dashboard/security')
+  })],
+  ['POST', /^\/dashboard\/payouts\/account$/, seller(async (req, me, input) => {
+    if (!me.totp_enabled) throw new AppError('totp_required', '정산 계좌를 바꾸려면 2차 인증을 먼저 켜 주세요', 403)
+    limit(`totp:${me.user_id}`)
+    await checkTotp(req.ctx.db, me.user_id, input.code ?? '')
+    const account = { holder: input.holder?.trim(), bank: input.bank?.trim(), number: input.number?.trim() }
+    if (!account.holder || !account.bank || !account.number) throw new AppError('missing', '예금주, 은행, 계좌번호를 모두 적어 주세요')
+    await req.ctx.db.query('update sellers set payout_account = $2, payout_account_changed_at = $3 where id = $1',
+      [me.seller_id, seal(JSON.stringify(account), req.config.payoutKey), req.ctx.now()])
+    // A payout still waiting was made for the old account; its money goes back and waits.
+    for (const p of await rows(req.ctx.db, `select id from payouts where seller_id = $1 and status = 'pending'`, [me.seller_id]))
+      await decidePayout(req.ctx, p.id, false, '정산 계좌가 바뀌어 취소했어요', me.user_id)
+    await req.ctx.db.query(`insert into audit_log (actor, action, target) values ($1,'payout_account_changed',$2)`, [me.user_id, me.seller_id])
+    await queueMail(req.ctx.db, me.email, '[BlackPay] 정산 계좌가 바뀌었어요', '직접 바꾸지 않았다면 바로 알려 주세요. 3일 동안은 새 계좌로 정산하지 않아요.\n')
+    return redirect('/dashboard/payouts')
+  })],
+  ['POST', /^\/admin\/reconcile$/, admin(async (req, me) => {
+    const issues = await reconcile(req.ctx)
+    return view(req, me, '대조 결과', issues.length ? html`<ul>${issues.map((i) => html`<li>${i}</li>`)}</ul>` : html`<p>최근 30일 주문과 원장에서 어긋난 것이 없어요.</p>`)
   })],
   ['GET', /^\/dashboard\/products$/, seller(async (req, me) => {
     const products = await accounts.listProducts(req.ctx.db, me.seller_id)
@@ -118,7 +164,14 @@ ${s.status === 'active' || s.status === 'past_due' ? action(me, `/dashboard/subs
   ['GET', /^\/dashboard\/payouts$/, seller(async (req, me) => {
     const payouts = await rows(req.ctx.db, 'select * from payouts where seller_id = $1 order by created_at desc limit 50', [me.seller_id])
     const names: Record<string, string> = { pending: '보내는 중', paid: '지급 완료', failed: '지급 실패' }
+    const { payout_account: saved } = (await one(req.ctx.db, 'select payout_account from sellers where id = $1', [me.seller_id]))!
+    const account = saved ? JSON.parse(open(saved, req.config.payoutKey)) : undefined
     return view(req, me, '정산', html`<p class="sub">매달 14일과 28일에 $50 이상이면 정산해요.</p>
+<section><p>${account ? html`${account.bank} · ${account.holder} · 끝자리 ${account.number.slice(-4)}` : '정산 계좌를 등록해야 정산해요.'}</p></section>
+${me.totp_enabled ? html`<form method="post" action="/dashboard/payouts/account">${csrf(me)}<label for="holder">예금주</label><input id="holder" name="holder" required>
+<label for="bank">은행</label><input id="bank" name="bank" required><label for="number">계좌번호</label><input id="number" name="number" required>
+<label for="code">인증 번호</label><input id="code" name="code" inputmode="numeric" required><button>계좌 저장하기</button></form>`
+      : html`<p><a href="/dashboard/security">2차 인증을 켜면 계좌를 등록할 수 있어요</a></p>`}
 <ul>${payouts.map((p) => html`<li>${day(p.created_at)} · ${dollars(p.amount_cents)} · ${names[p.status]}<p class="sub">${p.reference}</p></li>`)}</ul>`)
   })],
   ['GET', /^\/dashboard\/developers$/, seller(async (req, me) => developers(req, me, html``))],
@@ -151,9 +204,11 @@ ${s.status === 'active' || s.status === 'past_due' ? action(me, `/dashboard/subs
 ${action(me, `/admin/sellers/${s.id}`, '승인하기', html`<input type="hidden" name="status" value="approved">`)}
 ${action(me, `/admin/sellers/${s.id}`, s.status === 'approved' ? '정지하기' : '거절하기', html`<input type="hidden" name="status" value="${s.status === 'approved' ? 'suspended' : 'rejected'}"><label>사유<input name="reason" required></label>`)}</li>`)}</ul>
 <h2>보낼 정산</h2><ul>${payouts.map((p) => html`<li>${p.name} · ${dollars(p.amount_cents)}
+<p class="sub">${p.account ? Object.values(JSON.parse(open(p.account, req.config.payoutKey))).join(' · ') : ''}</p>
 ${action(me, `/admin/payouts/${p.id}`, '보냄으로 표시하기', html`<input type="hidden" name="result" value="paid"><label>송금 번호<input name="reference" required></label>`)}
 ${action(me, `/admin/payouts/${p.id}`, '실패로 표시하기', html`<input type="hidden" name="result" value="failed"><label>사유<input name="reference" required></label>`)}</li>`)}</ul>
 <h2>열린 분쟁</h2><ul>${disputes.map((d) => html`<li>${d.name} · ${dollars(d.amount_cents)} · <code>${d.id}</code></li>`)}</ul>
+${action(me, '/admin/reconcile', '결제사와 대조하기')}
 <h2>원장 합계</h2><ul>${totals.map((t) => html`<li>${t.account} ${dollars(t.total)}</li>`)}</ul>`)
   })],
   ['POST', /^\/admin\/sellers\/([\w-]+)$/, admin(async (req, me, input) => {
