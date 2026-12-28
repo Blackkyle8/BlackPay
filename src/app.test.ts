@@ -22,7 +22,7 @@ import { reportTax } from './core/tax.ts'
 import { addPeriod } from './core/period.ts'
 import { noticeRenewals, renewDue } from './core/subscriptions.ts'
 import { assertPublicUrl, deliver, sign } from './core/webhooks.ts'
-import { connect, one, rows } from './db.ts'
+import { claimSchema, connect, one, rows } from './db.ts'
 import { clientIp } from './http/kit.ts'
 import { server } from './http/server.ts'
 import { migrate } from './migrate.ts'
@@ -929,4 +929,20 @@ test('pause waits for a charge under way, a limited code counts trials, and a re
   const again = await createCheckout(ctx, sellerId, { priceId: trial.priceId })
   assert.equal((await startPayment(ctx, again.id, { email: 'a@example.com', country: 'KR' })).total, 2200)
   assert.ok(productId)
+})
+
+test('a shared database keeps us in our schema even when the address says otherwise', async () => {
+  const url = new URL(process.env.DATABASE_URL!)
+  url.searchParams.set('options', '-c search_path=public')
+  const database = (await one(db, 'select current_database() as name'))!.name
+  const own = connect(url.toString(), { schema: 'shared_check', database })
+  try {
+    await claimSchema(own, { schema: 'shared_check', database })
+    // Several connections at once: every one of them has to be in our schema.
+    const seen = await Promise.all([1, 2, 3, 4].map(() => one(own, 'select current_schema() as name, pg_sleep(0.05)')))
+    assert.deepEqual(seen.map((r) => r!.name), Array(4).fill('shared_check'))
+  } finally {
+    await own.end()
+    await db.query('drop schema if exists shared_check')
+  }
 })

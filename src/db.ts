@@ -26,11 +26,18 @@ export function connect(url: string, shared?: Shared): Db {
     // out, so sslmode=require means what it means to libpq: encrypted, not verified.
     // Before real money moves this needs a certificate we can check.
     if (parsed.searchParams.get('sslmode') === 'require') parsed.searchParams.set('uselibpqcompat', 'true')
+    // Options in the address would replace ours.
+    parsed.searchParams.delete('options')
     url = parsed.toString()
   }
   // Set when the connection is made, so no query can run before it. Only our schema:
   // nothing of another service can be read or written by an unqualified name.
   const pool = new pg.Pool({ connectionString: url, max: 5, ...(shared ? { options: `-c search_path=${shared.schema}` } : {}) })
+  // The platform's database can drop that startup option, so say it again on every new
+  // connection. It is queued ahead of whatever the connection is handed out for.
+  if (shared) pool.on('connect', (client) => {
+    client.query(`set search_path to "${shared.schema}"`).catch((error) => console.error('search path not set', error.message))
+  })
   // An idle connection the database closed must not take the server down; the next query reconnects.
   pool.on('error', (error) => console.error('database connection lost', error.message))
   return pool
