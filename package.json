@@ -2,6 +2,21 @@
   "name": "blackpay",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.12" },
-  "scripts": { "test": "node --test --experimental-strip-types src/*.test.ts" }
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "test": "bash scripts/test.sh",
+    "start": "node --experimental-strip-types src/main.ts",
+    "migrate": "node --experimental-strip-types src/migrate.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "typescript": "^5.9.3"
+  }
 }
