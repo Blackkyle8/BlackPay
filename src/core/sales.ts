@@ -78,11 +78,13 @@ export async function startPayment(ctx: Context, checkoutId: string, input: Buye
   let attempt = saved.attempt
   if (saved.paymentId) {
     const old = await ctx.provider.getPayment(saved.paymentId)
-    if (saved.same && old.status !== 'failed') return answer(old)
+    // The provider's record must say what the buyer was just shown.
+    if (saved.same && old.status !== 'failed' && old.amountCents === saved.total
+      && old.metadata.email === email && old.metadata.country === country) return answer(old)
     if (old.status === 'succeeded' || old.status === 'processing')
       throw new AppError('already_paid', '앞서 시작한 결제가 처리되고 있어요', 409)
     await ctx.provider.cancelPayment(saved.paymentId).catch((error) => console.error('cancel failed', saved.paymentId, error))
-    if (saved.same) attempt += 1
+    if (saved.same) attempt += 1 // A new key, or the provider returns the old payment again.
     await ctx.db.query('update checkouts set provider_payment_id = null, payment_attempt = $2 where id = $1', [c.id, attempt])
   }
   const payment = await ctx.provider.createPayment({
@@ -173,10 +175,10 @@ export async function completePayment(ctx: Context, paymentId: string) {
       const anchor = start.getUTCDate()
       const subscription = (await one(tx, `insert into subscriptions
           (seller_id, customer_id, price_id, status, current_period_start, current_period_end, billing_anchor_day, custom,
-           provider_customer_id, provider_method_id)
-        values ($1,$2,$3,'active',$4,$5,$6,$7,$8,$9) returning id, status, current_period_end`,
+           provider_customer_id, provider_method_id, country, postal, region)
+        values ($1,$2,$3,'active',$4,$5,$6,$7,$8,$9,$10,$11,$12) returning id, status, current_period_end`,
         [checkout.seller_id, customer.id, checkout.price_id, start, addPeriod(start, checkout.interval, anchor), anchor,
-          checkout.custom, payment.customerId ?? null, payment.methodId ?? null]))!
+          checkout.custom, payment.customerId ?? null, payment.methodId ?? null, m.country, checkout.postal, checkout.region]))!
       subscriptionId = subscription.id
       await enqueue(tx, checkout.seller_id, 'subscription_created', { ...subscription, custom: checkout.custom })
     }

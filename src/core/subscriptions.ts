@@ -13,16 +13,23 @@ const DAY = 86_400_000
 /** Charges what is due. Each subscription is claimed first, so two workers never charge it twice. */
 export async function renewDue(ctx: Context) {
   const now = ctx.now()
-  const ended = await rows(ctx.db, `update subscriptions set status = 'expired'
-    where status = 'cancelled' and current_period_end <= $1 returning id, seller_id, status`, [now])
+  // Not while a charge is still being settled: it may yet pay for the next period.
+  const ended = await rows(ctx.db, `update subscriptions s set status = 'expired'
+    where s.status = 'cancelled' and s.current_period_end <= $1
+      and not exists (select 1 from invoices i where i.subscription_id = s.id and i.status = 'open' and i.attempted_at is not null)
+    returning id, seller_id, status`, [now])
   for (const s of ended) await enqueue(ctx.db, s.seller_id, 'subscription_expired', s)
   await settleStragglers(ctx)
   // After a long stop (seller suspended, server down) the missed periods are not billed.
-  await ctx.db.query(`update subscriptions s set current_period_end = $1::timestamptz,
+  // Ten days is past the last card retry.
+  const moved = await rows(ctx.db, `update subscriptions s set current_period_end = $1::timestamptz, attempts = 0,
       billing_anchor_day = extract(day from $1::timestamptz at time zone 'UTC')
-    from sellers x where x.id = s.seller_id and x.status = 'approved' and s.status = 'active' and s.attempts = 0
-      and s.current_period_end < $1::timestamptz - interval '7 days'
-      and not exists (select 1 from invoices i where i.subscription_id = s.id and i.period_start = s.current_period_end)`, [now])
+    from sellers x where x.id = s.seller_id and x.status = 'approved' and s.status in ('active','past_due')
+      and s.current_period_end < $1::timestamptz - interval '10 days'
+      and not exists (select 1 from invoices i where i.subscription_id = s.id and i.status = 'open' and i.attempted_at is not null)
+    returning s.id`, [now])
+  if (moved.length) await ctx.db.query(`update invoices set status = 'failed' where status = 'open' and attempted_at is null
+    and subscription_id = any($1::uuid[])`, [moved.map((m) => m.id)])
   const due = await rows(ctx.db, `update subscriptions set next_attempt_at = $1::timestamptz + interval '1 hour'
     where id in (select s.id from subscriptions s join sellers x on x.id = s.seller_id
       where s.status in ('active','past_due') and x.status = 'approved' and s.current_period_end <= $1
@@ -58,8 +65,8 @@ async function settleStragglers(ctx: Context) {
 }
 
 async function renewOne(ctx: Context, s: Record<string, any>) {
-  const info = (await one(ctx.db, `select p.amount_cents, c.email, c.country, c.postal, c.region
-    from prices p, customers c where p.id = $1 and c.id = $2`, [s.price_id, s.customer_id]))!
+  const info = (await one(ctx.db, `select p.amount_cents, c.email from prices p, customers c where p.id = $1 and c.id = $2`,
+    [s.price_id, s.customer_id]))!
   await ctx.db.query(`insert into invoices (subscription_id, period_start) values ($1,$2) on conflict do nothing`, [s.id, s.current_period_end])
   const invoice = (await one(ctx.db, 'select * from invoices where subscription_id = $1 and period_start = $2', [s.id, s.current_period_end]))!
   if (invoice.status === 'paid') return
@@ -71,7 +78,7 @@ async function renewOne(ctx: Context, s: Record<string, any>) {
     // Saved before charging, so a retry sends the very same request.
     let { tax_cents: tax, tax_calculation: calculation } = invoice
     if (!calculation) {
-      const made = await ctx.provider.tax(info.amount_cents, { country: info.country, postal: info.postal ?? undefined, region: info.region ?? undefined })
+      const made = await ctx.provider.tax(info.amount_cents, { country: s.country, postal: s.postal ?? undefined, region: s.region ?? undefined })
       tax = made.amount
       calculation = made.calculationId
     }

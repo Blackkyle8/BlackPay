@@ -40,19 +40,21 @@ before(async () => {
   await db.query('drop schema public cascade; create schema public')
   await migrate(db)
   await migrate(db)
-  app = server(ctx, { publicUrl: 'http://local.test', payoutKey: 'ab'.repeat(32) })
+  app = server(ctx, { publicUrl: 'http://local.test', payoutKey: 'ab'.repeat(32), proxyHops: 1 })
   await new Promise<void>((done) => app.listen(0, done))
   base = `http://127.0.0.1:${(app.address() as AddressInfo).port}`
 })
 after(async () => { app.close(); await db.end() })
 
 /** A tiny browser: keeps the session cookie and fills in the CSRF token. */
+let browsers = 0
 function browser() {
+  const address = `192.0.2.${++browsers % 250}-${browsers}`
   let cookie = ''
   let token = ''
   const go = async (path: string, fields?: Record<string, string>) => {
     const response = await fetch(base + path, {
-      method: fields ? 'POST' : 'GET', redirect: 'manual', headers: { cookie },
+      method: fields ? 'POST' : 'GET', redirect: 'manual', headers: { cookie, 'x-forwarded-for': address },
       body: fields ? new URLSearchParams({ csrf: token, ...fields }) : undefined,
     })
     cookie = response.headers.get('set-cookie')?.split(';')[0] ?? cookie
@@ -355,9 +357,9 @@ test('a buyer changes the card and the failed renewal runs again', async () => {
   provider.decline = false
   const go = browser()
   const link = (await go('/portal', { email: 'card@example.com' })).text.match(/\/portal\/portal_[\w-]+/)![0]
-  const setup = (await go(`${link}/card`)).text.match(/name="setup" value="([^"]+)"/)![1]
-  assert.equal((await go(`${link}/card`, { setup: 'fake_seti_999' })).status, 400)
-  assert.equal((await go(`${link}/card`, { setup })).status, 303)
+  const setup = (await go(`${link}/subscriptions/${order.subscription_id}/card`)).text.match(/name="setup" value="([^"]+)"/)![1]
+  assert.equal((await go(`${link}/subscriptions/${order.subscription_id}/card`, { setup: 'fake_seti_999' })).status, 400)
+  assert.equal((await go(`${link}/subscriptions/${order.subscription_id}/card`, { setup })).status, 303)
   await renewDue(ctx)
   assert.equal((await one(db, 'select status from subscriptions where id = $1', [order.subscription_id]))!.status, 'active')
 })
@@ -520,4 +522,87 @@ test('Stripe inquiries are ignored; only withdrawn funds open a dispute', () => 
   assert.equal(parse('charge.dispute.created', 'warning_needs_response'), 'ignored')
   assert.equal(parse('charge.dispute.closed', 'warning_closed'), 'ignored')
   assert.equal(parse('charge.dispute.funds_withdrawn', 'needs_response'), 'dispute.opened')
+})
+
+test('a changed bank account marks a waiting payout instead of returning its money', async () => {
+  forward(200)
+  await db.query(`update payouts set status = 'failed' where status = 'pending'`)
+  await db.query('update sellers set payout_account_changed_at = $2 where id = $1', [sellerId, new Date(clock.getTime() - 10 * DAY)])
+  await buy(await product('정산', 90000), 'payout@example.com')
+  forward(40)
+  const [payout] = await buildPayouts(ctx)
+  assert.ok(payout)
+  await db.query('update users set totp_last_step = 0')
+  const { totp_secret: key } = (await one(db, `select totp_secret from users where email = 'seller@example.com'`))!
+  const code = () => totpCode(key, Math.floor(Date.now() / 30_000))
+  const seller = browser()
+  await seller('/login', { email: 'seller@example.com', password: 'a long password', code: totpCode(key, Math.floor(Date.now() / 30_000) - 1) })
+  await seller('/dashboard/payouts')
+  assert.equal((await seller('/dashboard/payouts/account', { holder: 'Lee', bank: 'B', number: '999', code: code() })).status, 303)
+  assert.deepEqual(await one(db, 'select status, account_changed from payouts where id = $1', [payout.id]), { status: 'pending', account_changed: true })
+})
+
+test('changing one card leaves the other subscriptions of that address alone', async () => {
+  const mine = await buy(await product('내 것', 1000, 'month'), 'victim@example.com')
+  const theirs = await buy(await product('남의 것', 1100, 'month'), 'victim@example.com')
+  const method = async (id: string) => (await one(db, 'select provider_method_id as m from subscriptions where id = $1', [id]))!.m
+  const before_ = await method(theirs.subscription_id)
+  const go = browser()
+  const link = (await go('/portal', { email: 'victim@example.com' })).text.match(/\/portal\/portal_[\w-]+/)![0]
+  const path = `${link}/subscriptions/${mine.subscription_id}/card`
+  const setup = (await go(path)).text.match(/name="setup" value="([^"]+)"/)![1]
+  assert.equal((await go(path, { setup })).status, 303)
+  assert.equal(await method(mine.subscription_id), 'fake_card_new')
+  assert.equal(await method(theirs.subscription_id), before_)
+})
+
+test('cancelling while a renewal is processing keeps what was paid for', async () => {
+  const order = await buy(await product('처리중', 1000, 'month'), 'slow@example.com')
+  forward(32)
+  const real = provider.chargeSaved.bind(provider)
+  let pending = ''
+  provider.chargeSaved = async (input) => {
+    const made = await real(input)
+    if (input.metadata.subtotal === '1000' && !pending) { pending = made.paymentId; made.status = 'processing' }
+    return made
+  }
+  await renewDue(ctx)
+  provider.chargeSaved = real
+  const mine = () => one(db, 'select status, current_period_end from subscriptions where id = $1', [order.subscription_id])
+  await db.query(`update subscriptions set status = 'cancelled' where id = $1`, [order.subscription_id])
+  forward(1)
+  await renewDue(ctx)
+  assert.equal((await mine())!.status, 'cancelled')
+  provider.succeed(pending)
+  await renewDue(ctx)
+  const after_ = (await mine())!
+  assert.equal(after_.status, 'cancelled')
+  assert.ok(after_.current_period_end > clock)
+})
+
+test('a payment that no longer matches the page is replaced', async () => {
+  const made = await call('/v1/checkouts', { price_id: await product('대조', 1000) })
+  const buyer = { email: 'match@example.com', country: 'KR' }
+  const first = await startPayment(ctx, made.body.id, buyer)
+  provider.payments.get(first.payment.paymentId)!.amountCents = 1
+  const second = await startPayment(ctx, made.body.id, buyer)
+  assert.equal(second.payment.amountCents, second.total)
+})
+
+test('a refund that failed before it was reported is never booked', async () => {
+  const order = await buy(await product('선실패', 1000), 'early@example.com')
+  await handleProviderEvent(ctx, { id: 'evt_e1', type: 'refund.failed', refundId: 're_early' })
+  await handleProviderEvent(ctx, { id: 'evt_e2', type: 'refund.created', refundId: 're_early', paymentId: order.provider_payment_id, amountCents: 1100 })
+  assert.equal((await one(db, 'select refunded_cents from orders where id = $1', [order.id]))!.refunded_cents, 0)
+})
+
+test('a past due subscription is billed once after a long stop', async () => {
+  const order = await buy(await product('연체', 1000, 'month'), 'overdue@example.com')
+  forward(32)
+  provider.decline = true
+  await renewDue(ctx)
+  provider.decline = false
+  forward(90)
+  for (let i = 0; i < 4; i++) await renewDue(ctx)
+  assert.equal((await rows(db, 'select 1 from orders where subscription_id = $1', [order.subscription_id])).length, 2)
 })

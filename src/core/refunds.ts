@@ -91,7 +91,8 @@ export async function providerRefund(ctx: Context, tx: Tx, input: { refundId: st
     if (await isDuplicate(tx, input.paymentId)) return
     throw new AppError('unknown_payment', 'no order for this payment yet', 409)
   }
-  if (await one(tx, 'select 1 from refunds where provider_refund_id = $1', [input.refundId])) return
+  if (await one(tx, `select 1 from refunds where provider_refund_id = $1
+    union all select 1 from failed_refunds where provider_refund_id = $1`, [input.refundId])) return
   const ours = input.reference ? await one(tx, 'select * from refunds where id::text = $1 and order_id = $2', [input.reference, order.id]) : undefined
   if (ours) {
     if (ours.status === 'pending') await bookRefund(ctx, tx, order, ours, input.refundId)
@@ -107,7 +108,11 @@ export async function providerRefund(ctx: Context, tx: Tx, input: { refundId: st
 /** The provider could not return the money after all: undo the booking. */
 export async function failedRefund(ctx: Context, tx: Tx, input: { refundId: string; reference?: string }) {
   const found = await one(tx, 'select * from refunds where provider_refund_id = $1 or id::text = $2', [input.refundId, input.reference ?? ''])
-  if (!found) return
+  if (!found) {
+    // It can arrive before the refund itself; remembered so it is never booked.
+    await tx.query('insert into failed_refunds (provider_refund_id) values ($1) on conflict do nothing', [input.refundId])
+    return
+  }
   const order = (await one(tx, 'select * from orders where id = $1 for update', [found.order_id]))!
   const row = (await one(tx, 'select * from refunds where id = $1', [found.id]))!
   if (row.status === 'failed') return

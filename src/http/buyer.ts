@@ -28,21 +28,23 @@ async function portalCustomer(req: Request) {
   return customer
 }
 
-/** The provider's customer behind the buyer's newest live subscription. */
-async function cardOf(req: Request, customer: Record<string, any>): Promise<string | undefined> {
-  return (await one(req.ctx.db, `select provider_customer_id from subscriptions where customer_id = $1
-    and status <> 'expired' and provider_customer_id is not null order by created_at desc limit 1`, [customer.id]))?.provider_customer_id
+/** The one live subscription named in the address, if it is this buyer's. */
+async function cardSubscription(req: Request) {
+  const customer = await portalCustomer(req)
+  const s = await one(req.ctx.db, `select id, provider_customer_id from subscriptions where id::text = $1 and customer_id = $2
+    and status <> 'expired' and provider_customer_id is not null`, [req.params[1], customer.id])
+  if (!s) throw new AppError('no_card', '카드를 바꿀 수 있는 구독을 찾지 못했어요', 404)
+  return s
 }
 
-async function saveCard(req: Request, customer: Record<string, any>, setupId: string) {
+// Only this subscription: another one under the same address may belong to someone else's card.
+async function saveCard(req: Request, s: Record<string, any>, setupId: string) {
   const setup = await req.ctx.provider.getSetup(setupId)
-  const card = await cardOf(req, customer)
-  if (!setup.succeeded || !card || setup.customerId !== card || !setup.methodId)
+  if (!setup.succeeded || setup.customerId !== s.provider_customer_id || !setup.methodId)
     throw new AppError('card_failed', '카드를 저장하지 못했어요. 다시 해 주세요')
-  await req.ctx.db.query('update subscriptions set provider_customer_id = $2, provider_method_id = $3 where customer_id = $1',
-    [customer.id, card, setup.methodId])
   // A failed renewal is tried again with the new card at the next run.
-  await req.ctx.db.query(`update subscriptions set next_attempt_at = null where customer_id = $1 and status = 'past_due'`, [customer.id])
+  await req.ctx.db.query(`update subscriptions set provider_method_id = $2,
+    next_attempt_at = case when status = 'past_due' then null else next_attempt_at end where id = $1`, [s.id, setup.methodId])
   return redirect(`/portal/${req.params[0]}`)
 }
 
@@ -120,21 +122,20 @@ ${c.success_url ? html`<p><a href="${c.success_url}">판매자 페이지로 돌�
     return htmlResponse(page('메일을 확인해 주세요', html`<p>결제한 주문이 있으면 링크를 보냈어요.</p>
 ${test(req) && links.length ? html`<ul>${links.map((l) => html`<li><a href="/portal/${l.token}">${l.seller} 주문 보기</a></li>`)}</ul>` : ''}`, { test: test(req) }))
   }],
-  ['GET', /^\/portal\/([\w-]+)\/card$/, async (req) => {
-    const customer = await portalCustomer(req)
-    const card = await cardOf(req, customer)
-    if (!card) throw new AppError('no_card', '저장된 카드가 없어요', 404)
-    const setup = await req.ctx.provider.createSetup(card)
+  ['GET', /^\/portal\/([\w-]+)\/subscriptions\/([\w-]+)\/card$/, async (req) => {
+    const s = await cardSubscription(req)
+    const path = `/portal/${req.params[0]}/subscriptions/${s.id}/card`
+    const setup = await req.ctx.provider.createSetup(s.provider_customer_id)
     if (test(req)) {
-      return htmlResponse(page('카드 바꾸기', html`<form method="post" action="/portal/${req.params[0]}/card">
+      return htmlResponse(page('카드 바꾸기', html`<form method="post" action="${path}">
 <input type="hidden" name="setup" value="${setup.setupId}"><button>시험 카드로 바꾸기</button></form>`, { test: true }))
     }
-    const config = JSON.stringify({ key: req.config.stripePublishableKey, secret: setup.clientSecret, returnUrl: `${req.config.publicUrl}/portal/${req.params[0]}/card/done` }).replace(/</g, '\\u003c')
+    const config = JSON.stringify({ key: req.config.stripePublishableKey, secret: setup.clientSecret, returnUrl: `${req.config.publicUrl}${path}/done` }).replace(/</g, '\\u003c')
     return htmlResponse(page('카드 바꾸기', html`<form id="pay"><div id="card"></div><p id="error" role="alert"></p><button>카드 저장하기</button></form>`,
       { script: stripeScript(config, 'confirmSetup') }))
   }],
-  ['POST', /^\/portal\/([\w-]+)\/card$/, async (req) => saveCard(req, await portalCustomer(req), form(req).setup ?? '')],
-  ['GET', /^\/portal\/([\w-]+)\/card\/done$/, async (req) => saveCard(req, await portalCustomer(req), req.url.searchParams.get('setup_intent') ?? '')],
+  ['POST', /^\/portal\/([\w-]+)\/subscriptions\/([\w-]+)\/card$/, async (req) => saveCard(req, await cardSubscription(req), form(req).setup ?? '')],
+  ['GET', /^\/portal\/([\w-]+)\/subscriptions\/([\w-]+)\/card\/done$/, async (req) => saveCard(req, await cardSubscription(req), req.url.searchParams.get('setup_intent') ?? '')],
   ['GET', /^\/portal\/([\w-]+)$/, async (req) => {
     const customer = await accounts.customerForToken(req.ctx.db, req.params[0])
     if (!customer) throw new AppError('expired_link', '링크가 만료됐어요. 다시 받아 주세요', 410)
@@ -142,11 +143,11 @@ ${test(req) && links.length ? html`<ul>${links.map((l) => html`<li><a href="/por
     const subs = await rows(req.ctx.db, `select s.*, pr.name, p.amount_cents, p.interval from subscriptions s
       join prices p on p.id = s.price_id join products pr on pr.id = p.product_id where s.customer_id = $1 order by s.created_at desc limit 50`, [customer.id])
     return htmlResponse(page(`${customer.seller_name} 주문`, html`
-${subs.some((s) => s.status !== 'expired' && s.provider_customer_id) ? html`<p><a href="/portal/${req.params[0]}/card">카드 바꾸기</a></p>` : ''}
 <h2>구독</h2>${subs.length ? html`<ul>${subs.map((s) => html`<li><strong>${s.name}</strong> ${every(s.interval)} ${dollars(s.amount_cents)}
 <p class="sub">${s.status === 'cancelled' ? '해지했어요. 이용 종료일' : s.status === 'expired' ? '끝난 구독이에요' : '다음 결제일'} ${s.status === 'expired' ? '' : s.current_period_end.toISOString().slice(0, 10)}</p>
 ${s.status === 'expired' ? '' : html`<form method="post" action="/portal/${req.params[0]}/subscriptions/${s.id}/${s.status === 'cancelled' ? 'resume' : 'cancel'}">
-<button>${s.status === 'cancelled' ? '계속 구독하기' : '구독 해지하기'}</button></form>`}</li>`)}</ul>` : html`<p class="sub">구독이 없어요.</p>`}
+<button>${s.status === 'cancelled' ? '계속 구독하기' : '구독 해지하기'}</button></form>
+<p><a href="/portal/${req.params[0]}/subscriptions/${s.id}/card">카드 바꾸기</a></p>`}</li>`)}</ul>` : html`<p class="sub">구독이 없어요.</p>`}
 <h2>결제 내역</h2><ul>${orders.map((o) => html`<li>${o.created_at.toISOString().slice(0, 10)} · ${dollars(o.total_cents)}
 ${o.refunded_cents ? html` · 환불 ${dollars(o.refunded_cents)}` : ''}<p class="sub">라이선스 키 <code>${o.license_key}</code></p></li>`)}</ul>`))
   }],

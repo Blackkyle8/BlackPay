@@ -115,9 +115,8 @@ export const dashboardRoutes: Route[] = [
     if (!account.holder || !account.bank || !account.number) throw new AppError('missing', '예금주, 은행, 계좌번호를 모두 적어 주세요')
     await req.ctx.db.query('update sellers set payout_account = $2, payout_account_changed_at = $3 where id = $1',
       [me.seller_id, seal(JSON.stringify(account), req.config.payoutKey), req.ctx.now()])
-    // A payout still waiting was made for the old account; its money goes back and waits.
-    for (const p of await rows(req.ctx.db, `select id from payouts where seller_id = $1 and status = 'pending'`, [me.seller_id]))
-      await decidePayout(req.ctx, p.id, false, '정산 계좌가 바뀌어 취소했어요', me.user_id)
+    // Not cancelled here: the money for a waiting payout may already be on its way.
+    await req.ctx.db.query(`update payouts set account_changed = true where seller_id = $1 and status = 'pending'`, [me.seller_id])
     await req.ctx.db.query(`insert into audit_log (actor, action, target) values ($1,'payout_account_changed',$2)`, [me.user_id, me.seller_id])
     await queueMail(req.ctx.db, me.email, '[BlackPay] 정산 계좌가 바뀌었어요', '직접 바꾸지 않았다면 바로 알려 주세요. 3일 동안은 새 계좌로 정산하지 않아요.\n')
     return redirect('/dashboard/payouts')
@@ -204,6 +203,7 @@ ${me.totp_enabled ? html`<form method="post" action="/dashboard/payouts/account"
 ${action(me, `/admin/sellers/${s.id}`, '승인하기', html`<input type="hidden" name="status" value="approved">`)}
 ${action(me, `/admin/sellers/${s.id}`, s.status === 'approved' ? '정지하기' : '거절하기', html`<input type="hidden" name="status" value="${s.status === 'approved' ? 'suspended' : 'rejected'}"><label>사유<input name="reason" required></label>`)}</li>`)}</ul>
 <h2>보낼 정산</h2><ul>${payouts.map((p) => html`<li>${p.name} · ${dollars(p.amount_cents)}
+${p.account_changed ? html`<p><strong>만든 뒤에 계좌가 바뀌었어요. 보내기 전에 판매자에게 확인해 주세요.</strong></p>` : ''}
 <p class="sub">${p.account ? Object.values(JSON.parse(open(p.account, req.config.payoutKey))).join(' · ') : ''}</p>
 ${action(me, `/admin/payouts/${p.id}`, '보냄으로 표시하기', html`<input type="hidden" name="result" value="paid"><label>송금 번호<input name="reference" required></label>`)}
 ${action(me, `/admin/payouts/${p.id}`, '실패로 표시하기', html`<input type="hidden" name="result" value="failed"><label>사유<input name="reference" required></label>`)}</li>`)}</ul>
