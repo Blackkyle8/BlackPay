@@ -31,6 +31,11 @@ export async function getCheckout(db: Tx, id: string) {
     join sellers s on s.id = c.seller_id where c.id::text = $1`, [id])
 }
 
+const REGIONS: Record<string, string[]> = {
+  US: 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA PR RI SC SD TN TX UT VT VA WA WV WI WY'.split(' '),
+  CA: 'AB BC MB NB NL NS NT NU ON PE QC SK YT'.split(' '),
+}
+
 export interface Buyer { email: string; country: string; postal?: string; region?: string }
 
 /**
@@ -41,11 +46,14 @@ export async function startPayment(ctx: Context, checkoutId: string, input: Buye
   const email = input.email.trim().toLowerCase()
   const country = input.country.trim().toUpperCase()
   const postal = input.postal?.trim().toUpperCase() || undefined
-  const region = input.region?.trim().toUpperCase() || undefined
+  // A state only means something in these two; elsewhere it would split the tax report.
+  const region = (['US', 'CA'].includes(country) && input.region?.trim().toUpperCase()) || undefined
   if (!EMAIL.test(email) || email.length > 254) throw new AppError('bad_email', '메일 주소를 확인해 주세요')
   if (!/^[A-Z]{2}$/.test(country)) throw new AppError('bad_country', '나라를 골라 주세요')
   if (country === 'US' && !postal) throw new AppError('postal_required', '미국은 우편번호가 필요해요')
-  if (country === 'CA' && !postal && !region) throw new AppError('postal_required', '캐나다는 우편번호나 주가 필요해요')
+  if (region && !REGIONS[country]?.includes(region)) throw new AppError('bad_region', '주 코드를 확인해 주세요')
+  if (country === 'US' && !region) throw new AppError('region_required', '미국은 주 코드가 필요해요')
+  if (country === 'CA' && !region) throw new AppError('region_required', '캐나다는 주 코드가 필요해요')
   const c = await getCheckout(ctx.db, checkoutId)
   if (!c) throw new AppError('not_found', '결제창을 찾지 못했어요', 404)
   if (c.status === 'complete') throw new AppError('already_paid', '이미 결제가 끝났어요', 409)
@@ -104,16 +112,16 @@ export function licenseKey(): string {
 /** Order, ledger and webhooks for one successful payment. Runs inside the caller's transaction. */
 export async function recordSale(ctx: Context, tx: Tx, sale: {
   sellerId: string; customerId: string; priceId: string; paymentId: string; subtotal: number; tax: number
-  checkoutId?: string; subscriptionId?: string; custom: object; calculation?: string
+  checkoutId?: string; subscriptionId?: string; custom: object; calculation?: string; country: string; region?: string | null
 }) {
   const seller = await one(tx, 'select approved_at, created_at from sellers where id = $1', [sale.sellerId])
   const total = sale.subtotal + sale.tax
   const split = splitSale({ totalCents: total, taxCents: sale.tax, soldAt: ctx.now(), sellerSince: seller!.approved_at ?? seller!.created_at })
   const order = (await one(tx, `insert into orders (seller_id, customer_id, price_id, checkout_id, subscription_id,
-      provider_payment_id, subtotal_cents, tax_cents, total_cents, fee_cents, license_key, created_at, tax_calculation)
-    values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) returning *`,
+      provider_payment_id, subtotal_cents, tax_cents, total_cents, fee_cents, license_key, created_at, tax_calculation, country, region)
+    values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) returning *`,
     [sale.sellerId, sale.customerId, sale.priceId, sale.checkoutId ?? null, sale.subscriptionId ?? null,
-      sale.paymentId, sale.subtotal, sale.tax, total, platformFee(total), licenseKey(), ctx.now(), sale.calculation ?? null]))!
+      sale.paymentId, sale.subtotal, sale.tax, total, platformFee(total), licenseKey(), ctx.now(), sale.calculation ?? null, sale.country, sale.region ?? null]))!
   await receipt(tx, order)
   await post(tx, { sellerId: sale.sellerId, orderId: order.id, memo: 'sale' }, [
     { account: 'cash', amount: split.receivable },
@@ -184,7 +192,7 @@ export async function completePayment(ctx: Context, paymentId: string) {
     }
     const order = await recordSale(ctx, tx, {
       sellerId: checkout.seller_id, customerId: customer.id, priceId: checkout.price_id, paymentId,
-      subtotal, tax, checkoutId: checkout.id, subscriptionId, custom: checkout.custom, calculation: m.calculation,
+      subtotal, tax, checkoutId: checkout.id, subscriptionId, custom: checkout.custom, calculation: m.calculation, country: m.country, region: checkout.region,
     })
     if (subscriptionId) await enqueue(tx, checkout.seller_id, 'subscription_payment_success', { subscription_id: subscriptionId, order_id: order.id })
     await tx.query(`update checkouts set status = 'complete' where id = $1`, [checkout.id])

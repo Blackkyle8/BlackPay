@@ -1,14 +1,16 @@
 import { createServer } from 'node:http'
 import type { Context } from '../core/sales.ts'
 import { AppError } from '../util.ts'
+import { adminRoutes } from './admin.ts'
 import { apiRoutes } from './api.ts'
+import { authRoutes } from './auth.ts'
 import { buyerRoutes } from './buyer.ts'
 import { dashboardRoutes } from './dashboard.ts'
 import { html, page } from './html.ts'
 import { clientIp, htmlResponse, json, readBody, send, type Config, type Route } from './kit.ts'
 import { legalRoutes } from './legal.ts'
 
-const routes: Route[] = [...apiRoutes, ...buyerRoutes, ...dashboardRoutes, ...legalRoutes]
+const routes: Route[] = [...apiRoutes, ...buyerRoutes, ...dashboardRoutes, ...adminRoutes, ...authRoutes, ...legalRoutes]
 
 export function server(ctx: Context, config: Config) {
   return createServer(async (req, res) => {

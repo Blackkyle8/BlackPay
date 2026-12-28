@@ -20,14 +20,28 @@ export function totpCode(secret: string, step: number): string {
   return String((mac.readUInt32BE(offset) & 0x7fffffff) % 1_000_000).padStart(6, '0')
 }
 
+const stepOf = (secret: string, code: string, now: number) => {
+  const current = Math.floor(now / 30_000)
+  return [current - 1, current, current + 1].find((step) => totpCode(secret, step) === code.trim())
+}
+
 /** Accepts the current code or its neighbour, and each time step only once. */
 export async function checkTotp(db: Db, userId: string, code: string, now = Date.now()) {
   const user = (await one(db, 'select totp_secret from users where id = $1', [userId]))!
-  const current = Math.floor(now / 30_000)
-  const step = user.totp_secret && [current - 1, current, current + 1].find((s) => totpCode(user.totp_secret, s) === code.trim())
+  const step = user.totp_secret && stepOf(user.totp_secret, code, now)
   if (!step) throw new AppError('bad_code', '인증 번호가 맞지 않아요', 401)
   const used = await one(db, 'update users set totp_last_step = $2 where id = $1 and totp_last_step < $2 returning id', [userId, step])
   if (!used) throw new AppError('used_code', '이미 쓴 번호예요. 다음 번호를 넣어 주세요', 401)
+}
+
+/** Turns 2FA on with the secret this session was shown, and signs out every other session. */
+export async function enableTotp(db: Db, userId: string, sessionHash: string, code: string, now = Date.now()) {
+  const session = (await one(db, 'select totp_pending from sessions where token_hash = $1', [sessionHash]))!
+  const step = session.totp_pending && stepOf(session.totp_pending, code, now)
+  if (!step) throw new AppError('bad_code', '인증 번호가 맞지 않아요', 401)
+  await db.query('update users set totp_secret = $2, totp_enabled = true, totp_last_step = $3 where id = $1', [userId, session.totp_pending, step])
+  await db.query('delete from sessions where user_id = $1 and token_hash <> $2', [userId, sessionHash])
+  await db.query('update sessions set totp_pending = null where token_hash = $1', [sessionHash])
 }
 
 /** AES-256-GCM for bank details. `key` is 64 hex characters. */

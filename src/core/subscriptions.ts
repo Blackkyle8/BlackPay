@@ -114,7 +114,7 @@ export async function settleInvoice(ctx: Context, invoiceId: string, payment: Pa
     if (payment.status === 'succeeded') {
       const order = await recordSale(ctx, tx, {
         sellerId: s.seller_id, customerId: s.customer_id, priceId: s.price_id, paymentId: payment.paymentId,
-        subtotal: Number(payment.metadata.subtotal), tax: Number(payment.metadata.tax), subscriptionId: s.id, custom: s.custom, calculation: payment.metadata.calculation,
+        subtotal: Number(payment.metadata.subtotal), tax: Number(payment.metadata.tax), subscriptionId: s.id, custom: s.custom, calculation: payment.metadata.calculation, country: s.country, region: s.region,
       })
       await tx.query(`update invoices set status = 'paid', order_id = $2 where id = $1`, [invoice.id, order.id])
       if (s.current_period_end.getTime() === invoice.period_start.getTime()) {
