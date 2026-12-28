@@ -1,0 +1,3066 @@
+{
+  "lemonsqueezy-docs-api-affiliates-list-all-affiliates.page.webp": {
+    "source": "lemonsqueezy-docs-api-affiliates-list-all-affiliates",
+    "page": "https://docs.lemonsqueezy.com/api/affiliates/list-all-affiliates",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-affiliates-retrieve-affiliate.page.webp": {
+    "source": "lemonsqueezy-docs-api-affiliates-retrieve-affiliate",
+    "page": "https://docs.lemonsqueezy.com/api/affiliates/retrieve-affiliate",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-affiliates-the-affiliate-object.page.webp": {
+    "source": "lemonsqueezy-docs-api-affiliates-the-affiliate-object",
+    "page": "https://docs.lemonsqueezy.com/api/affiliates/the-affiliate-object",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-checkouts-create-checkout.page.webp": {
+    "source": "lemonsqueezy-docs-api-checkouts-create-checkout",
+    "page": "https://docs.lemonsqueezy.com/api/checkouts/create-checkout",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-checkouts-list-all-checkouts.page.webp": {
+    "source": "lemonsqueezy-docs-api-checkouts-list-all-checkouts",
+    "page": "https://docs.lemonsqueezy.com/api/checkouts/list-all-checkouts",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-checkouts-retrieve-checkout.page.webp": {
+    "source": "lemonsqueezy-docs-api-checkouts-retrieve-checkout",
+    "page": "https://docs.lemonsqueezy.com/api/checkouts/retrieve-checkout",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-checkouts.page.webp": {
+    "source": "lemonsqueezy-docs-api-checkouts",
+    "page": "https://docs.lemonsqueezy.com/api/checkouts",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-customers-create-customer.page.webp": {
+    "source": "lemonsqueezy-docs-api-customers-create-customer",
+    "page": "https://docs.lemonsqueezy.com/api/customers/create-customer",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-customers-list-all-customers.page.webp": {
+    "source": "lemonsqueezy-docs-api-customers-list-all-customers",
+    "page": "https://docs.lemonsqueezy.com/api/customers/list-all-customers",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-customers-retrieve-customer.page.webp": {
+    "source": "lemonsqueezy-docs-api-customers-retrieve-customer",
+    "page": "https://docs.lemonsqueezy.com/api/customers/retrieve-customer",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-customers-update-customer.page.webp": {
+    "source": "lemonsqueezy-docs-api-customers-update-customer",
+    "page": "https://docs.lemonsqueezy.com/api/customers/update-customer",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-customers.page.webp": {
+    "source": "lemonsqueezy-docs-api-customers",
+    "page": "https://docs.lemonsqueezy.com/api/customers",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-discount-redemptions-list-all-discount-redemptions.page.webp": {
+    "source": "lemonsqueezy-docs-api-discount-redemptions-list-all-discount-redemptions",
+    "page": "https://docs.lemonsqueezy.com/api/discount-redemptions/list-all-discount-redemptions",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-discount-redemptions-retrieve-discount-redemption.page.webp": {
+    "source": "lemonsqueezy-docs-api-discount-redemptions-retrieve-discount-redemption",
+    "page": "https://docs.lemonsqueezy.com/api/discount-redemptions/retrieve-discount-redemption",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-discount-redemptions.page.webp": {
+    "source": "lemonsqueezy-docs-api-discount-redemptions",
+    "page": "https://docs.lemonsqueezy.com/api/discount-redemptions",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-discounts-create-discount.page.webp": {
+    "source": "lemonsqueezy-docs-api-discounts-create-discount",
+    "page": "https://docs.lemonsqueezy.com/api/discounts/create-discount",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-discounts-delete-discount.page.webp": {
+    "source": "lemonsqueezy-docs-api-discounts-delete-discount",
+    "page": "https://docs.lemonsqueezy.com/api/discounts/delete-discount",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-discounts-list-all-discounts.page.webp": {
+    "source": "lemonsqueezy-docs-api-discounts-list-all-discounts",
+    "page": "https://docs.lemonsqueezy.com/api/discounts/list-all-discounts",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-discounts-retrieve-discount.page.webp": {
+    "source": "lemonsqueezy-docs-api-discounts-retrieve-discount",
+    "page": "https://docs.lemonsqueezy.com/api/discounts/retrieve-discount",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-discounts.page.webp": {
+    "source": "lemonsqueezy-docs-api-discounts",
+    "page": "https://docs.lemonsqueezy.com/api/discounts",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-files-list-all-files.page.webp": {
+    "source": "lemonsqueezy-docs-api-files-list-all-files",
+    "page": "https://docs.lemonsqueezy.com/api/files/list-all-files",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-files-retrieve-file.page.webp": {
+    "source": "lemonsqueezy-docs-api-files-retrieve-file",
+    "page": "https://docs.lemonsqueezy.com/api/files/retrieve-file",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-files.page.webp": {
+    "source": "lemonsqueezy-docs-api-files",
+    "page": "https://docs.lemonsqueezy.com/api/files",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-getting-started-changelog.page.webp": {
+    "source": "lemonsqueezy-docs-api-getting-started-changelog",
+    "page": "https://docs.lemonsqueezy.com/api/getting-started/changelog",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-getting-started-requests.page.webp": {
+    "source": "lemonsqueezy-docs-api-getting-started-requests",
+    "page": "https://docs.lemonsqueezy.com/api/getting-started/requests",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-getting-started-responses.page.webp": {
+    "source": "lemonsqueezy-docs-api-getting-started-responses",
+    "page": "https://docs.lemonsqueezy.com/api/getting-started/responses",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-license-api-activate-license-key.page.webp": {
+    "source": "lemonsqueezy-docs-api-license-api-activate-license-key",
+    "page": "https://docs.lemonsqueezy.com/api/license-api/activate-license-key",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-license-api-deactivate-license-key.page.webp": {
+    "source": "lemonsqueezy-docs-api-license-api-deactivate-license-key",
+    "page": "https://docs.lemonsqueezy.com/api/license-api/deactivate-license-key",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-license-api-validate-license-key.page.webp": {
+    "source": "lemonsqueezy-docs-api-license-api-validate-license-key",
+    "page": "https://docs.lemonsqueezy.com/api/license-api/validate-license-key",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-license-api.page.webp": {
+    "source": "lemonsqueezy-docs-api-license-api",
+    "page": "https://docs.lemonsqueezy.com/api/license-api",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-license-key-instances-list-all-license-key-instances.page.webp": {
+    "source": "lemonsqueezy-docs-api-license-key-instances-list-all-license-key-instances",
+    "page": "https://docs.lemonsqueezy.com/api/license-key-instances/list-all-license-key-instances",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-license-key-instances-retrieve-license-key-instance.page.webp": {
+    "source": "lemonsqueezy-docs-api-license-key-instances-retrieve-license-key-instance",
+    "page": "https://docs.lemonsqueezy.com/api/license-key-instances/retrieve-license-key-instance",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-license-key-instances.page.webp": {
+    "source": "lemonsqueezy-docs-api-license-key-instances",
+    "page": "https://docs.lemonsqueezy.com/api/license-key-instances",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-license-keys-list-all-license-keys.page.webp": {
+    "source": "lemonsqueezy-docs-api-license-keys-list-all-license-keys",
+    "page": "https://docs.lemonsqueezy.com/api/license-keys/list-all-license-keys",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-license-keys-retrieve-license-key.page.webp": {
+    "source": "lemonsqueezy-docs-api-license-keys-retrieve-license-key",
+    "page": "https://docs.lemonsqueezy.com/api/license-keys/retrieve-license-key",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-license-keys-update-license-key.page.webp": {
+    "source": "lemonsqueezy-docs-api-license-keys-update-license-key",
+    "page": "https://docs.lemonsqueezy.com/api/license-keys/update-license-key",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-license-keys.page.webp": {
+    "source": "lemonsqueezy-docs-api-license-keys",
+    "page": "https://docs.lemonsqueezy.com/api/license-keys",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-order-items-list-all-order-items.page.webp": {
+    "source": "lemonsqueezy-docs-api-order-items-list-all-order-items",
+    "page": "https://docs.lemonsqueezy.com/api/order-items/list-all-order-items",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-order-items-retrieve-order-item.page.webp": {
+    "source": "lemonsqueezy-docs-api-order-items-retrieve-order-item",
+    "page": "https://docs.lemonsqueezy.com/api/order-items/retrieve-order-item",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-order-items.page.webp": {
+    "source": "lemonsqueezy-docs-api-order-items",
+    "page": "https://docs.lemonsqueezy.com/api/order-items",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-orders-generate-order-invoice.page.webp": {
+    "source": "lemonsqueezy-docs-api-orders-generate-order-invoice",
+    "page": "https://docs.lemonsqueezy.com/api/orders/generate-order-invoice",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-orders-issue-refund.page.webp": {
+    "source": "lemonsqueezy-docs-api-orders-issue-refund",
+    "page": "https://docs.lemonsqueezy.com/api/orders/issue-refund",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-orders-list-all-orders.page.webp": {
+    "source": "lemonsqueezy-docs-api-orders-list-all-orders",
+    "page": "https://docs.lemonsqueezy.com/api/orders/list-all-orders",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-orders-retrieve-order.page.webp": {
+    "source": "lemonsqueezy-docs-api-orders-retrieve-order",
+    "page": "https://docs.lemonsqueezy.com/api/orders/retrieve-order",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-orders.page.webp": {
+    "source": "lemonsqueezy-docs-api-orders",
+    "page": "https://docs.lemonsqueezy.com/api/orders",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-prices-list-all-prices.page.webp": {
+    "source": "lemonsqueezy-docs-api-prices-list-all-prices",
+    "page": "https://docs.lemonsqueezy.com/api/prices/list-all-prices",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-prices-retrieve-price.page.webp": {
+    "source": "lemonsqueezy-docs-api-prices-retrieve-price",
+    "page": "https://docs.lemonsqueezy.com/api/prices/retrieve-price",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-prices.page.webp": {
+    "source": "lemonsqueezy-docs-api-prices",
+    "page": "https://docs.lemonsqueezy.com/api/prices",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-products-list-all-products.page.webp": {
+    "source": "lemonsqueezy-docs-api-products-list-all-products",
+    "page": "https://docs.lemonsqueezy.com/api/products/list-all-products",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-products-retrieve-product.page.webp": {
+    "source": "lemonsqueezy-docs-api-products-retrieve-product",
+    "page": "https://docs.lemonsqueezy.com/api/products/retrieve-product",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-products.page.webp": {
+    "source": "lemonsqueezy-docs-api-products",
+    "page": "https://docs.lemonsqueezy.com/api/products",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-stores-list-all-stores.page.webp": {
+    "source": "lemonsqueezy-docs-api-stores-list-all-stores",
+    "page": "https://docs.lemonsqueezy.com/api/stores/list-all-stores",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-stores-retrieve-store.page.webp": {
+    "source": "lemonsqueezy-docs-api-stores-retrieve-store",
+    "page": "https://docs.lemonsqueezy.com/api/stores/retrieve-store",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-stores.page.webp": {
+    "source": "lemonsqueezy-docs-api-stores",
+    "page": "https://docs.lemonsqueezy.com/api/stores",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-subscription-invoices-generate-subscription-invoice.page.webp": {
+    "source": "lemonsqueezy-docs-api-subscription-invoices-generate-subscription-invoice",
+    "page": "https://docs.lemonsqueezy.com/api/subscription-invoices/generate-subscription-invoice",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-subscription-invoices-issue-refund.page.webp": {
+    "source": "lemonsqueezy-docs-api-subscription-invoices-issue-refund",
+    "page": "https://docs.lemonsqueezy.com/api/subscription-invoices/issue-refund",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-subscription-invoices-list-all-subscription-invoices.page.webp": {
+    "source": "lemonsqueezy-docs-api-subscription-invoices-list-all-subscription-invoices",
+    "page": "https://docs.lemonsqueezy.com/api/subscription-invoices/list-all-subscription-invoices",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-subscription-invoices-retrieve-subscription-invoice.page.webp": {
+    "source": "lemonsqueezy-docs-api-subscription-invoices-retrieve-subscription-invoice",
+    "page": "https://docs.lemonsqueezy.com/api/subscription-invoices/retrieve-subscription-invoice",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-subscription-invoices.page.webp": {
+    "source": "lemonsqueezy-docs-api-subscription-invoices",
+    "page": "https://docs.lemonsqueezy.com/api/subscription-invoices",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-subscription-items-list-all-subscription-items.page.webp": {
+    "source": "lemonsqueezy-docs-api-subscription-items-list-all-subscription-items",
+    "page": "https://docs.lemonsqueezy.com/api/subscription-items/list-all-subscription-items",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-subscription-items-retrieve-subscription-item-current-usage.page.webp": {
+    "source": "lemonsqueezy-docs-api-subscription-items-retrieve-subscription-item-current-usage",
+    "page": "https://docs.lemonsqueezy.com/api/subscription-items/retrieve-subscription-item-current-usage",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-subscription-items-retrieve-subscription-item.page.webp": {
+    "source": "lemonsqueezy-docs-api-subscription-items-retrieve-subscription-item",
+    "page": "https://docs.lemonsqueezy.com/api/subscription-items/retrieve-subscription-item",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-subscription-items-update-subscription-item.page.webp": {
+    "source": "lemonsqueezy-docs-api-subscription-items-update-subscription-item",
+    "page": "https://docs.lemonsqueezy.com/api/subscription-items/update-subscription-item",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-subscription-items.page.webp": {
+    "source": "lemonsqueezy-docs-api-subscription-items",
+    "page": "https://docs.lemonsqueezy.com/api/subscription-items",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-subscriptions-cancel-subscription.page.webp": {
+    "source": "lemonsqueezy-docs-api-subscriptions-cancel-subscription",
+    "page": "https://docs.lemonsqueezy.com/api/subscriptions/cancel-subscription",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-subscriptions-list-all-subscriptions.page.webp": {
+    "source": "lemonsqueezy-docs-api-subscriptions-list-all-subscriptions",
+    "page": "https://docs.lemonsqueezy.com/api/subscriptions/list-all-subscriptions",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-subscriptions-retrieve-subscription.page.webp": {
+    "source": "lemonsqueezy-docs-api-subscriptions-retrieve-subscription",
+    "page": "https://docs.lemonsqueezy.com/api/subscriptions/retrieve-subscription",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-subscriptions-update-subscription.page.webp": {
+    "source": "lemonsqueezy-docs-api-subscriptions-update-subscription",
+    "page": "https://docs.lemonsqueezy.com/api/subscriptions/update-subscription",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-subscriptions.page.webp": {
+    "source": "lemonsqueezy-docs-api-subscriptions",
+    "page": "https://docs.lemonsqueezy.com/api/subscriptions",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-usage-records-create-usage-record.page.webp": {
+    "source": "lemonsqueezy-docs-api-usage-records-create-usage-record",
+    "page": "https://docs.lemonsqueezy.com/api/usage-records/create-usage-record",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-usage-records-list-all-usage-records.page.webp": {
+    "source": "lemonsqueezy-docs-api-usage-records-list-all-usage-records",
+    "page": "https://docs.lemonsqueezy.com/api/usage-records/list-all-usage-records",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-usage-records-retrieve-usage-record.page.webp": {
+    "source": "lemonsqueezy-docs-api-usage-records-retrieve-usage-record",
+    "page": "https://docs.lemonsqueezy.com/api/usage-records/retrieve-usage-record",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-usage-records.page.webp": {
+    "source": "lemonsqueezy-docs-api-usage-records",
+    "page": "https://docs.lemonsqueezy.com/api/usage-records",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-users-retrieve-user.page.webp": {
+    "source": "lemonsqueezy-docs-api-users-retrieve-user",
+    "page": "https://docs.lemonsqueezy.com/api/users/retrieve-user",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-users.page.webp": {
+    "source": "lemonsqueezy-docs-api-users",
+    "page": "https://docs.lemonsqueezy.com/api/users",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-variants-list-all-variants.page.webp": {
+    "source": "lemonsqueezy-docs-api-variants-list-all-variants",
+    "page": "https://docs.lemonsqueezy.com/api/variants/list-all-variants",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-variants-retrieve-variant.page.webp": {
+    "source": "lemonsqueezy-docs-api-variants-retrieve-variant",
+    "page": "https://docs.lemonsqueezy.com/api/variants/retrieve-variant",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-variants.page.webp": {
+    "source": "lemonsqueezy-docs-api-variants",
+    "page": "https://docs.lemonsqueezy.com/api/variants",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-webhooks-create-webhook.page.webp": {
+    "source": "lemonsqueezy-docs-api-webhooks-create-webhook",
+    "page": "https://docs.lemonsqueezy.com/api/webhooks/create-webhook",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-webhooks-delete-webhook.page.webp": {
+    "source": "lemonsqueezy-docs-api-webhooks-delete-webhook",
+    "page": "https://docs.lemonsqueezy.com/api/webhooks/delete-webhook",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-webhooks-list-all-webhooks.page.webp": {
+    "source": "lemonsqueezy-docs-api-webhooks-list-all-webhooks",
+    "page": "https://docs.lemonsqueezy.com/api/webhooks/list-all-webhooks",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-webhooks-retrieve-webhook.page.webp": {
+    "source": "lemonsqueezy-docs-api-webhooks-retrieve-webhook",
+    "page": "https://docs.lemonsqueezy.com/api/webhooks/retrieve-webhook",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-webhooks-update-webhook.page.webp": {
+    "source": "lemonsqueezy-docs-api-webhooks-update-webhook",
+    "page": "https://docs.lemonsqueezy.com/api/webhooks/update-webhook",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api-webhooks.page.webp": {
+    "source": "lemonsqueezy-docs-api-webhooks",
+    "page": "https://docs.lemonsqueezy.com/api/webhooks",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-api.page.webp": {
+    "source": "lemonsqueezy-docs-api",
+    "page": "https://docs.lemonsqueezy.com/api",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-developer-guide-customer-portal-1.webp": {
+    "source": "lemonsqueezy-docs-guides-developer-guide-customer-portal",
+    "page": "https://docs.lemonsqueezy.com/guides/developer-guide/customer-portal",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F02-developer-guide%2Fcustomer-portal.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Customer Portal",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-developer-guide-customer-portal-2.webp": {
+    "source": "lemonsqueezy-docs-guides-developer-guide-customer-portal",
+    "page": "https://docs.lemonsqueezy.com/guides/developer-guide/customer-portal",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F02-developer-guide%2Fcustomize-customer-portal.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Customize Customer Portal",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-developer-guide-customer-portal.page.webp": {
+    "source": "lemonsqueezy-docs-guides-developer-guide-customer-portal",
+    "page": "https://docs.lemonsqueezy.com/guides/developer-guide/customer-portal",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-developer-guide-getting-started-1.webp": {
+    "source": "lemonsqueezy-docs-guides-developer-guide-getting-started",
+    "page": "https://docs.lemonsqueezy.com/guides/developer-guide/getting-started",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F02-developer-guide%2Fcreate-api-key.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Create API Key",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-developer-guide-getting-started-2.webp": {
+    "source": "lemonsqueezy-docs-guides-developer-guide-getting-started",
+    "page": "https://docs.lemonsqueezy.com/guides/developer-guide/getting-started",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F02-developer-guide%2Fapi-key-copy.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: API Key Copy",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-developer-guide-getting-started.page.webp": {
+    "source": "lemonsqueezy-docs-guides-developer-guide-getting-started",
+    "page": "https://docs.lemonsqueezy.com/guides/developer-guide/getting-started",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-developer-guide-lemonjs.page.webp": {
+    "source": "lemonsqueezy-docs-guides-developer-guide-lemonjs",
+    "page": "https://docs.lemonsqueezy.com/guides/developer-guide/lemonjs",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-developer-guide-managing-subscriptions.page.webp": {
+    "source": "lemonsqueezy-docs-guides-developer-guide-managing-subscriptions",
+    "page": "https://docs.lemonsqueezy.com/guides/developer-guide/managing-subscriptions",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-developer-guide-taking-payments-1.webp": {
+    "source": "lemonsqueezy-docs-guides-developer-guide-taking-payments",
+    "page": "https://docs.lemonsqueezy.com/guides/developer-guide/taking-payments",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F02-developer-guide%2Fshare-product.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Share Product Panel",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-developer-guide-taking-payments-2.webp": {
+    "source": "lemonsqueezy-docs-guides-developer-guide-taking-payments",
+    "page": "https://docs.lemonsqueezy.com/guides/developer-guide/taking-payments",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F02-developer-guide%2Fcheckout-overlay.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Checkout Overlay Copy Code",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-developer-guide-taking-payments-3.webp": {
+    "source": "lemonsqueezy-docs-guides-developer-guide-taking-payments",
+    "page": "https://docs.lemonsqueezy.com/guides/developer-guide/taking-payments",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F02-developer-guide%2Fcheckout-iframe.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Checkout Overlay",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-developer-guide-taking-payments.page.webp": {
+    "source": "lemonsqueezy-docs-guides-developer-guide-taking-payments",
+    "page": "https://docs.lemonsqueezy.com/guides/developer-guide/taking-payments",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-developer-guide-testing-going-live-1.webp": {
+    "source": "lemonsqueezy-docs-guides-developer-guide-testing-going-live",
+    "page": "https://docs.lemonsqueezy.com/guides/developer-guide/testing-going-live",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F02-developer-guide%2Ftest-mode.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Test Mode",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-developer-guide-testing-going-live-2.webp": {
+    "source": "lemonsqueezy-docs-guides-developer-guide-testing-going-live",
+    "page": "https://docs.lemonsqueezy.com/guides/developer-guide/testing-going-live",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F02-developer-guide%2Fcopy-to-live-mode.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Copy to Live Mode",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-developer-guide-testing-going-live.page.webp": {
+    "source": "lemonsqueezy-docs-guides-developer-guide-testing-going-live",
+    "page": "https://docs.lemonsqueezy.com/guides/developer-guide/testing-going-live",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-developer-guide-usage-based-billing.page.webp": {
+    "source": "lemonsqueezy-docs-guides-developer-guide-usage-based-billing",
+    "page": "https://docs.lemonsqueezy.com/guides/developer-guide/usage-based-billing",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-developer-guide-webhooks.page.webp": {
+    "source": "lemonsqueezy-docs-guides-developer-guide-webhooks",
+    "page": "https://docs.lemonsqueezy.com/guides/developer-guide/webhooks",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-developer-guide.page.webp": {
+    "source": "lemonsqueezy-docs-guides-developer-guide",
+    "page": "https://docs.lemonsqueezy.com/guides/developer-guide",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-getting-started-1.webp": {
+    "source": "lemonsqueezy-docs-guides-getting-started",
+    "page": "https://docs.lemonsqueezy.com/guides/getting-started",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F01-getting-started%2Fsignup.webp&w=640&q=75",
+    "alt": "Sign up to Lemon Squeezy",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-getting-started-10.webp": {
+    "source": "lemonsqueezy-docs-guides-getting-started",
+    "page": "https://docs.lemonsqueezy.com/guides/getting-started",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F01-getting-started%2Fadding-products.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Adding Products",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-getting-started-2.webp": {
+    "source": "lemonsqueezy-docs-guides-getting-started",
+    "page": "https://docs.lemonsqueezy.com/guides/getting-started",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F01-getting-started%2Fverify-email.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Verify Email Address",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-getting-started-3.webp": {
+    "source": "lemonsqueezy-docs-guides-getting-started",
+    "page": "https://docs.lemonsqueezy.com/guides/getting-started",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F01-getting-started%2Fstore.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Create a Store",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-getting-started-4.webp": {
+    "source": "lemonsqueezy-docs-guides-getting-started",
+    "page": "https://docs.lemonsqueezy.com/guides/getting-started",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F01-getting-started%2Fchecklist.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Setup Checklist",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-getting-started-5.webp": {
+    "source": "lemonsqueezy-docs-guides-getting-started",
+    "page": "https://docs.lemonsqueezy.com/guides/getting-started",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F01-getting-started%2Fdashboard.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Dashboard",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-getting-started-6.webp": {
+    "source": "lemonsqueezy-docs-guides-getting-started",
+    "page": "https://docs.lemonsqueezy.com/guides/getting-started",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F01-getting-started%2Fdashboard-store.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Dashboard Store",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-getting-started-7.webp": {
+    "source": "lemonsqueezy-docs-guides-getting-started",
+    "page": "https://docs.lemonsqueezy.com/guides/getting-started",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F01-getting-started%2Femail.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Dashboard Email",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-getting-started-8.webp": {
+    "source": "lemonsqueezy-docs-guides-getting-started",
+    "page": "https://docs.lemonsqueezy.com/guides/getting-started",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F01-getting-started%2Fdesign.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Dashboard Design",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-getting-started-9.webp": {
+    "source": "lemonsqueezy-docs-guides-getting-started",
+    "page": "https://docs.lemonsqueezy.com/guides/getting-started",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F01-getting-started%2Fsettings.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Dashboard Settings",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-getting-started.page.webp": {
+    "source": "lemonsqueezy-docs-guides-getting-started",
+    "page": "https://docs.lemonsqueezy.com/guides/getting-started",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-affiliate-landing-pages-1.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-affiliate-landing-pages",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/affiliate-landing-pages",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Faffiliate-profile.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Affiliate Profile",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-affiliate-landing-pages.page.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-affiliate-landing-pages",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/affiliate-landing-pages",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-api-related-resources.page.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-api-related-resources",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/api-related-resources",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-change-subscriber-plan-1.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-change-subscriber-plan",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/change-subscriber-plan",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Fchange-plan.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Manage Subscription",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-change-subscriber-plan.page.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-change-subscriber-plan",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/change-subscriber-plan",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-custom-domain-1.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-custom-domain",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/custom-domain",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Fcustom-domain.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Custom Domain",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-custom-domain-2.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-custom-domain",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/custom-domain",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Fnamecheap-dns.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Namecheap DNS",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-custom-domain.page.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-custom-domain",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/custom-domain",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-customer-portal-for-saas-1.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-customer-portal-for-saas",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/customer-portal-for-saas",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Fcustomer-portal.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Customer Portal",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-customer-portal-for-saas.page.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-customer-portal-for-saas",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/customer-portal-for-saas",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-expiring-subscription-discounts-1.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-expiring-subscription-discounts",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/expiring-subscription-discounts",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Frepeating-discount.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Repeating Discount",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-expiring-subscription-discounts.page.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-expiring-subscription-discounts",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/expiring-subscription-discounts",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-fernand-1.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-fernand",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/fernand",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Ffernand.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Fernand",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-fernand-2.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-fernand",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/fernand",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Ffernand-2.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Fernand",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-fernand-3.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-fernand",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/fernand",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Ffernand-rules.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Fernand Rules",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-fernand-4.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-fernand",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/fernand",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Ffernand-rules-2.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Fernand Rules",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-fernand-5.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-fernand",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/fernand",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Ffernand-action.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Fernand Action",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-fernand.page.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-fernand",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/fernand",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-in-app-purchases-1.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-in-app-purchases",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/in-app-purchases",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Fls_rn_app_demo_large.gif&w=384&q=75",
+    "alt": "Lemon Squeezy: Plans",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-in-app-purchases.page.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-in-app-purchases",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/in-app-purchases",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-license-keys-1.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-license-keys",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/license-keys",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Flicense-keys.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: License Keys",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-license-keys-2.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-license-keys",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/license-keys",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Fmanage-licenses.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Manage Licenses",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-license-keys-3.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-license-keys",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/license-keys",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Flicense-form.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: License Form",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-license-keys.page.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-license-keys",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/license-keys",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-nextjs-saas-billing-1.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-nextjs-saas-billing",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/nextjs-saas-billing",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Fplans.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Plans",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-nextjs-saas-billing.page.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-nextjs-saas-billing",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/nextjs-saas-billing",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-ppp-with-paritydeals-1.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-ppp-with-paritydeals",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/ppp-with-paritydeals",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Fppp-banner.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: ParityDeals Banner",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-ppp-with-paritydeals-2.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-ppp-with-paritydeals",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/ppp-with-paritydeals",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Fparity-deals-ls.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: ParityDeals Create Deals via Lemon Squeezy",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-ppp-with-paritydeals-3.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-ppp-with-paritydeals",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/ppp-with-paritydeals",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Fls-api.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: API Key",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-ppp-with-paritydeals-4.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-ppp-with-paritydeals",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/ppp-with-paritydeals",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Fparity-deals-add-api-key.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Parity Deals Add API Key",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-ppp-with-paritydeals-5.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-ppp-with-paritydeals",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/ppp-with-paritydeals",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Fparity-deals-ls-products.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Parity Deals",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-ppp-with-paritydeals-6.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-ppp-with-paritydeals",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/ppp-with-paritydeals",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Fparity-deals-settings.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Parity Deals",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-ppp-with-paritydeals-7.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-ppp-with-paritydeals",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/ppp-with-paritydeals",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Fparity-deals-settings-2.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Parity Deals",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-ppp-with-paritydeals-8.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-ppp-with-paritydeals",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/ppp-with-paritydeals",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Fparity-deals-banner.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Parity Deals Banner",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-ppp-with-paritydeals.page.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-ppp-with-paritydeals",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/ppp-with-paritydeals",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-preview-checkout-total.page.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-preview-checkout-total",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/preview-checkout-total",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-saas-free-trials-1.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-saas-free-trials",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/saas-free-trials",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Ffree-trial.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Free Trial",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-saas-free-trials.page.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-saas-free-trials",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/saas-free-trials",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-saas-subscription-plans-1.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-saas-subscription-plans",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/saas-subscription-plans",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Fvariants.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Variants",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-saas-subscription-plans-2.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-saas-subscription-plans",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/saas-subscription-plans",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Fedit-product.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Edit Product",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-saas-subscription-plans-3.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-saas-subscription-plans",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/saas-subscription-plans",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Fadd-variant.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Add Variant",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-saas-subscription-plans-4.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-saas-subscription-plans",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/saas-subscription-plans",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Fmanage-variants.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Manage Variants",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-saas-subscription-plans-5.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-saas-subscription-plans",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/saas-subscription-plans",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Fstore-variants.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Store Variants",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-saas-subscription-plans-6.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-saas-subscription-plans",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/saas-subscription-plans",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Fcheckout-variants.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Checkout Variants",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-saas-subscription-plans-7.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-saas-subscription-plans",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/saas-subscription-plans",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Fcheckout-single-variant.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Checkout Single Variant",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-saas-subscription-plans.page.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-saas-subscription-plans",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/saas-subscription-plans",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-sell-on-framer-1.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-sell-on-framer",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/sell-on-framer",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Fframer-add.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Framer Button",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-sell-on-framer-2.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-sell-on-framer",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/sell-on-framer",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Fframer-edit.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Framer Edit Panel",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-sell-on-framer.page.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-sell-on-framer",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/sell-on-framer",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-usage-based-subscriptions-1.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-usage-based-subscriptions",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/usage-based-subscriptions",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Fmetered-billing.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Metered Billing",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-usage-based-subscriptions-2.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-usage-based-subscriptions",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/usage-based-subscriptions",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fguides%2F03-tutorials%2Fusage-checkout.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Usage Checkout",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-usage-based-subscriptions.page.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-usage-based-subscriptions",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/usage-based-subscriptions",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials-webhooks-logsnag.page.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials-webhooks-logsnag",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials/webhooks-logsnag",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides-tutorials.page.webp": {
+    "source": "lemonsqueezy-docs-guides-tutorials",
+    "page": "https://docs.lemonsqueezy.com/guides/tutorials",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-guides.page.webp": {
+    "source": "lemonsqueezy-docs-guides",
+    "page": "https://docs.lemonsqueezy.com/guides",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-affiliates-for-affiliates-affiliate-hub-1.webp": {
+    "source": "lemonsqueezy-docs-help-affiliates-for-affiliates-affiliate-hub",
+    "page": "https://docs.lemonsqueezy.com/help/affiliates-for-affiliates/affiliate-hub",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F11-affiliates%2Faffiliate-hub.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Affiliate Hub",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-affiliates-for-affiliates-affiliate-hub.page.webp": {
+    "source": "lemonsqueezy-docs-help-affiliates-for-affiliates-affiliate-hub",
+    "page": "https://docs.lemonsqueezy.com/help/affiliates-for-affiliates/affiliate-hub",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-affiliates-for-affiliates-becoming-an-affiliate-1.webp": {
+    "source": "lemonsqueezy-docs-help-affiliates-for-affiliates-becoming-an-affiliate",
+    "page": "https://docs.lemonsqueezy.com/help/affiliates-for-affiliates/becoming-an-affiliate",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F11-affiliates%2Faffiliates-apply.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: affiliates apply",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-affiliates-for-affiliates-becoming-an-affiliate-2.webp": {
+    "source": "lemonsqueezy-docs-help-affiliates-for-affiliates-becoming-an-affiliate",
+    "page": "https://docs.lemonsqueezy.com/help/affiliates-for-affiliates/becoming-an-affiliate",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F11-affiliates%2Faffiliate-programs.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: affiliate programs",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-affiliates-for-affiliates-becoming-an-affiliate-3.webp": {
+    "source": "lemonsqueezy-docs-help-affiliates-for-affiliates-becoming-an-affiliate",
+    "page": "https://docs.lemonsqueezy.com/help/affiliates-for-affiliates/becoming-an-affiliate",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F11-affiliates%2Faffiliate-apply-form.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: affiliate apply form",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-affiliates-for-affiliates-becoming-an-affiliate.page.webp": {
+    "source": "lemonsqueezy-docs-help-affiliates-for-affiliates-becoming-an-affiliate",
+    "page": "https://docs.lemonsqueezy.com/help/affiliates-for-affiliates/becoming-an-affiliate",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-affiliates-for-affiliates-fees.page.webp": {
+    "source": "lemonsqueezy-docs-help-affiliates-for-affiliates-fees",
+    "page": "https://docs.lemonsqueezy.com/help/affiliates-for-affiliates/fees",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-affiliates-for-affiliates-generating-referrals-1.webp": {
+    "source": "lemonsqueezy-docs-help-affiliates-for-affiliates-generating-referrals",
+    "page": "https://docs.lemonsqueezy.com/help/affiliates-for-affiliates/generating-referrals",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F11-affiliates%2Faffiliate-creatives.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: affiliate creatives",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-affiliates-for-affiliates-generating-referrals-2.webp": {
+    "source": "lemonsqueezy-docs-help-affiliates-for-affiliates-generating-referrals",
+    "page": "https://docs.lemonsqueezy.com/help/affiliates-for-affiliates/generating-referrals",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F11-affiliates%2Fviewing-referrals.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: viewing referrals",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-affiliates-for-affiliates-generating-referrals.page.webp": {
+    "source": "lemonsqueezy-docs-help-affiliates-for-affiliates-generating-referrals",
+    "page": "https://docs.lemonsqueezy.com/help/affiliates-for-affiliates/generating-referrals",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-affiliates-for-affiliates-payouts.page.webp": {
+    "source": "lemonsqueezy-docs-help-affiliates-for-affiliates-payouts",
+    "page": "https://docs.lemonsqueezy.com/help/affiliates-for-affiliates/payouts",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-affiliates-for-merchants-adding-affiliates-1.webp": {
+    "source": "lemonsqueezy-docs-help-affiliates-for-merchants-adding-affiliates",
+    "page": "https://docs.lemonsqueezy.com/help/affiliates-for-merchants/adding-affiliates",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F10-affiliates-for-merchants%2Fpending.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Pending affiliates",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-affiliates-for-merchants-adding-affiliates-2.webp": {
+    "source": "lemonsqueezy-docs-help-affiliates-for-merchants-adding-affiliates",
+    "page": "https://docs.lemonsqueezy.com/help/affiliates-for-merchants/adding-affiliates",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F10-affiliates-for-merchants%2Faffiliate.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Affiliate",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-affiliates-for-merchants-adding-affiliates.page.webp": {
+    "source": "lemonsqueezy-docs-help-affiliates-for-merchants-adding-affiliates",
+    "page": "https://docs.lemonsqueezy.com/help/affiliates-for-merchants/adding-affiliates",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-affiliates-for-merchants-creatives-1.webp": {
+    "source": "lemonsqueezy-docs-help-affiliates-for-merchants-creatives",
+    "page": "https://docs.lemonsqueezy.com/help/affiliates-for-merchants/creatives",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F10-affiliates-for-merchants%2Fcreatives.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Creatives",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-affiliates-for-merchants-creatives-2.webp": {
+    "source": "lemonsqueezy-docs-help-affiliates-for-merchants-creatives",
+    "page": "https://docs.lemonsqueezy.com/help/affiliates-for-merchants/creatives",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F10-affiliates-for-merchants%2Fadd-creative.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: add Creative",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-affiliates-for-merchants-creatives-3.webp": {
+    "source": "lemonsqueezy-docs-help-affiliates-for-merchants-creatives",
+    "page": "https://docs.lemonsqueezy.com/help/affiliates-for-merchants/creatives",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F10-affiliates-for-merchants%2Fshare-creative.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: share creative",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-affiliates-for-merchants-creatives.page.webp": {
+    "source": "lemonsqueezy-docs-help-affiliates-for-merchants-creatives",
+    "page": "https://docs.lemonsqueezy.com/help/affiliates-for-merchants/creatives",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-affiliates-for-merchants-fees.page.webp": {
+    "source": "lemonsqueezy-docs-help-affiliates-for-merchants-fees",
+    "page": "https://docs.lemonsqueezy.com/help/affiliates-for-merchants/fees",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-affiliates-for-merchants-getting-referrals.page.webp": {
+    "source": "lemonsqueezy-docs-help-affiliates-for-merchants-getting-referrals",
+    "page": "https://docs.lemonsqueezy.com/help/affiliates-for-merchants/getting-referrals",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-affiliates-for-merchants-getting-set-up-1.webp": {
+    "source": "lemonsqueezy-docs-help-affiliates-for-merchants-getting-set-up",
+    "page": "https://docs.lemonsqueezy.com/help/affiliates-for-merchants/getting-set-up",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F10-affiliates-for-merchants%2Faffiliates.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Affiliates",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-affiliates-for-merchants-getting-set-up.page.webp": {
+    "source": "lemonsqueezy-docs-help-affiliates-for-merchants-getting-set-up",
+    "page": "https://docs.lemonsqueezy.com/help/affiliates-for-merchants/getting-set-up",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-affiliates-for-merchants-managing-affiliates-and-referrals-1.webp": {
+    "source": "lemonsqueezy-docs-help-affiliates-for-merchants-managing-affiliates-and-referrals",
+    "page": "https://docs.lemonsqueezy.com/help/affiliates-for-merchants/managing-affiliates-and-referrals",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F10-affiliates-for-merchants%2Faffiliates-overview.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Affiliates overview",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-affiliates-for-merchants-managing-affiliates-and-referrals-2.webp": {
+    "source": "lemonsqueezy-docs-help-affiliates-for-merchants-managing-affiliates-and-referrals",
+    "page": "https://docs.lemonsqueezy.com/help/affiliates-for-merchants/managing-affiliates-and-referrals",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F10-affiliates-for-merchants%2Faffiliate-profile.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Affiliate profile",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-affiliates-for-merchants-managing-affiliates-and-referrals-3.webp": {
+    "source": "lemonsqueezy-docs-help-affiliates-for-merchants-managing-affiliates-and-referrals",
+    "page": "https://docs.lemonsqueezy.com/help/affiliates-for-merchants/managing-affiliates-and-referrals",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F10-affiliates-for-merchants%2Fmanage-products.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Manage affiliate products",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-affiliates-for-merchants-managing-affiliates-and-referrals-4.webp": {
+    "source": "lemonsqueezy-docs-help-affiliates-for-merchants-managing-affiliates-and-referrals",
+    "page": "https://docs.lemonsqueezy.com/help/affiliates-for-merchants/managing-affiliates-and-referrals",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F10-affiliates-for-merchants%2Freferrals.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: referrals",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-affiliates-for-merchants-managing-affiliates-and-referrals-5.webp": {
+    "source": "lemonsqueezy-docs-help-affiliates-for-merchants-managing-affiliates-and-referrals",
+    "page": "https://docs.lemonsqueezy.com/help/affiliates-for-merchants/managing-affiliates-and-referrals",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F10-affiliates-for-merchants%2Fpayouts.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: payouts",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-affiliates-for-merchants-managing-affiliates-and-referrals.page.webp": {
+    "source": "lemonsqueezy-docs-help-affiliates-for-merchants-managing-affiliates-and-referrals",
+    "page": "https://docs.lemonsqueezy.com/help/affiliates-for-merchants/managing-affiliates-and-referrals",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-affiliates-for-merchants-payouts.page.webp": {
+    "source": "lemonsqueezy-docs-help-affiliates-for-merchants-payouts",
+    "page": "https://docs.lemonsqueezy.com/help/affiliates-for-merchants/payouts",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-affiliates-for-merchants-the-affiliate-experience-1.webp": {
+    "source": "lemonsqueezy-docs-help-affiliates-for-merchants-the-affiliate-experience",
+    "page": "https://docs.lemonsqueezy.com/help/affiliates-for-merchants/the-affiliate-experience",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F10-affiliates-for-merchants%2Faffiliate-hub.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Affiliate Hub",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-affiliates-for-merchants-the-affiliate-experience.page.webp": {
+    "source": "lemonsqueezy-docs-help-affiliates-for-merchants-the-affiliate-experience",
+    "page": "https://docs.lemonsqueezy.com/help/affiliates-for-merchants/the-affiliate-experience",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-affiliates-for-merchants.page.webp": {
+    "source": "lemonsqueezy-docs-help-affiliates-for-merchants",
+    "page": "https://docs.lemonsqueezy.com/help/affiliates-for-merchants",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-affiliates.page.webp": {
+    "source": "lemonsqueezy-docs-help-affiliates",
+    "page": "https://docs.lemonsqueezy.com/help/affiliates",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-checkout-1.webp": {
+    "source": "lemonsqueezy-docs-help-checkout",
+    "page": "https://docs.lemonsqueezy.com/help/checkout",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F07-checkout%2Fcheckout.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Orders",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-checkout-checkout-overlay-1.webp": {
+    "source": "lemonsqueezy-docs-help-checkout-checkout-overlay",
+    "page": "https://docs.lemonsqueezy.com/help/checkout/checkout-overlay",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F07-checkout%2Foverlay-checkout.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: overlay checkout",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-checkout-checkout-overlay.page.webp": {
+    "source": "lemonsqueezy-docs-help-checkout-checkout-overlay",
+    "page": "https://docs.lemonsqueezy.com/help/checkout/checkout-overlay",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-checkout-customizing-confirmation-modal-1.webp": {
+    "source": "lemonsqueezy-docs-help-checkout-customizing-confirmation-modal",
+    "page": "https://docs.lemonsqueezy.com/help/checkout/customizing-confirmation-modal",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F07-checkout%2Fdefault-confirmation-panel.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: default confirmation panel",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-checkout-customizing-confirmation-modal-2.webp": {
+    "source": "lemonsqueezy-docs-help-checkout-customizing-confirmation-modal",
+    "page": "https://docs.lemonsqueezy.com/help/checkout/customizing-confirmation-modal",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F07-checkout%2Fconfirmation-panel.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: confirmation panel",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-checkout-customizing-confirmation-modal-3.webp": {
+    "source": "lemonsqueezy-docs-help-checkout-customizing-confirmation-modal",
+    "page": "https://docs.lemonsqueezy.com/help/checkout/customizing-confirmation-modal",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F07-checkout%2Fconfirmation-settings.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: confirmation settings",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-checkout-customizing-confirmation-modal.page.webp": {
+    "source": "lemonsqueezy-docs-help-checkout-customizing-confirmation-modal",
+    "page": "https://docs.lemonsqueezy.com/help/checkout/customizing-confirmation-modal",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-checkout-customizing-receipt-emails-1.webp": {
+    "source": "lemonsqueezy-docs-help-checkout-customizing-receipt-emails",
+    "page": "https://docs.lemonsqueezy.com/help/checkout/customizing-receipt-emails",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F07-checkout%2Freceipt-email.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: receipt email",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-checkout-customizing-receipt-emails-2.webp": {
+    "source": "lemonsqueezy-docs-help-checkout-customizing-receipt-emails",
+    "page": "https://docs.lemonsqueezy.com/help/checkout/customizing-receipt-emails",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F07-checkout%2Fcustomizing-receipt-email.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: customizing receipt email",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-checkout-customizing-receipt-emails.page.webp": {
+    "source": "lemonsqueezy-docs-help-checkout-customizing-receipt-emails",
+    "page": "https://docs.lemonsqueezy.com/help/checkout/customizing-receipt-emails",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-checkout-hosted-checkout-1.webp": {
+    "source": "lemonsqueezy-docs-help-checkout-hosted-checkout",
+    "page": "https://docs.lemonsqueezy.com/help/checkout/hosted-checkout",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F07-checkout%2Fhosted-checkout.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: hosted checkout",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-checkout-hosted-checkout.page.webp": {
+    "source": "lemonsqueezy-docs-help-checkout-hosted-checkout",
+    "page": "https://docs.lemonsqueezy.com/help/checkout/hosted-checkout",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-checkout-passing-custom-data.page.webp": {
+    "source": "lemonsqueezy-docs-help-checkout-passing-custom-data",
+    "page": "https://docs.lemonsqueezy.com/help/checkout/passing-custom-data",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-checkout-payment-methods-1.webp": {
+    "source": "lemonsqueezy-docs-help-checkout-payment-methods",
+    "page": "https://docs.lemonsqueezy.com/help/checkout/payment-methods",
+    "image": "https://stripe.com/img/v3/payments/apm_guide/pie_graph.png",
+    "alt": "pie graph",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-checkout-payment-methods-2.webp": {
+    "source": "lemonsqueezy-docs-help-checkout-payment-methods",
+    "page": "https://docs.lemonsqueezy.com/help/checkout/payment-methods",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F07-checkout%2Fpayment-methods.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: payment methods",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-checkout-payment-methods.page.webp": {
+    "source": "lemonsqueezy-docs-help-checkout-payment-methods",
+    "page": "https://docs.lemonsqueezy.com/help/checkout/payment-methods",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-checkout-prefilled-checkout-fields.page.webp": {
+    "source": "lemonsqueezy-docs-help-checkout-prefilled-checkout-fields",
+    "page": "https://docs.lemonsqueezy.com/help/checkout/prefilled-checkout-fields",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-checkout-setting-a-quantity-1.webp": {
+    "source": "lemonsqueezy-docs-help-checkout-setting-a-quantity",
+    "page": "https://docs.lemonsqueezy.com/help/checkout/setting-a-quantity",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F07-checkout%2Fquantity.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: setting checkout quantity",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-checkout-setting-a-quantity.page.webp": {
+    "source": "lemonsqueezy-docs-help-checkout-setting-a-quantity",
+    "page": "https://docs.lemonsqueezy.com/help/checkout/setting-a-quantity",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-checkout.page.webp": {
+    "source": "lemonsqueezy-docs-help-checkout",
+    "page": "https://docs.lemonsqueezy.com/help/checkout",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-domains-1.webp": {
+    "source": "lemonsqueezy-docs-help-domains",
+    "page": "https://docs.lemonsqueezy.com/help/domains",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F13-domains%2Fdomains.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Orders",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-domains-adding-a-custom-domain-1.webp": {
+    "source": "lemonsqueezy-docs-help-domains-adding-a-custom-domain",
+    "page": "https://docs.lemonsqueezy.com/help/domains/adding-a-custom-domain",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F13-domains%2Fadd-domain.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: add domain",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-domains-adding-a-custom-domain.page.webp": {
+    "source": "lemonsqueezy-docs-help-domains-adding-a-custom-domain",
+    "page": "https://docs.lemonsqueezy.com/help/domains/adding-a-custom-domain",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-domains.page.webp": {
+    "source": "lemonsqueezy-docs-help-domains",
+    "page": "https://docs.lemonsqueezy.com/help/domains",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-email-1.webp": {
+    "source": "lemonsqueezy-docs-help-email",
+    "page": "https://docs.lemonsqueezy.com/help/email",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F12-email%2Femail.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Email Marketing",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-email-approval-1.webp": {
+    "source": "lemonsqueezy-docs-help-email-approval",
+    "page": "https://docs.lemonsqueezy.com/help/email/approval",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F12-email%2Fapproval.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: email approval",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-email-approval.page.webp": {
+    "source": "lemonsqueezy-docs-help-email-approval",
+    "page": "https://docs.lemonsqueezy.com/help/email/approval",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-email-broadcasts-1.webp": {
+    "source": "lemonsqueezy-docs-help-email-broadcasts",
+    "page": "https://docs.lemonsqueezy.com/help/email/broadcasts",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F12-email%2Fbroadcasts.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: email broadcasts",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-email-broadcasts.page.webp": {
+    "source": "lemonsqueezy-docs-help-email-broadcasts",
+    "page": "https://docs.lemonsqueezy.com/help/email/broadcasts",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-email-email-editor-1.webp": {
+    "source": "lemonsqueezy-docs-help-email-email-editor",
+    "page": "https://docs.lemonsqueezy.com/help/email/email-editor",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F12-email%2Femail-editor.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: email editor",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-email-email-editor-2.webp": {
+    "source": "lemonsqueezy-docs-help-email-email-editor",
+    "page": "https://docs.lemonsqueezy.com/help/email/email-editor",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F12-email%2Fcreate-email.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: email editor",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-email-email-editor-3.webp": {
+    "source": "lemonsqueezy-docs-help-email-email-editor",
+    "page": "https://docs.lemonsqueezy.com/help/email/email-editor",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F12-email%2Femail-preview.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: email preview",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-email-email-editor.page.webp": {
+    "source": "lemonsqueezy-docs-help-email-email-editor",
+    "page": "https://docs.lemonsqueezy.com/help/email/email-editor",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-email-exporting-subscribers-1.webp": {
+    "source": "lemonsqueezy-docs-help-email-exporting-subscribers",
+    "page": "https://docs.lemonsqueezy.com/help/email/exporting-subscribers",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F12-email%2Fexport-subscribers.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: importing subscribers",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-email-exporting-subscribers.page.webp": {
+    "source": "lemonsqueezy-docs-help-email-exporting-subscribers",
+    "page": "https://docs.lemonsqueezy.com/help/email/exporting-subscribers",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-email-importing-subscribers-1.webp": {
+    "source": "lemonsqueezy-docs-help-email-importing-subscribers",
+    "page": "https://docs.lemonsqueezy.com/help/email/importing-subscribers",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F12-email%2Fimporting-subscribers.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: importing subscribers",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-email-importing-subscribers.page.webp": {
+    "source": "lemonsqueezy-docs-help-email-importing-subscribers",
+    "page": "https://docs.lemonsqueezy.com/help/email/importing-subscribers",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-email-reports-1.webp": {
+    "source": "lemonsqueezy-docs-help-email-reports",
+    "page": "https://docs.lemonsqueezy.com/help/email/reports",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F12-email%2Freports.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: email reports",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-email-reports.page.webp": {
+    "source": "lemonsqueezy-docs-help-email-reports",
+    "page": "https://docs.lemonsqueezy.com/help/email/reports",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-email-segments-1.webp": {
+    "source": "lemonsqueezy-docs-help-email-segments",
+    "page": "https://docs.lemonsqueezy.com/help/email/segments",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F12-email%2Fsegments.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: email segments",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-email-segments.page.webp": {
+    "source": "lemonsqueezy-docs-help-email-segments",
+    "page": "https://docs.lemonsqueezy.com/help/email/segments",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-email-sending-limits.page.webp": {
+    "source": "lemonsqueezy-docs-help-email-sending-limits",
+    "page": "https://docs.lemonsqueezy.com/help/email/sending-limits",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-email-signup-forms-1.webp": {
+    "source": "lemonsqueezy-docs-help-email-signup-forms",
+    "page": "https://docs.lemonsqueezy.com/help/email/signup-forms",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F12-email%2Fsignup-confirmation.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: signup confirmation",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-email-signup-forms.page.webp": {
+    "source": "lemonsqueezy-docs-help-email-signup-forms",
+    "page": "https://docs.lemonsqueezy.com/help/email/signup-forms",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-email-subscribers-1.webp": {
+    "source": "lemonsqueezy-docs-help-email-subscribers",
+    "page": "https://docs.lemonsqueezy.com/help/email/subscribers",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F12-email%2Fsubscribers.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: email subscribers",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-email-subscribers.page.webp": {
+    "source": "lemonsqueezy-docs-help-email-subscribers",
+    "page": "https://docs.lemonsqueezy.com/help/email/subscribers",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-email.page.webp": {
+    "source": "lemonsqueezy-docs-help-email",
+    "page": "https://docs.lemonsqueezy.com/help/email",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-getting-started-activate-your-store-1.webp": {
+    "source": "lemonsqueezy-docs-help-getting-started-activate-your-store",
+    "page": "https://docs.lemonsqueezy.com/help/getting-started/activate-your-store",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F01-getting-started%2Factivate-your-store.webp&w=640&q=75",
+    "alt": "Activating your Lemon Squeezy store",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-getting-started-activate-your-store.page.webp": {
+    "source": "lemonsqueezy-docs-help-getting-started-activate-your-store",
+    "page": "https://docs.lemonsqueezy.com/help/getting-started/activate-your-store",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-getting-started-fees.page.webp": {
+    "source": "lemonsqueezy-docs-help-getting-started-fees",
+    "page": "https://docs.lemonsqueezy.com/help/getting-started/fees",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-getting-started-getting-paid-1.webp": {
+    "source": "lemonsqueezy-docs-help-getting-started-getting-paid",
+    "page": "https://docs.lemonsqueezy.com/help/getting-started/getting-paid",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F01-getting-started%2Fgetting-paid-payout-schedule.webp&w=1080&q=75",
+    "alt": "Lemon Squeezy payment schedule",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-getting-started-getting-paid-2.webp": {
+    "source": "lemonsqueezy-docs-help-getting-started-getting-paid",
+    "page": "https://docs.lemonsqueezy.com/help/getting-started/getting-paid",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F01-getting-started%2Fpayout-invoice.webp&w=640&q=75",
+    "alt": "Lemon Squeezy payout invoice",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-getting-started-getting-paid-3.webp": {
+    "source": "lemonsqueezy-docs-help-getting-started-getting-paid",
+    "page": "https://docs.lemonsqueezy.com/help/getting-started/getting-paid",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F01-getting-started%2Fpayout-invoice-2.webp&w=640&q=75",
+    "alt": "Lemon Squeezy payout invoice info",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-getting-started-getting-paid.page.webp": {
+    "source": "lemonsqueezy-docs-help-getting-started-getting-paid",
+    "page": "https://docs.lemonsqueezy.com/help/getting-started/getting-paid",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-getting-started-prohibited-products.page.webp": {
+    "source": "lemonsqueezy-docs-help-getting-started-prohibited-products",
+    "page": "https://docs.lemonsqueezy.com/help/getting-started/prohibited-products",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-getting-started-statement-descriptor.page.webp": {
+    "source": "lemonsqueezy-docs-help-getting-started-statement-descriptor",
+    "page": "https://docs.lemonsqueezy.com/help/getting-started/statement-descriptor",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-getting-started-supported-countries.page.webp": {
+    "source": "lemonsqueezy-docs-help-getting-started-supported-countries",
+    "page": "https://docs.lemonsqueezy.com/help/getting-started/supported-countries",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-getting-started-test-mode-1.webp": {
+    "source": "lemonsqueezy-docs-help-getting-started-test-mode",
+    "page": "https://docs.lemonsqueezy.com/help/getting-started/test-mode",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F01-getting-started%2Ftest-mode.webp&w=640&q=75",
+    "alt": "Lemon Squeezy test mode",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-getting-started-test-mode-2.webp": {
+    "source": "lemonsqueezy-docs-help-getting-started-test-mode",
+    "page": "https://docs.lemonsqueezy.com/help/getting-started/test-mode",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F01-getting-started%2Fcopy-to-live-mode.webp&w=640&q=75",
+    "alt": "Lemon Squeezy test mode",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-getting-started-test-mode.page.webp": {
+    "source": "lemonsqueezy-docs-help-getting-started-test-mode",
+    "page": "https://docs.lemonsqueezy.com/help/getting-started/test-mode",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-getting-started-two-factor-authentication-1.webp": {
+    "source": "lemonsqueezy-docs-help-getting-started-two-factor-authentication",
+    "page": "https://docs.lemonsqueezy.com/help/getting-started/two-factor-authentication",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F01-getting-started%2F2fa.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Two-Factor Authentication",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-getting-started-two-factor-authentication-2.webp": {
+    "source": "lemonsqueezy-docs-help-getting-started-two-factor-authentication",
+    "page": "https://docs.lemonsqueezy.com/help/getting-started/two-factor-authentication",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F01-getting-started%2F2fa-2.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Two-Factor Authentication",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-getting-started-two-factor-authentication.page.webp": {
+    "source": "lemonsqueezy-docs-help-getting-started-two-factor-authentication",
+    "page": "https://docs.lemonsqueezy.com/help/getting-started/two-factor-authentication",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-getting-started-verify-your-identity.page.webp": {
+    "source": "lemonsqueezy-docs-help-getting-started-verify-your-identity",
+    "page": "https://docs.lemonsqueezy.com/help/getting-started/verify-your-identity",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-integrations-convertkit-1.webp": {
+    "source": "lemonsqueezy-docs-help-integrations-convertkit",
+    "page": "https://docs.lemonsqueezy.com/help/integrations/convertkit",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F19-integrations%2Fapi-key.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: ConvertKit integration",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-integrations-convertkit-2.webp": {
+    "source": "lemonsqueezy-docs-help-integrations-convertkit",
+    "page": "https://docs.lemonsqueezy.com/help/integrations/convertkit",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F19-integrations%2Fconvertkit.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: ConvertKit integration",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-integrations-convertkit-3.webp": {
+    "source": "lemonsqueezy-docs-help-integrations-convertkit",
+    "page": "https://docs.lemonsqueezy.com/help/integrations/convertkit",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F19-integrations%2Fconvertkit-api.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: ConvertKit integration",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-integrations-convertkit-4.webp": {
+    "source": "lemonsqueezy-docs-help-integrations-convertkit",
+    "page": "https://docs.lemonsqueezy.com/help/integrations/convertkit",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F19-integrations%2Fselect-convertkit.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: ConvertKit integration",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-integrations-convertkit-5.webp": {
+    "source": "lemonsqueezy-docs-help-integrations-convertkit",
+    "page": "https://docs.lemonsqueezy.com/help/integrations/convertkit",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F19-integrations%2Fconvertkit-connect.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: ConvertKit integration",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-integrations-convertkit.page.webp": {
+    "source": "lemonsqueezy-docs-help-integrations-convertkit",
+    "page": "https://docs.lemonsqueezy.com/help/integrations/convertkit",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-integrations-external.page.webp": {
+    "source": "lemonsqueezy-docs-help-integrations-external",
+    "page": "https://docs.lemonsqueezy.com/help/integrations/external",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-integrations-mailchimp-1.webp": {
+    "source": "lemonsqueezy-docs-help-integrations-mailchimp",
+    "page": "https://docs.lemonsqueezy.com/help/integrations/mailchimp",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F19-integrations%2Fmailchimp.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Mailchimp integration",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-integrations-mailchimp-2.webp": {
+    "source": "lemonsqueezy-docs-help-integrations-mailchimp",
+    "page": "https://docs.lemonsqueezy.com/help/integrations/mailchimp",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F19-integrations%2Fmailchimp-login.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Mailchimp integration",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-integrations-mailchimp-3.webp": {
+    "source": "lemonsqueezy-docs-help-integrations-mailchimp",
+    "page": "https://docs.lemonsqueezy.com/help/integrations/mailchimp",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F19-integrations%2Fmailchimp-authorize.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Mailchimp integration",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-integrations-mailchimp-4.webp": {
+    "source": "lemonsqueezy-docs-help-integrations-mailchimp",
+    "page": "https://docs.lemonsqueezy.com/help/integrations/mailchimp",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F19-integrations%2Fmailchimp-audience.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Mailchimp integration",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-integrations-mailchimp-5.webp": {
+    "source": "lemonsqueezy-docs-help-integrations-mailchimp",
+    "page": "https://docs.lemonsqueezy.com/help/integrations/mailchimp",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F19-integrations%2Fmailchimp-done.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Mailchimp integration",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-integrations-mailchimp.page.webp": {
+    "source": "lemonsqueezy-docs-help-integrations-mailchimp",
+    "page": "https://docs.lemonsqueezy.com/help/integrations/mailchimp",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-integrations-zapier.page.webp": {
+    "source": "lemonsqueezy-docs-help-integrations-zapier",
+    "page": "https://docs.lemonsqueezy.com/help/integrations/zapier",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-integrations.page.webp": {
+    "source": "lemonsqueezy-docs-help-integrations",
+    "page": "https://docs.lemonsqueezy.com/help/integrations",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-lemonjs-handling-events.page.webp": {
+    "source": "lemonsqueezy-docs-help-lemonjs-handling-events",
+    "page": "https://docs.lemonsqueezy.com/help/lemonjs/handling-events",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-lemonjs-methods.page.webp": {
+    "source": "lemonsqueezy-docs-help-lemonjs-methods",
+    "page": "https://docs.lemonsqueezy.com/help/lemonjs/methods",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-lemonjs-opening-overlays.page.webp": {
+    "source": "lemonsqueezy-docs-help-lemonjs-opening-overlays",
+    "page": "https://docs.lemonsqueezy.com/help/lemonjs/opening-overlays",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-lemonjs-using-with-frameworks-libraries.page.webp": {
+    "source": "lemonsqueezy-docs-help-lemonjs-using-with-frameworks-libraries",
+    "page": "https://docs.lemonsqueezy.com/help/lemonjs/using-with-frameworks-libraries",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-lemonjs.page.webp": {
+    "source": "lemonsqueezy-docs-help-lemonjs",
+    "page": "https://docs.lemonsqueezy.com/help/lemonjs",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-licensing-generating-license-keys-1.webp": {
+    "source": "lemonsqueezy-docs-help-licensing-generating-license-keys",
+    "page": "https://docs.lemonsqueezy.com/help/licensing/generating-license-keys",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F16-licensing%2Fgenerating-license-keys.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Generating license keys",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-licensing-generating-license-keys-2.webp": {
+    "source": "lemonsqueezy-docs-help-licensing-generating-license-keys",
+    "page": "https://docs.lemonsqueezy.com/help/licensing/generating-license-keys",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F16-licensing%2Fgenerating-license-keys-subscriptions.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Generating license keys for subscriptions",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-licensing-generating-license-keys.page.webp": {
+    "source": "lemonsqueezy-docs-help-licensing-generating-license-keys",
+    "page": "https://docs.lemonsqueezy.com/help/licensing/generating-license-keys",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-licensing-license-keys-subscriptions.page.webp": {
+    "source": "lemonsqueezy-docs-help-licensing-license-keys-subscriptions",
+    "page": "https://docs.lemonsqueezy.com/help/licensing/license-keys-subscriptions",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-licensing.page.webp": {
+    "source": "lemonsqueezy-docs-help-licensing",
+    "page": "https://docs.lemonsqueezy.com/help/licensing",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-1.webp": {
+    "source": "lemonsqueezy-docs-help-online-store",
+    "page": "https://docs.lemonsqueezy.com/help/online-store",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F08-online-store%2Fonline-store.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Online Store",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-abandoned-cart-emails-1.webp": {
+    "source": "lemonsqueezy-docs-help-online-store-abandoned-cart-emails",
+    "page": "https://docs.lemonsqueezy.com/help/online-store/abandoned-cart-emails",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F08-online-store%2Fabandoned-cart-emails.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: abandoned cart emails",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-abandoned-cart-emails.page.webp": {
+    "source": "lemonsqueezy-docs-help-online-store-abandoned-cart-emails",
+    "page": "https://docs.lemonsqueezy.com/help/online-store/abandoned-cart-emails",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-analytics-1.webp": {
+    "source": "lemonsqueezy-docs-help-online-store-analytics",
+    "page": "https://docs.lemonsqueezy.com/help/online-store/analytics",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F08-online-store%2Fanalytics.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: store analytics",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-analytics-2.webp": {
+    "source": "lemonsqueezy-docs-help-online-store-analytics",
+    "page": "https://docs.lemonsqueezy.com/help/online-store/analytics",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F08-online-store%2Fgoogle-analytics.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: add google analytics to your store",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-analytics-3.webp": {
+    "source": "lemonsqueezy-docs-help-online-store-analytics",
+    "page": "https://docs.lemonsqueezy.com/help/online-store/analytics",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F08-online-store%2Fmeta-pixel.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: adding Meta pixel",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-analytics.page.webp": {
+    "source": "lemonsqueezy-docs-help-online-store-analytics",
+    "page": "https://docs.lemonsqueezy.com/help/online-store/analytics",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-customer-portal-1.webp": {
+    "source": "lemonsqueezy-docs-help-online-store-customer-portal",
+    "page": "https://docs.lemonsqueezy.com/help/online-store/customer-portal",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F08-online-store%2Fcustomer-portal.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: customer portal",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-customer-portal-2.webp": {
+    "source": "lemonsqueezy-docs-help-online-store-customer-portal",
+    "page": "https://docs.lemonsqueezy.com/help/online-store/customer-portal",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F08-online-store%2Fcustomer-portal-update-subscription.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: customer portal - update subscription",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-customer-portal-3.webp": {
+    "source": "lemonsqueezy-docs-help-online-store-customer-portal",
+    "page": "https://docs.lemonsqueezy.com/help/online-store/customer-portal",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F08-online-store%2Fcustomer-portal-pause-subscription.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: customer portal - pause subscription",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-customer-portal-4.webp": {
+    "source": "lemonsqueezy-docs-help-online-store-customer-portal",
+    "page": "https://docs.lemonsqueezy.com/help/online-store/customer-portal",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F08-online-store%2Fupdate-payment.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: customer portal - update payment",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-customer-portal-5.webp": {
+    "source": "lemonsqueezy-docs-help-online-store-customer-portal",
+    "page": "https://docs.lemonsqueezy.com/help/online-store/customer-portal",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F08-online-store%2Fupdate-billing.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: customer portal - update billing",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-customer-portal-6.webp": {
+    "source": "lemonsqueezy-docs-help-online-store-customer-portal",
+    "page": "https://docs.lemonsqueezy.com/help/online-store/customer-portal",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F08-online-store%2Fcustomize-customer-portal.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: customize Customer Portal",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-customer-portal.page.webp": {
+    "source": "lemonsqueezy-docs-help-online-store-customer-portal",
+    "page": "https://docs.lemonsqueezy.com/help/online-store/customer-portal",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-customization-1.webp": {
+    "source": "lemonsqueezy-docs-help-online-store-customization",
+    "page": "https://docs.lemonsqueezy.com/help/online-store/customization",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F08-online-store%2Fcustomization.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: design customization",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-customization-2.webp": {
+    "source": "lemonsqueezy-docs-help-online-store-customization",
+    "page": "https://docs.lemonsqueezy.com/help/online-store/customization",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F08-online-store%2Fcolor-picker.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: color picker",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-customization.page.webp": {
+    "source": "lemonsqueezy-docs-help-online-store-customization",
+    "page": "https://docs.lemonsqueezy.com/help/online-store/customization",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-enabling-store-1.webp": {
+    "source": "lemonsqueezy-docs-help-online-store-enabling-store",
+    "page": "https://docs.lemonsqueezy.com/help/online-store/enabling-store",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F08-online-store%2Fenabling-store.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: enabling store",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-enabling-store.page.webp": {
+    "source": "lemonsqueezy-docs-help-online-store-enabling-store",
+    "page": "https://docs.lemonsqueezy.com/help/online-store/enabling-store",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-my-orders-1.webp": {
+    "source": "lemonsqueezy-docs-help-online-store-my-orders",
+    "page": "https://docs.lemonsqueezy.com/help/online-store/my-orders",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F08-online-store%2Fmagic-link.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: my orders login page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-my-orders-2.webp": {
+    "source": "lemonsqueezy-docs-help-online-store-my-orders",
+    "page": "https://docs.lemonsqueezy.com/help/online-store/my-orders",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F08-online-store%2Fmagic-link-email.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: my orders magic link email",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-my-orders-3.webp": {
+    "source": "lemonsqueezy-docs-help-online-store-my-orders",
+    "page": "https://docs.lemonsqueezy.com/help/online-store/my-orders",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F08-online-store%2Fmy-orders.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: my orders",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-my-orders.page.webp": {
+    "source": "lemonsqueezy-docs-help-online-store-my-orders",
+    "page": "https://docs.lemonsqueezy.com/help/online-store/my-orders",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-recovery-dunning-1.webp": {
+    "source": "lemonsqueezy-docs-help-online-store-recovery-dunning",
+    "page": "https://docs.lemonsqueezy.com/help/online-store/recovery-dunning",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F08-online-store%2Frecovery.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: recovery and dunning",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-recovery-dunning-2.webp": {
+    "source": "lemonsqueezy-docs-help-online-store-recovery-dunning",
+    "page": "https://docs.lemonsqueezy.com/help/online-store/recovery-dunning",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F08-online-store%2Frenewal-reminder.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: renewal reminder",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-recovery-dunning-3.webp": {
+    "source": "lemonsqueezy-docs-help-online-store-recovery-dunning",
+    "page": "https://docs.lemonsqueezy.com/help/online-store/recovery-dunning",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F08-online-store%2Fpayment-failure.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: payment failure",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-recovery-dunning-4.webp": {
+    "source": "lemonsqueezy-docs-help-online-store-recovery-dunning",
+    "page": "https://docs.lemonsqueezy.com/help/online-store/recovery-dunning",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F08-online-store%2Fdunning.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: dunning",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-recovery-dunning-5.webp": {
+    "source": "lemonsqueezy-docs-help-online-store-recovery-dunning",
+    "page": "https://docs.lemonsqueezy.com/help/online-store/recovery-dunning",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F08-online-store%2Fedit-email-panel.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: dunning",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-recovery-dunning.page.webp": {
+    "source": "lemonsqueezy-docs-help-online-store-recovery-dunning",
+    "page": "https://docs.lemonsqueezy.com/help/online-store/recovery-dunning",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-teams-1.webp": {
+    "source": "lemonsqueezy-docs-help-online-store-teams",
+    "page": "https://docs.lemonsqueezy.com/help/online-store/teams",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F08-online-store%2Fteams.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Teams",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-teams-2.webp": {
+    "source": "lemonsqueezy-docs-help-online-store-teams",
+    "page": "https://docs.lemonsqueezy.com/help/online-store/teams",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F08-online-store%2Finvite-members.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Invite team members",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-teams-3.webp": {
+    "source": "lemonsqueezy-docs-help-online-store-teams",
+    "page": "https://docs.lemonsqueezy.com/help/online-store/teams",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F08-online-store%2Finvitation.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: team member invitation email",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-teams-4.webp": {
+    "source": "lemonsqueezy-docs-help-online-store-teams",
+    "page": "https://docs.lemonsqueezy.com/help/online-store/teams",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F08-online-store%2Fremove-member.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: team member revoke access",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store-teams.page.webp": {
+    "source": "lemonsqueezy-docs-help-online-store-teams",
+    "page": "https://docs.lemonsqueezy.com/help/online-store/teams",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-online-store.page.webp": {
+    "source": "lemonsqueezy-docs-help-online-store",
+    "page": "https://docs.lemonsqueezy.com/help/online-store",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-orders-1.webp": {
+    "source": "lemonsqueezy-docs-help-orders",
+    "page": "https://docs.lemonsqueezy.com/help/orders",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F06-orders%2Forders.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: Orders",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-orders-creating-discount-codes-1.webp": {
+    "source": "lemonsqueezy-docs-help-orders-creating-discount-codes",
+    "page": "https://docs.lemonsqueezy.com/help/orders/creating-discount-codes",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F06-orders%2Fdiscounts.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: create discounts",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-orders-creating-discount-codes.page.webp": {
+    "source": "lemonsqueezy-docs-help-orders-creating-discount-codes",
+    "page": "https://docs.lemonsqueezy.com/help/orders/creating-discount-codes",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-orders-exporting-orders-1.webp": {
+    "source": "lemonsqueezy-docs-help-orders-exporting-orders",
+    "page": "https://docs.lemonsqueezy.com/help/orders/exporting-orders",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F06-orders%2Fexport-orders.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: export orders",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-orders-exporting-orders.page.webp": {
+    "source": "lemonsqueezy-docs-help-orders-exporting-orders",
+    "page": "https://docs.lemonsqueezy.com/help/orders/exporting-orders",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-orders-generate-invoice-1.webp": {
+    "source": "lemonsqueezy-docs-help-orders-generate-invoice",
+    "page": "https://docs.lemonsqueezy.com/help/orders/generate-invoice",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F06-orders%2Fgenerate-invoice.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: generate invoice",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-orders-generate-invoice-2.webp": {
+    "source": "lemonsqueezy-docs-help-orders-generate-invoice",
+    "page": "https://docs.lemonsqueezy.com/help/orders/generate-invoice",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F06-orders%2Fgenerate-invoice-2.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: generate invoice",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-orders-generate-invoice.page.webp": {
+    "source": "lemonsqueezy-docs-help-orders-generate-invoice",
+    "page": "https://docs.lemonsqueezy.com/help/orders/generate-invoice",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-orders-paypal-subscriptions.page.webp": {
+    "source": "lemonsqueezy-docs-help-orders-paypal-subscriptions",
+    "page": "https://docs.lemonsqueezy.com/help/orders/paypal-subscriptions",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-orders-refund-order-1.webp": {
+    "source": "lemonsqueezy-docs-help-orders-refund-order",
+    "page": "https://docs.lemonsqueezy.com/help/orders/refund-order",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F06-orders%2Frefund.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: refund order",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-orders-refund-order.page.webp": {
+    "source": "lemonsqueezy-docs-help-orders-refund-order",
+    "page": "https://docs.lemonsqueezy.com/help/orders/refund-order",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-orders-resend-receipt-1.webp": {
+    "source": "lemonsqueezy-docs-help-orders-resend-receipt",
+    "page": "https://docs.lemonsqueezy.com/help/orders/resend-receipt",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F06-orders%2Fresend-receipt.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: resend receipt",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-orders-resend-receipt.page.webp": {
+    "source": "lemonsqueezy-docs-help-orders-resend-receipt",
+    "page": "https://docs.lemonsqueezy.com/help/orders/resend-receipt",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-orders.page.webp": {
+    "source": "lemonsqueezy-docs-help-orders",
+    "page": "https://docs.lemonsqueezy.com/help/orders",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-payments-currencies.page.webp": {
+    "source": "lemonsqueezy-docs-help-payments-currencies",
+    "page": "https://docs.lemonsqueezy.com/help/payments/currencies",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-payments-merchant-of-record.page.webp": {
+    "source": "lemonsqueezy-docs-help-payments-merchant-of-record",
+    "page": "https://docs.lemonsqueezy.com/help/payments/merchant-of-record",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-payments-refunds-chargebacks.page.webp": {
+    "source": "lemonsqueezy-docs-help-payments-refunds-chargebacks",
+    "page": "https://docs.lemonsqueezy.com/help/payments/refunds-chargebacks",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-payments-sales-tax-vat.page.webp": {
+    "source": "lemonsqueezy-docs-help-payments-sales-tax-vat",
+    "page": "https://docs.lemonsqueezy.com/help/payments/sales-tax-vat",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-payments.page.webp": {
+    "source": "lemonsqueezy-docs-help-payments",
+    "page": "https://docs.lemonsqueezy.com/help/payments",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-adding-products-1.webp": {
+    "source": "lemonsqueezy-docs-help-products-adding-products",
+    "page": "https://docs.lemonsqueezy.com/help/products/adding-products",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F05-products%2Fadding-a-product.webp&w=640&q=75",
+    "alt": "Adding a product on Lemon Squeezy",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-adding-products-2.webp": {
+    "source": "lemonsqueezy-docs-help-products-adding-products",
+    "page": "https://docs.lemonsqueezy.com/help/products/adding-products",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F05-products%2Flinks.webp&w=640&q=75",
+    "alt": "Adding links to your product on Lemon Squeezy",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-adding-products.page.webp": {
+    "source": "lemonsqueezy-docs-help-products-adding-products",
+    "page": "https://docs.lemonsqueezy.com/help/products/adding-products",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-button-link-variables-1.webp": {
+    "source": "lemonsqueezy-docs-help-products-button-link-variables",
+    "page": "https://docs.lemonsqueezy.com/help/products/button-link-variables",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F05-products%2Flink-variables.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: link variables",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-button-link-variables.page.webp": {
+    "source": "lemonsqueezy-docs-help-products-button-link-variables",
+    "page": "https://docs.lemonsqueezy.com/help/products/button-link-variables",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-free-trials-1.webp": {
+    "source": "lemonsqueezy-docs-help-products-free-trials",
+    "page": "https://docs.lemonsqueezy.com/help/products/free-trials",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F05-products%2Ffree-trials.gif&w=640&q=75",
+    "alt": "Lemon Squeezy: free trials",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-free-trials.page.webp": {
+    "source": "lemonsqueezy-docs-help-products-free-trials",
+    "page": "https://docs.lemonsqueezy.com/help/products/free-trials",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-lead-magnets-1.webp": {
+    "source": "lemonsqueezy-docs-help-products-lead-magnets",
+    "page": "https://docs.lemonsqueezy.com/help/products/lead-magnets",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F05-products%2Flead-magnet.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: lead magnets",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-lead-magnets.page.webp": {
+    "source": "lemonsqueezy-docs-help-products-lead-magnets",
+    "page": "https://docs.lemonsqueezy.com/help/products/lead-magnets",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-managing-file-versions-1.webp": {
+    "source": "lemonsqueezy-docs-help-products-managing-file-versions",
+    "page": "https://docs.lemonsqueezy.com/help/products/managing-file-versions",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F05-products%2Fmanaging-file-versions.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: managing file versions",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-managing-file-versions.page.webp": {
+    "source": "lemonsqueezy-docs-help-products-managing-file-versions",
+    "page": "https://docs.lemonsqueezy.com/help/products/managing-file-versions",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-pay-what-you-want-1.webp": {
+    "source": "lemonsqueezy-docs-help-products-pay-what-you-want",
+    "page": "https://docs.lemonsqueezy.com/help/products/pay-what-you-want",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F05-products%2Fpwyw.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: pay what you want",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-pay-what-you-want-2.webp": {
+    "source": "lemonsqueezy-docs-help-products-pay-what-you-want",
+    "page": "https://docs.lemonsqueezy.com/help/products/pay-what-you-want",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F05-products%2Fpwyw-checkout.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: pay what you want checkout",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-pay-what-you-want-3.webp": {
+    "source": "lemonsqueezy-docs-help-products-pay-what-you-want",
+    "page": "https://docs.lemonsqueezy.com/help/products/pay-what-you-want",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F05-products%2Fpwyw-2.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: pay what you want",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-pay-what-you-want.page.webp": {
+    "source": "lemonsqueezy-docs-help-products-pay-what-you-want",
+    "page": "https://docs.lemonsqueezy.com/help/products/pay-what-you-want",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-pricing-models-1.webp": {
+    "source": "lemonsqueezy-docs-help-products-pricing-models",
+    "page": "https://docs.lemonsqueezy.com/help/products/pricing-models",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F05-products%2Fpricing-models.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: pricing models",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-pricing-models-2.webp": {
+    "source": "lemonsqueezy-docs-help-products-pricing-models",
+    "page": "https://docs.lemonsqueezy.com/help/products/pricing-models",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F05-products%2Fstandard-pricing.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: standard pricing",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-pricing-models-3.webp": {
+    "source": "lemonsqueezy-docs-help-products-pricing-models",
+    "page": "https://docs.lemonsqueezy.com/help/products/pricing-models",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F05-products%2Fpackage-pricing.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: package pricing",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-pricing-models-4.webp": {
+    "source": "lemonsqueezy-docs-help-products-pricing-models",
+    "page": "https://docs.lemonsqueezy.com/help/products/pricing-models",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F05-products%2Fvolume-pricing.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: volume pricing",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-pricing-models-5.webp": {
+    "source": "lemonsqueezy-docs-help-products-pricing-models",
+    "page": "https://docs.lemonsqueezy.com/help/products/pricing-models",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F05-products%2Fgraduated-pricing.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: graduated pricing",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-pricing-models.page.webp": {
+    "source": "lemonsqueezy-docs-help-products-pricing-models",
+    "page": "https://docs.lemonsqueezy.com/help/products/pricing-models",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-sharing-products-1.webp": {
+    "source": "lemonsqueezy-docs-help-products-sharing-products",
+    "page": "https://docs.lemonsqueezy.com/help/products/sharing-products",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F05-products%2Fsharing.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: sharing a product",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-sharing-products-2.webp": {
+    "source": "lemonsqueezy-docs-help-products-sharing-products",
+    "page": "https://docs.lemonsqueezy.com/help/products/sharing-products",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F05-products%2Fsharing-2.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: sharing a product",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-sharing-products.page.webp": {
+    "source": "lemonsqueezy-docs-help-products-sharing-products",
+    "page": "https://docs.lemonsqueezy.com/help/products/sharing-products",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-single-payment-1.webp": {
+    "source": "lemonsqueezy-docs-help-products-single-payment",
+    "page": "https://docs.lemonsqueezy.com/help/products/single-payment",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F05-products%2Fsingle-payment.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: single payment",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-single-payment.page.webp": {
+    "source": "lemonsqueezy-docs-help-products-single-payment",
+    "page": "https://docs.lemonsqueezy.com/help/products/single-payment",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-subscriptions-1.webp": {
+    "source": "lemonsqueezy-docs-help-products-subscriptions",
+    "page": "https://docs.lemonsqueezy.com/help/products/subscriptions",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F05-products%2Fsubscriptions.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: single payment",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-subscriptions-2.webp": {
+    "source": "lemonsqueezy-docs-help-products-subscriptions",
+    "page": "https://docs.lemonsqueezy.com/help/products/subscriptions",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F05-products%2Fedit-subscriptions.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: single payment",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-subscriptions.page.webp": {
+    "source": "lemonsqueezy-docs-help-products-subscriptions",
+    "page": "https://docs.lemonsqueezy.com/help/products/subscriptions",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-tax-categories-1.webp": {
+    "source": "lemonsqueezy-docs-help-products-tax-categories",
+    "page": "https://docs.lemonsqueezy.com/help/products/tax-categories",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F05-products%2Ftax-categories.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: tax categories",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-tax-categories.page.webp": {
+    "source": "lemonsqueezy-docs-help-products-tax-categories",
+    "page": "https://docs.lemonsqueezy.com/help/products/tax-categories",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-usage-based-billing-1.webp": {
+    "source": "lemonsqueezy-docs-help-products-usage-based-billing",
+    "page": "https://docs.lemonsqueezy.com/help/products/usage-based-billing",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F05-products%2Fusage-based-billing.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: usage based billing",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-usage-based-billing-2.webp": {
+    "source": "lemonsqueezy-docs-help-products-usage-based-billing",
+    "page": "https://docs.lemonsqueezy.com/help/products/usage-based-billing",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F05-products%2Fmetered-billing-aggregation.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: metered billing aggregation",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-usage-based-billing-3.webp": {
+    "source": "lemonsqueezy-docs-help-products-usage-based-billing",
+    "page": "https://docs.lemonsqueezy.com/help/products/usage-based-billing",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F05-products%2Fcreate-subscription.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: metered billing aggregation",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-usage-based-billing.page.webp": {
+    "source": "lemonsqueezy-docs-help-products-usage-based-billing",
+    "page": "https://docs.lemonsqueezy.com/help/products/usage-based-billing",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-variants-1.webp": {
+    "source": "lemonsqueezy-docs-help-products-variants",
+    "page": "https://docs.lemonsqueezy.com/help/products/variants",
+    "image": "https://docs.lemonsqueezy.com/content/help/05-products/variants.gif",
+    "alt": "Lemon Squeezy: product variants",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-variants-2.webp": {
+    "source": "lemonsqueezy-docs-help-products-variants",
+    "page": "https://docs.lemonsqueezy.com/help/products/variants",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F05-products%2Fcheckout.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: variant checkout",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products-variants.page.webp": {
+    "source": "lemonsqueezy-docs-help-products-variants",
+    "page": "https://docs.lemonsqueezy.com/help/products/variants",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-products.page.webp": {
+    "source": "lemonsqueezy-docs-help-products",
+    "page": "https://docs.lemonsqueezy.com/help/products",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-tax-forms-w8-w9-forms-1.webp": {
+    "source": "lemonsqueezy-docs-help-tax-forms-w8-w9-forms",
+    "page": "https://docs.lemonsqueezy.com/help/tax-forms/w8-w9-forms",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F03-tax-forms%2FDocs-118-Tax-Forms.png&w=640&q=75",
+    "alt": "Submit your tax information",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-tax-forms-w8-w9-forms-2.webp": {
+    "source": "lemonsqueezy-docs-help-tax-forms-w8-w9-forms",
+    "page": "https://docs.lemonsqueezy.com/help/tax-forms/w8-w9-forms",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F03-tax-forms%2FDocs-116-Tax-Forms.png&w=640&q=75",
+    "alt": "Update your tax details",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-tax-forms-w8-w9-forms-3.webp": {
+    "source": "lemonsqueezy-docs-help-tax-forms-w8-w9-forms",
+    "page": "https://docs.lemonsqueezy.com/help/tax-forms/w8-w9-forms",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F03-tax-forms%2FDocs-115-Tax-Forms.png&w=640&q=75",
+    "alt": "Missing W-8/W-9 certification",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-tax-forms-w8-w9-forms-4.webp": {
+    "source": "lemonsqueezy-docs-help-tax-forms-w8-w9-forms",
+    "page": "https://docs.lemonsqueezy.com/help/tax-forms/w8-w9-forms",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F03-tax-forms%2FDocs-114-Tax-Forms-Short.png&w=640&q=75",
+    "alt": "Follow W-8 or W-9 instructions",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-tax-forms-w8-w9-forms.page.webp": {
+    "source": "lemonsqueezy-docs-help-tax-forms-w8-w9-forms",
+    "page": "https://docs.lemonsqueezy.com/help/tax-forms/w8-w9-forms",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-tax-forms.page.webp": {
+    "source": "lemonsqueezy-docs-help-tax-forms",
+    "page": "https://docs.lemonsqueezy.com/help/tax-forms",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-webhooks-1.webp": {
+    "source": "lemonsqueezy-docs-help-webhooks",
+    "page": "https://docs.lemonsqueezy.com/help/webhooks",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F18-webhooks%2Fwebhooks.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: webhooks",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-webhooks-event-types.page.webp": {
+    "source": "lemonsqueezy-docs-help-webhooks-event-types",
+    "page": "https://docs.lemonsqueezy.com/help/webhooks/event-types",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-webhooks-example-payloads.page.webp": {
+    "source": "lemonsqueezy-docs-help-webhooks-example-payloads",
+    "page": "https://docs.lemonsqueezy.com/help/webhooks/example-payloads",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-webhooks-signing-requests.page.webp": {
+    "source": "lemonsqueezy-docs-help-webhooks-signing-requests",
+    "page": "https://docs.lemonsqueezy.com/help/webhooks/signing-requests",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-webhooks-simulate-webhook-events-1.webp": {
+    "source": "lemonsqueezy-docs-help-webhooks-simulate-webhook-events",
+    "page": "https://docs.lemonsqueezy.com/help/webhooks/simulate-webhook-events",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F18-webhooks%2Fsimulate-order-event.png&w=640&q=75",
+    "alt": "Simulate webhook events with Lemon Squeezy",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-webhooks-simulate-webhook-events.page.webp": {
+    "source": "lemonsqueezy-docs-help-webhooks-simulate-webhook-events",
+    "page": "https://docs.lemonsqueezy.com/help/webhooks/simulate-webhook-events",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-webhooks-webhook-requests.page.webp": {
+    "source": "lemonsqueezy-docs-help-webhooks-webhook-requests",
+    "page": "https://docs.lemonsqueezy.com/help/webhooks/webhook-requests",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-webhooks.page.webp": {
+    "source": "lemonsqueezy-docs-help-webhooks",
+    "page": "https://docs.lemonsqueezy.com/help/webhooks",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-wordpress-adding-checkout-buttons-1.webp": {
+    "source": "lemonsqueezy-docs-help-wordpress-adding-checkout-buttons",
+    "page": "https://docs.lemonsqueezy.com/help/wordpress/adding-checkout-buttons",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F14-wordpress%2Fwordpress.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: inbuilt wordpress block",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-wordpress-adding-checkout-buttons.page.webp": {
+    "source": "lemonsqueezy-docs-help-wordpress-adding-checkout-buttons",
+    "page": "https://docs.lemonsqueezy.com/help/wordpress/adding-checkout-buttons",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-wordpress-theme-plugin-updates.page.webp": {
+    "source": "lemonsqueezy-docs-help-wordpress-theme-plugin-updates",
+    "page": "https://docs.lemonsqueezy.com/help/wordpress/theme-plugin-updates",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-wordpress.page.webp": {
+    "source": "lemonsqueezy-docs-help-wordpress",
+    "page": "https://docs.lemonsqueezy.com/help/wordpress",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-your-account-manage-billing-1.webp": {
+    "source": "lemonsqueezy-docs-help-your-account-manage-billing",
+    "page": "https://docs.lemonsqueezy.com/help/your-account/manage-billing",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F15-your-account%2Fmanage-billing.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: manage billing",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-your-account-manage-billing.page.webp": {
+    "source": "lemonsqueezy-docs-help-your-account-manage-billing",
+    "page": "https://docs.lemonsqueezy.com/help/your-account/manage-billing",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-your-account-multiple-stores-1.webp": {
+    "source": "lemonsqueezy-docs-help-your-account-multiple-stores",
+    "page": "https://docs.lemonsqueezy.com/help/your-account/multiple-stores",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fhelp%2F15-your-account%2Fmultiple-stores.webp&w=640&q=75",
+    "alt": "Lemon Squeezy: multiple stores",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-your-account-multiple-stores.page.webp": {
+    "source": "lemonsqueezy-docs-help-your-account-multiple-stores",
+    "page": "https://docs.lemonsqueezy.com/help/your-account/multiple-stores",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help-your-account.page.webp": {
+    "source": "lemonsqueezy-docs-help-your-account",
+    "page": "https://docs.lemonsqueezy.com/help/your-account",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-help.page.webp": {
+    "source": "lemonsqueezy-docs-help",
+    "page": "https://docs.lemonsqueezy.com/help",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-home.page.webp": {
+    "source": "lemonsqueezy-docs-home",
+    "page": "https://docs.lemonsqueezy.com",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration-affiliates.page.webp": {
+    "source": "lemonsqueezy-docs-migration-affiliates",
+    "page": "https://docs.lemonsqueezy.com/migration/affiliates",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration-comparison.page.webp": {
+    "source": "lemonsqueezy-docs-migration-comparison",
+    "page": "https://docs.lemonsqueezy.com/migration/comparison",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration-digital-fulfillment.page.webp": {
+    "source": "lemonsqueezy-docs-migration-digital-fulfillment",
+    "page": "https://docs.lemonsqueezy.com/migration/digital-fulfillment",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration-faq.page.webp": {
+    "source": "lemonsqueezy-docs-migration-faq",
+    "page": "https://docs.lemonsqueezy.com/migration/faq",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration-guide-eligibility-1.webp": {
+    "source": "lemonsqueezy-docs-migration-guide-eligibility",
+    "page": "https://docs.lemonsqueezy.com/migration/guide/eligibility",
+    "image": "https://docs.lemonsqueezy.com/content/migration/05-guide/billing-details.webp",
+    "alt": "Billing details on the Manage Subscription page in My Orders",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration-guide-eligibility-2.webp": {
+    "source": "lemonsqueezy-docs-migration-guide-eligibility",
+    "page": "https://docs.lemonsqueezy.com/migration/guide/eligibility",
+    "image": "https://docs.lemonsqueezy.com/content/migration/05-guide/account-settings.webp",
+    "alt": "Name and email address in My Orders Account Settings",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration-guide-eligibility-3.webp": {
+    "source": "lemonsqueezy-docs-migration-guide-eligibility",
+    "page": "https://docs.lemonsqueezy.com/migration/guide/eligibility",
+    "image": "https://docs.lemonsqueezy.com/content/migration/05-guide/revenue-recovery-emails.webp",
+    "alt": "Send emails when card payments fail in the Revenue recovery email settings",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration-guide-eligibility-4.webp": {
+    "source": "lemonsqueezy-docs-migration-guide-eligibility",
+    "page": "https://docs.lemonsqueezy.com/migration/guide/eligibility",
+    "image": "https://docs.lemonsqueezy.com/content/migration/05-guide/payment-confirmation-settings.webp",
+    "alt": "Customer email settings for payments that require confirmation",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration-guide-eligibility.page.webp": {
+    "source": "lemonsqueezy-docs-migration-guide-eligibility",
+    "page": "https://docs.lemonsqueezy.com/migration/guide/eligibility",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration-guide-faqs.page.webp": {
+    "source": "lemonsqueezy-docs-migration-guide-faqs",
+    "page": "https://docs.lemonsqueezy.com/migration/guide/faqs",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration-guide-go-live-1.webp": {
+    "source": "lemonsqueezy-docs-migration-guide-go-live",
+    "page": "https://docs.lemonsqueezy.com/migration/guide/go-live",
+    "image": "https://docs.lemonsqueezy.com/content/migration/05-guide/exit-sandbox.webp",
+    "alt": "Exit sandbox in the Stripe Dashboard account menu",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration-guide-go-live-2.webp": {
+    "source": "lemonsqueezy-docs-migration-guide-go-live",
+    "page": "https://docs.lemonsqueezy.com/migration/guide/go-live",
+    "image": "https://docs.lemonsqueezy.com/content/migration/05-guide/switch-to-live-banner.webp",
+    "alt": "Sandbox banner with the button to switch to your live account",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration-guide-go-live-3.webp": {
+    "source": "lemonsqueezy-docs-migration-guide-go-live",
+    "page": "https://docs.lemonsqueezy.com/migration/guide/go-live",
+    "image": "https://docs.lemonsqueezy.com/content/migration/05-guide/live-account-copy-prompt.webp",
+    "alt": "Prompt to choose what to copy from your sandbox to your live account",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration-guide-go-live-4.webp": {
+    "source": "lemonsqueezy-docs-migration-guide-go-live",
+    "page": "https://docs.lemonsqueezy.com/migration/guide/go-live",
+    "image": "https://docs.lemonsqueezy.com/content/migration/05-guide/choose-what-to-copy.webp",
+    "alt": "Choose the payment links, products, and Migration Toolkit app to copy to your live account",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration-guide-go-live-5.webp": {
+    "source": "lemonsqueezy-docs-migration-guide-go-live",
+    "page": "https://docs.lemonsqueezy.com/migration/guide/go-live",
+    "image": "https://docs.lemonsqueezy.com/content/migration/05-guide/copy-product-to-live.webp",
+    "alt": "Copy to live mode in a product’s menu",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration-guide-go-live-6.webp": {
+    "source": "lemonsqueezy-docs-migration-guide-go-live",
+    "page": "https://docs.lemonsqueezy.com/migration/guide/go-live",
+    "image": "https://docs.lemonsqueezy.com/content/migration/05-guide/toolkit-copy-products.webp",
+    "alt": "Copy products in the Lemon Squeezy Migration Toolkit",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration-guide-go-live-7.webp": {
+    "source": "lemonsqueezy-docs-migration-guide-go-live",
+    "page": "https://docs.lemonsqueezy.com/migration/guide/go-live",
+    "image": "https://docs.lemonsqueezy.com/content/migration/05-guide/copy-payment-links-from-sandbox.webp",
+    "alt": "Copy from sandbox on the Payment links page in your live account",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration-guide-go-live-8.webp": {
+    "source": "lemonsqueezy-docs-migration-guide-go-live",
+    "page": "https://docs.lemonsqueezy.com/migration/guide/go-live",
+    "image": "https://docs.lemonsqueezy.com/content/migration/05-guide/toolkit-migrate-customers.webp",
+    "alt": "Migrate your customers in the Lemon Squeezy Migration Toolkit",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration-guide-go-live.page.webp": {
+    "source": "lemonsqueezy-docs-migration-guide-go-live",
+    "page": "https://docs.lemonsqueezy.com/migration/guide/go-live",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration-guide-setup-1.webp": {
+    "source": "lemonsqueezy-docs-migration-guide-setup",
+    "page": "https://docs.lemonsqueezy.com/migration/guide/setup",
+    "image": "https://docs.lemonsqueezy.com/content/migration/05-guide/claim-sandbox.webp",
+    "alt": "Claim your sandbox by choosing an existing Stripe account or creating a new one",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration-guide-setup-2.webp": {
+    "source": "lemonsqueezy-docs-migration-guide-setup",
+    "page": "https://docs.lemonsqueezy.com/migration/guide/setup",
+    "image": "https://docs.lemonsqueezy.com/content/migration/05-guide/install-toolkit.webp",
+    "alt": "Install the Lemon Squeezy Migration Toolkit app in your live account",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration-guide-setup-3.webp": {
+    "source": "lemonsqueezy-docs-migration-guide-setup",
+    "page": "https://docs.lemonsqueezy.com/migration/guide/setup",
+    "image": "https://docs.lemonsqueezy.com/content/migration/05-guide/restart-migration.webp",
+    "alt": "Restart migration dialog in the Migration Hub",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration-guide-setup-4.webp": {
+    "source": "lemonsqueezy-docs-migration-guide-setup",
+    "page": "https://docs.lemonsqueezy.com/migration/guide/setup",
+    "image": "https://docs.lemonsqueezy.com/content/migration/05-guide/search-toolkit.webp",
+    "alt": "Search for Lemon Squeezy Migration Toolkit in the Stripe Dashboard",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration-guide-setup-5.webp": {
+    "source": "lemonsqueezy-docs-migration-guide-setup",
+    "page": "https://docs.lemonsqueezy.com/migration/guide/setup",
+    "image": "https://docs.lemonsqueezy.com/content/migration/05-guide/pin-toolkit.webp",
+    "alt": "Pin the Lemon Squeezy Migration Toolkit to Shortcuts",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration-guide-setup-6.webp": {
+    "source": "lemonsqueezy-docs-migration-guide-setup",
+    "page": "https://docs.lemonsqueezy.com/migration/guide/setup",
+    "image": "https://docs.lemonsqueezy.com/content/migration/05-guide/toolkit-task-list.webp",
+    "alt": "Migration hub task list in the Lemon Squeezy Migration Toolkit",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration-guide-setup.page.webp": {
+    "source": "lemonsqueezy-docs-migration-guide-setup",
+    "page": "https://docs.lemonsqueezy.com/migration/guide/setup",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration-guide-subscriptions-1.webp": {
+    "source": "lemonsqueezy-docs-migration-guide-subscriptions",
+    "page": "https://docs.lemonsqueezy.com/migration/guide/subscriptions",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fmigration%2F05-guide%2Fsubscription-migration-timeline.webp&w=1080&q=75",
+    "alt": "Subscription migration timeline, from restricting Lemon Squeezy API access to subscriptions moving to Stripe",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration-guide-subscriptions-2.webp": {
+    "source": "lemonsqueezy-docs-migration-guide-subscriptions",
+    "page": "https://docs.lemonsqueezy.com/migration/guide/subscriptions",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fmigration%2F05-guide%2Fmap-products.webp&w=640&q=75",
+    "alt": "Map your Lemon Squeezy products to Stripe products in the Migration Toolkit",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration-guide-subscriptions-3.webp": {
+    "source": "lemonsqueezy-docs-migration-guide-subscriptions",
+    "page": "https://docs.lemonsqueezy.com/migration/guide/subscriptions",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fmigration%2F05-guide%2Fsubscription-migration-statuses.webp&w=640&q=75",
+    "alt": "Migration status for each subscription in the Lemon Squeezy dashboard",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration-guide-subscriptions-4.webp": {
+    "source": "lemonsqueezy-docs-migration-guide-subscriptions",
+    "page": "https://docs.lemonsqueezy.com/migration/guide/subscriptions",
+    "image": "https://docs.lemonsqueezy.com/_next/image?url=%2Fcontent%2Fmigration%2F05-guide%2Fcustomer-notice-email.webp&w=640&q=90",
+    "alt": "Email Lemon Squeezy sends to customers about the move",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration-guide-subscriptions.page.webp": {
+    "source": "lemonsqueezy-docs-migration-guide-subscriptions",
+    "page": "https://docs.lemonsqueezy.com/migration/guide/subscriptions",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration-guide-test.page.webp": {
+    "source": "lemonsqueezy-docs-migration-guide-test",
+    "page": "https://docs.lemonsqueezy.com/migration/guide/test",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration-guide.page.webp": {
+    "source": "lemonsqueezy-docs-migration-guide",
+    "page": "https://docs.lemonsqueezy.com/migration/guide",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-docs-migration.page.webp": {
+    "source": "lemonsqueezy-docs-migration",
+    "page": "https://docs.lemonsqueezy.com/migration",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-www-about-1.webp": {
+    "source": "lemonsqueezy-www-about",
+    "page": "https://www.lemonsqueezy.com/about",
+    "image": "https://cdn.prod.website-files.com/6347244ba8d63489ba51c08e/644e2eff2508af75a5c08862_Platinum-p-1600.png",
+    "alt": "",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-www-about-2.webp": {
+    "source": "lemonsqueezy-www-about",
+    "page": "https://www.lemonsqueezy.com/about",
+    "image": "https://cdn.prod.website-files.com/6347244ba8d63489ba51c08e/64dd2748927d270dbe779b2b_Product-Demo-iPad-Lemon-Squeezy-p-1600.webp",
+    "alt": "",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-www-about-3.webp": {
+    "source": "lemonsqueezy-www-about",
+    "page": "https://www.lemonsqueezy.com/about",
+    "image": "https://cdn.prod.website-files.com/6347244ba8d63489ba51c08e/634d82c4b95df71fc0016077_support-1.jpg",
+    "alt": "",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-www-about.page.webp": {
+    "source": "lemonsqueezy-www-about",
+    "page": "https://www.lemonsqueezy.com/about",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-www-affiliate-terms.page.webp": {
+    "source": "lemonsqueezy-www-affiliate-terms",
+    "page": "https://www.lemonsqueezy.com/affiliate-terms",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-www-anti-spam-policy.page.webp": {
+    "source": "lemonsqueezy-www-anti-spam-policy",
+    "page": "https://www.lemonsqueezy.com/anti-spam-policy",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-www-blog-2026-update-1.webp": {
+    "source": "lemonsqueezy-www-blog-2026-update",
+    "page": "https://www.lemonsqueezy.com/blog/2026-update",
+    "image": "https://cdn.prod.website-files.com/6347244ba8d63461aa51c0af/634f1ad353657836a5647259_dbpveFOk_400x400.jpg",
+    "alt": "",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-www-blog-2026-update.page.webp": {
+    "source": "lemonsqueezy-www-blog-2026-update",
+    "page": "https://www.lemonsqueezy.com/blog/2026-update",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-www-blog-saying-goodbye-to-lemon-squeezy-1.webp": {
+    "source": "lemonsqueezy-www-blog-saying-goodbye-to-lemon-squeezy",
+    "page": "https://www.lemonsqueezy.com/blog/saying-goodbye-to-lemon-squeezy",
+    "image": "https://cdn.prod.website-files.com/6347244ba8d63461aa51c0af/634f1ad353657836a5647259_dbpveFOk_400x400.jpg",
+    "alt": "",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-www-blog-saying-goodbye-to-lemon-squeezy.page.webp": {
+    "source": "lemonsqueezy-www-blog-saying-goodbye-to-lemon-squeezy",
+    "page": "https://www.lemonsqueezy.com/blog/saying-goodbye-to-lemon-squeezy",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-www-blog-stripe-acquires-lemon-squeezy-1.webp": {
+    "source": "lemonsqueezy-www-blog-stripe-acquires-lemon-squeezy",
+    "page": "https://www.lemonsqueezy.com/blog/stripe-acquires-lemon-squeezy",
+    "image": "https://cdn.prod.website-files.com/6347244ba8d63461aa51c0af/634f1ad353657836a5647259_dbpveFOk_400x400.jpg",
+    "alt": "",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-www-blog-stripe-acquires-lemon-squeezy-2.webp": {
+    "source": "lemonsqueezy-www-blog-stripe-acquires-lemon-squeezy",
+    "page": "https://www.lemonsqueezy.com/blog/stripe-acquires-lemon-squeezy",
+    "image": "https://cdn.prod.website-files.com/6347244ba8d63461aa51c0af/66a2a7f5c6f750743a4429b4_66a11e827944b93c86a509ff_Lemon-Squeezy%252BStripe-3.jpeg",
+    "alt": "",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-www-blog-stripe-acquires-lemon-squeezy.page.webp": {
+    "source": "lemonsqueezy-www-blog-stripe-acquires-lemon-squeezy",
+    "page": "https://www.lemonsqueezy.com/blog/stripe-acquires-lemon-squeezy",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-www-blog-stripe-lemon-squeezy-update-2025-1.webp": {
+    "source": "lemonsqueezy-www-blog-stripe-lemon-squeezy-update-2025",
+    "page": "https://www.lemonsqueezy.com/blog/stripe-lemon-squeezy-update-2025",
+    "image": "https://cdn.prod.website-files.com/6347244ba8d63461aa51c0af/634f1ad353657836a5647259_dbpveFOk_400x400.jpg",
+    "alt": "",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-www-blog-stripe-lemon-squeezy-update-2025.page.webp": {
+    "source": "lemonsqueezy-www-blog-stripe-lemon-squeezy-update-2025",
+    "page": "https://www.lemonsqueezy.com/blog/stripe-lemon-squeezy-update-2025",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-www-buyer-terms.page.webp": {
+    "source": "lemonsqueezy-www-buyer-terms",
+    "page": "https://www.lemonsqueezy.com/buyer-terms",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-www-creators-guide-1.webp": {
+    "source": "lemonsqueezy-www-creators-guide",
+    "page": "https://www.lemonsqueezy.com/creators-guide",
+    "image": "https://cdn.prod.website-files.com/6347244ba8d63489ba51c08e/648157028e41f40e20b6884a_Creators-Guide-Mockup-Transparent-Web-p-800.png",
+    "alt": "",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-www-creators-guide-2.webp": {
+    "source": "lemonsqueezy-www-creators-guide",
+    "page": "https://www.lemonsqueezy.com/creators-guide",
+    "image": "https://cdn.prod.website-files.com/6347244ba8d63489ba51c08e/647fe2637cc7827d92e600bb_Creator-Guide-Grid-p-800.png",
+    "alt": "",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-www-creators-guide-3.webp": {
+    "source": "lemonsqueezy-www-creators-guide",
+    "page": "https://www.lemonsqueezy.com/creators-guide",
+    "image": "https://cdn.prod.website-files.com/6347244ba8d63489ba51c08e/63524ff844284340137caa65_ecommerce2-p-800.jpg",
+    "alt": "",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-www-creators-guide.page.webp": {
+    "source": "lemonsqueezy-www-creators-guide",
+    "page": "https://www.lemonsqueezy.com/creators-guide",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-www-dmca.page.webp": {
+    "source": "lemonsqueezy-www-dmca",
+    "page": "https://www.lemonsqueezy.com/dmca",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-www-dpa.page.webp": {
+    "source": "lemonsqueezy-www-dpa",
+    "page": "https://www.lemonsqueezy.com/dpa",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-www-guide-to-merchant-of-record.page.webp": {
+    "source": "lemonsqueezy-www-guide-to-merchant-of-record",
+    "page": "https://www.lemonsqueezy.com/guide-to-merchant-of-record",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-www-help.page.webp": {
+    "source": "lemonsqueezy-www-help",
+    "page": "https://www.lemonsqueezy.com/help",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-www-home.page.webp": {
+    "source": "lemonsqueezy-www-home",
+    "page": "https://www.lemonsqueezy.com",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-www-pricing-1.webp": {
+    "source": "lemonsqueezy-www-pricing",
+    "page": "https://www.lemonsqueezy.com/pricing",
+    "image": "https://cdn.prod.website-files.com/6347244ba8d63489ba51c08e/634d82c4b95df71fc0016077_support-1.jpg",
+    "alt": "",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-www-pricing-2.webp": {
+    "source": "lemonsqueezy-www-pricing",
+    "page": "https://www.lemonsqueezy.com/pricing",
+    "image": "https://cdn.prod.website-files.com/6347244ba8d63489ba51c08e/649c710b7176e87c55fcf3be_Product-Demo-Graphic-Final-p-1600.jpg",
+    "alt": "",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-www-pricing.page.webp": {
+    "source": "lemonsqueezy-www-pricing",
+    "page": "https://www.lemonsqueezy.com/pricing",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-www-privacy.page.webp": {
+    "source": "lemonsqueezy-www-privacy",
+    "page": "https://www.lemonsqueezy.com/privacy",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-www-terms.page.webp": {
+    "source": "lemonsqueezy-www-terms",
+    "page": "https://www.lemonsqueezy.com/terms",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  },
+  "lemonsqueezy-www-why-did-lemon-squeeezy-charge-me.page.webp": {
+    "source": "lemonsqueezy-www-why-did-lemon-squeeezy-charge-me",
+    "page": "https://www.lemonsqueezy.com/why-did-lemon-squeeezy-charge-me",
+    "kind": "page",
+    "fetched": "2026-12-28"
+  }
+}
