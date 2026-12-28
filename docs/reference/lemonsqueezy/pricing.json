@@ -1,0 +1,20 @@
+{
+  "status": "reference only, not wired into any billing code",
+  "checked_on": "2026-12-28",
+  "currency": "USD",
+  "sources": [
+    "https://docs.lemonsqueezy.com/help/getting-started/fees",
+    "https://www.lemonsqueezy.com/pricing"
+  ],
+  "platform_fee": { "percent": 5.0, "fixed_cents": 50, "base": "order total including tax" },
+  "surcharges_percent": { "international_non_us": 1.5, "paypal": 1.5, "subscription": 0.5 },
+  "marketing_percent": { "abandoned_cart_recovery": 5.0, "affiliate_referral_merchant": 3.0, "affiliate_payout_affiliate": 2.0 },
+  "payout_fees": {
+    "bank_us": { "percent": 0, "fixed_cents": 0 },
+    "bank_non_us": { "percent": 1.0 },
+    "paypal_us": { "fixed_cents": 50 },
+    "paypal_non_us": { "percent": 3.0, "cap_cents": 3000 }
+  },
+  "payouts": { "days_of_month": [1, 15], "hold_days": 13, "available_days_of_month": [14, 28], "minimum_cents": 5000 },
+  "email_marketing": { "free_up_to_subscribers": 500, "paid_tiers": "unverified" }
+}
