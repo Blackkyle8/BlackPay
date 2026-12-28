@@ -19,9 +19,13 @@ export interface Shared {
 
 export function connect(url: string, shared?: Shared): Db {
   if (shared && !/^[a-z][a-z0-9_]{0,62}$/.test(shared.schema)) throw new Error('bad schema name')
-  if (shared?.port) {
+  if (shared) {
     const parsed = new URL(url)
-    parsed.port = String(shared.port)
+    if (shared.port) parsed.port = String(shared.port)
+    // The platform's database machines sign their own certificate and do not hand it
+    // out, so sslmode=require means what it means to libpq: encrypted, not verified.
+    // Before real money moves this needs a certificate we can check.
+    if (parsed.searchParams.get('sslmode') === 'require') parsed.searchParams.set('uselibpqcompat', 'true')
     url = parsed.toString()
   }
   // Set when the connection is made, so no query can run before it. Only our schema:
