@@ -8,6 +8,11 @@ import { handleProviderEvent } from './core/events.ts'
 import { balance } from './core/ledger.ts'
 import { csv, taxOwed, taxReport } from './core/accounting.ts'
 import { sendMail } from './core/mail.ts'
+import { addFile, affiliateReport, broadcast, createAffiliate, createDiscount, saveStore } from './core/offers.ts'
+import { addPrice, createProduct } from './core/accounts.ts'
+import { completeTrial, startTrial } from './core/sales.ts'
+import { changePlan, setCancelled, setPaused } from './core/subscriptions.ts'
+import { refund } from './core/refunds.ts'
 import { buildPayouts, decidePayout } from './core/payouts.ts'
 import { reconcile } from './core/reconcile.ts'
 import { completePayment, createCheckout, startPayment } from './core/sales.ts'
@@ -17,7 +22,7 @@ import { reportTax } from './core/tax.ts'
 import { addPeriod } from './core/period.ts'
 import { noticeRenewals, renewDue } from './core/subscriptions.ts'
 import { assertPublicUrl, deliver, sign } from './core/webhooks.ts'
-import { connect, one, rows } from './db.ts'
+import { claimSchema, connect, one, rows } from './db.ts'
 import { clientIp } from './http/kit.ts'
 import { server } from './http/server.ts'
 import { migrate } from './migrate.ts'
@@ -29,7 +34,7 @@ if (!['127.0.0.1', 'localhost'].includes(new URL(process.env.DATABASE_URL!).host
 const db = connect(process.env.DATABASE_URL!)
 const provider = new FakeProvider()
 let clock = new Date('2027-01-31T12:00:00Z')
-const ctx = { db, provider, now: () => clock }
+const ctx = { db, provider, now: () => clock, publicUrl: 'http://local.test' }
 const DAY = 86_400_000
 const forward = (days: number) => { clock = new Date(clock.getTime() + days * DAY) }
 let base = ''
@@ -750,4 +755,194 @@ test('only real US states and Canadian provinces are accepted', async () => {
   const made = await call('/v1/checkouts', { price_id: await product('주', 1000) })
   await assert.rejects(startPayment(ctx, made.body.id, { email: 'r@example.com', country: 'US', postal: '10001', region: 'ZZ9' }))
   await assert.rejects(startPayment(ctx, made.body.id, { email: 'r@example.com', country: 'CA', postal: 'M5V' }))
+})
+
+// Offers: discounts, free trials, plan changes, pause, files, store, affiliates and news mail.
+const apply = (path: string, fields: Record<string, string>) => browser()(path, fields)
+
+test('a discount lowers the charge and tax, counts its uses and repeats only when asked', async () => {
+  clock = new Date('2028-01-10T00:00:00Z')
+  const { priceId } = await createProduct(db, sellerId, { name: '할인 구독', amountCents: 2000, interval: 'month' })
+  await createDiscount(db, sellerId, { code: 'once50', percent: 50, maxUses: 1 })
+  const made = await createCheckout(ctx, sellerId, { priceId })
+  const started = await startPayment(ctx, made.id, { email: 'deal@example.com', country: 'KR', code: 'ONCE50' })
+  assert.deepEqual([started.subtotal, started.discount, started.tax, started.total], [1000, 1000, 100, 1100])
+  provider.succeed(started.payment.paymentId)
+  const order = (await completePayment(ctx, started.payment.paymentId))!
+  assert.equal(order.discount_cents, 1000)
+  const other = await createCheckout(ctx, sellerId, { priceId })
+  await assert.rejects(() => startPayment(ctx, other.id, { email: 'late@example.com', country: 'KR', code: 'ONCE50' }), /다 썼어요/)
+  forward(32)
+  await renewDue(ctx)
+  const renewal = (await one(db, 'select * from orders where subscription_id = $1 and id <> $2', [order.subscription_id, order.id]))!
+  assert.equal(renewal.subtotal_cents, 2000, 'a one-time discount does not repeat')
+  assert.equal(renewal.license_key, order.license_key, 'a subscription keeps its key')
+  assert.equal(await ledgerSum(), 0)
+})
+
+test('a free trial takes no money, then charges when it ends; cancelling in time costs nothing', async () => {
+  clock = new Date('2028-03-01T00:00:00Z')
+  const { priceId } = await createProduct(db, sellerId, { name: '체험 구독', amountCents: 3000, interval: 'month', trialDays: 7 })
+  const start = async (email: string) => {
+    const made = await createCheckout(ctx, sellerId, { priceId })
+    const path = `/checkout/${made.id}`
+    const go = browser()
+    await go(path)
+    assert.match((await go(path, { email, country: 'KR' })).text, /시험 카드 등록하고 시작하기/)
+    assert.equal((await go(`${path}/test-trial`, {})).location, `${path}/done`)
+    assert.match((await go(`${path}/done`)).text, /무료 체험이 시작됐어요/)
+    return (await one(db, 'select * from subscriptions where checkout_id = $1', [made.id]))!
+  }
+  const stays = await start('stays@example.com')
+  const leaves = await start('leaves@example.com')
+  assert.equal(stays.status, 'trialing')
+  assert.equal((await rows(db, 'select 1 from orders where subscription_id = $1', [stays.id])).length, 0)
+  assert.equal((await call('/v1/licenses/validate', { key: stays.license_key })).body.valid, true)
+  await setCancelled(ctx, leaves.id, { sellerId }, true)
+  const again = await createCheckout(ctx, sellerId, { priceId })
+  await assert.rejects(() => startTrial(ctx, again.id, { email: 'leaves@example.com', country: 'KR' }), /이미 이용한/)
+  forward(8)
+  await renewDue(ctx)
+  const after = await rows(db, 'select s.status, o.total_cents, o.license_key from subscriptions s left join orders o on o.subscription_id = s.id where s.id = any($1::uuid[]) order by s.status', [[stays.id, leaves.id]])
+  assert.deepEqual(after.map((r) => [r.status, r.total_cents]), [['active', 3300], ['expired', null]])
+  assert.equal((await call('/v1/licenses/validate', { key: leaves.license_key })).body.valid, false)
+})
+
+test('a plan change waits for the next charge, and a pause stops charges until resumed', async () => {
+  clock = new Date('2028-05-01T00:00:00Z')
+  const { productId, priceId } = await createProduct(db, sellerId, { name: '요금제', amountCents: 1000, interval: 'month' })
+  const bigger = await addPrice(db, sellerId, productId, { amountCents: 2500, interval: 'month' })
+  const first = await buy(priceId, 'plan@example.com')
+  const id = first.subscription_id
+  await changePlan(ctx, id, { sellerId }, bigger)
+  forward(32)
+  await renewDue(ctx)
+  const charged = () => rows(db, 'select subtotal_cents from orders where subscription_id = $1 order by created_at', [id])
+  assert.deepEqual((await charged()).map((o) => o.subtotal_cents), [1000, 2500])
+  await setPaused(ctx, id, { sellerId }, true)
+  forward(90)
+  await renewDue(ctx)
+  assert.equal((await charged()).length, 2)
+  assert.equal((await call('/v1/licenses/validate', { key: first.license_key })).body.valid, false)
+  await setPaused(ctx, id, { sellerId }, false)
+  await renewDue(ctx)
+  assert.equal((await charged()).length, 3, 'one charge on coming back, not one per missed month')
+  const elsewhere = await createProduct(db, sellerId, { name: '다른 상품', amountCents: 500, interval: 'month' })
+  await assert.rejects(() => changePlan(ctx, id, { sellerId }, elsewhere.priceId), /요금제를 찾지/)
+})
+
+test('a file is downloaded only by someone who paid for its product', async () => {
+  const { productId, priceId } = await createProduct(db, sellerId, { name: '전자책', amountCents: 900 })
+  await addFile(db, sellerId, productId, { name: '../책.pdf', bytes: Buffer.from('%PDF the book') })
+  await assert.rejects(() => addFile(db, sellerId, productId, { name: 'big', bytes: Buffer.alloc(11 * 1024 * 1024) }), /10MB/)
+  const file = (await one(db, 'select id, name from product_files where product_id = $1', [productId]))!
+  assert.equal(file.name, '.._책.pdf')
+  const order = await buy(priceId, 'reader@example.com')
+  const got = await fetch(`${base}/checkout/${order.checkout_id}/files/${file.id}`)
+  assert.equal(await got.text(), '%PDF the book')
+  assert.match(got.headers.get('content-disposition')!, /^attachment/)
+  const unpaid = await createCheckout(ctx, sellerId, { priceId })
+  assert.equal((await fetch(`${base}/checkout/${unpaid.id}/files/${file.id}`)).status, 404)
+})
+
+test('the store sells, an affiliate link is credited, and refunds take back their share', async () => {
+  const { priceId } = await createProduct(db, sellerId, { name: '스토어 상품', amountCents: 5000 })
+  await saveStore(db, sellerId, { slug: 'test-shop', intro: '<b>hi</b>', on: true })
+  const code = await createAffiliate(db, sellerId, { name: '파트너', email: 'p@example.com', percent: 20 })
+  const front = await (await fetch(`${base}/s/test-shop?ref=${code}`)).text()
+  assert.match(front, /스토어 상품/)
+  assert.doesNotMatch(front, /<b>hi<\/b>/)
+  const go = await apply(`/s/test-shop/buy/${priceId}`, { ref: code })
+  const id = go.location!.split('/').pop()!
+  const started = await startPayment(ctx, id, { email: 'via@example.com', country: 'US', postal: '10001', region: 'NY' })
+  provider.succeed(started.payment.paymentId)
+  const order = (await completePayment(ctx, started.payment.paymentId))!
+  assert.equal(order.affiliate_cents, 1000)
+  await refund(ctx, order.id, { amount: 2500, key: 'half', sellerId })
+  assert.equal(Number((await affiliateReport(db, sellerId))[0].earned_cents), 500)
+})
+
+test('news goes only to buyers who asked, is marked as an ad, and can be stopped', async () => {
+  const { priceId } = await createProduct(db, sellerId, { name: '소식 상품', amountCents: 700 })
+  const made = await createCheckout(ctx, sellerId, { priceId })
+  const started = await startPayment(ctx, made.id, { email: 'yes@example.com', country: 'KR', marketing: true })
+  provider.succeed(started.payment.paymentId)
+  await completePayment(ctx, started.payment.paymentId)
+  await assert.rejects(() => broadcast(db, sellerId, { subject: '새 소식', body: '안녕하세요' }, 'http://local.test', clock), /아직 없어요/)
+  const ask = (await one(db, `select body from emails where recipient = 'yes@example.com' and subject like '%받기 확인%'`))!
+  await apply(ask.body.match(/\/subscribe\/[\w-]+/)![0], {})
+  assert.equal(await broadcast(db, sellerId, { subject: '새 소식', body: '안녕하세요' }, 'http://local.test', clock), 1)
+  const mail = (await one(db, `select * from emails where subject like '(광고)%' order by created_at desc`))!
+  assert.equal(mail.recipient, 'yes@example.com')
+  await assert.rejects(() => broadcast(db, sellerId, { subject: '또', body: 'x' }, 'http://local.test', clock), /하루에 한 번/)
+  const link = mail.body.match(/\/unsubscribe\/[\w-]+/)![0]
+  await apply(link, {})
+  forward(2)
+  await assert.rejects(() => broadcast(db, sellerId, { subject: '또', body: 'x' }, 'http://local.test', clock), /아직 없어요/)
+})
+
+test('the new seller pages open, and a file upload needs the session token', async () => {
+  const owner = (await one(db, 'select owner_id from sellers where id = $1', [sellerId]))!.owner_id
+  const cookie = `session=${await accounts.openSession(db, owner)}`
+  const get = (path: string) => fetch(base + path, { redirect: 'manual', headers: { cookie } })
+  for (const path of ['/dashboard', '/dashboard/products', '/dashboard/discounts', '/dashboard/affiliates', '/dashboard/emails', '/dashboard/store'])
+    assert.equal((await get(path)).status, 200, path)
+  const product = (await one(db, 'select id from products where seller_id = $1 limit 1', [sellerId]))!.id
+  const csrf = (await (await get(`/dashboard/products/${product}`)).text()).match(/name="csrf" value="([^"]+)"/)![1]
+  const upload = (token: string) => {
+    const body = new FormData()
+    body.set('csrf', token)
+    body.set('file', new Blob(['hello']), 'hello.txt')
+    return fetch(`${base}/dashboard/products/${product}/files`, { method: 'POST', redirect: 'manual', headers: { cookie }, body })
+  }
+  assert.equal((await upload('wrong')).status, 403)
+  assert.equal((await upload(csrf)).status, 303)
+  assert.equal((await rows(db, `select 1 from product_files where product_id = $1 and name = 'hello.txt'`, [product])).length, 1)
+  assert.match(await (await fetch(`${base}/`)).text(), /판매 시작하기/)
+})
+
+test('pause waits for a charge under way, a limited code counts trials, and a re-sent form cannot strip a paid discount', async () => {
+  clock = new Date('2029-01-01T00:00:00Z')
+  const { productId, priceId } = await createProduct(db, sellerId, { name: '고침', amountCents: 2000, interval: 'month' })
+  const first = await buy(priceId, 'race@example.com')
+  await db.query(`insert into invoices (subscription_id, period_start, attempted_at)
+    select id, current_period_end, $2 from subscriptions where id = $1`, [first.subscription_id, clock])
+  await assert.rejects(() => setPaused(ctx, first.subscription_id, { sellerId }, true), /찾지 못했/)
+
+  await createDiscount(db, sellerId, { code: 'ONE', percent: 50, maxUses: 1 })
+  const trial = await createProduct(db, sellerId, { name: '체험2', amountCents: 2000, interval: 'month', trialDays: 7 })
+  const a = await createCheckout(ctx, sellerId, { priceId: trial.priceId })
+  const b = await createCheckout(ctx, sellerId, { priceId: trial.priceId })
+  await startTrial(ctx, a.id, { email: 'a@example.com', country: 'KR', code: 'ONE' })
+  await assert.rejects(() => startTrial(ctx, b.id, { email: 'b@example.com', country: 'KR', code: 'ONE' }), /다 썼어요/)
+
+  await createDiscount(db, sellerId, { code: 'KEEP', percent: 50 })
+  const made = await createCheckout(ctx, sellerId, { priceId })
+  const started = await startPayment(ctx, made.id, { email: 'twice@example.com', country: 'KR', code: 'KEEP' })
+  provider.succeed(started.payment.paymentId)
+  await assert.rejects(() => startPayment(ctx, made.id, { email: 'twice@example.com', country: 'KR' }), /처리되고/)
+  assert.equal((await completePayment(ctx, started.payment.paymentId))!.discount_cents, 1000)
+
+  // Someone who already had a trial buys the same price outright.
+  const id = (await one(db, 'select setup_id from checkouts where id = $1', [a.id]))!.setup_id
+  await completeTrial(ctx, a.id, id)
+  const again = await createCheckout(ctx, sellerId, { priceId: trial.priceId })
+  assert.equal((await startPayment(ctx, again.id, { email: 'a@example.com', country: 'KR' })).total, 2200)
+  assert.ok(productId)
+})
+
+test('a shared database keeps us in our schema even when the address says otherwise', async () => {
+  const url = new URL(process.env.DATABASE_URL!)
+  url.searchParams.set('options', '-c search_path=public')
+  const database = (await one(db, 'select current_database() as name'))!.name
+  const own = connect(url.toString(), { schema: 'shared_check', database })
+  try {
+    await claimSchema(own, { schema: 'shared_check', database })
+    // Several connections at once: every one of them has to be in our schema.
+    const seen = await Promise.all([1, 2, 3, 4].map(() => one(own, 'select current_schema() as name, pg_sleep(0.05)')))
+    assert.deepEqual(seen.map((r) => r!.name), Array(4).fill('shared_check'))
+  } finally {
+    await own.end()
+    await db.query('drop schema if exists shared_check')
+  }
 })

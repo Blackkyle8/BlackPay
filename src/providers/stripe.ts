@@ -104,6 +104,11 @@ export class StripeProvider implements PaymentProvider {
     return { setupId: setup.id as string, clientSecret: setup.client_secret as string }
   }
 
+  async createTrialSetup(email: string, idempotencyKey: string) {
+    const customer = await this.call('POST', 'customers', { email }, `${idempotencyKey}-cus`)
+    return { ...(await this.createSetup(customer.id)), customerId: customer.id as string }
+  }
+
   async getSetup(setupId: string) {
     const setup = await this.call('GET', `setup_intents/${encodeURIComponent(setupId)}`)
     return { succeeded: setup.status === 'succeeded', customerId: setup.customer ?? undefined, methodId: setup.payment_method ?? undefined }

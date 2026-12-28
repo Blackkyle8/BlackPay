@@ -56,23 +56,41 @@ export async function reviewSeller(db: Db, sellerId: string, status: 'approved' 
   })
 }
 
-export async function createProduct(db: Db, sellerId: string, input: { name: string; description?: string; amountCents: number; interval?: string | null }) {
+function checkPrice(input: { amountCents: number; interval?: string | null; trialDays?: number }) {
   const interval = input.interval || null
-  if (!input.name.trim()) throw new AppError('missing', '상품 이름을 적어 주세요')
+  const trialDays = input.trialDays || 0
   if (!Number.isInteger(input.amountCents) || input.amountCents < 100 || input.amountCents > 99_999_900)
     throw new AppError('bad_amount', '가격은 $1.00 이상으로 적어 주세요')
   if (interval !== null && interval !== 'month' && interval !== 'year') throw new AppError('bad_interval', '결제 주기를 골라 주세요')
+  if (!Number.isInteger(trialDays) || trialDays < 0 || trialDays > 90) throw new AppError('bad_trial', '무료 체험은 90일까지예요')
+  if (trialDays && !interval) throw new AppError('bad_trial', '무료 체험은 구독 상품에만 둘 수 있어요')
+  return { interval, trialDays }
+}
+
+export async function addPrice(db: Db, sellerId: string, productId: string, input: { amountCents: number; interval?: string | null; trialDays?: number }) {
+  const { interval, trialDays } = checkPrice(input)
+  const made = await one(db, `insert into prices (product_id, amount_cents, interval, trial_days)
+    select id, $3, $4, $5 from products where id::text = $1 and seller_id = $2
+      and (select count(*) from prices where product_id = products.id and active) < 6 returning id`,
+    [productId, sellerId, input.amountCents, interval, trialDays])
+  if (!made) throw new AppError('not_found', '가격을 더할 수 없어요. 상품 하나에 6개까지예요', 404)
+  return made.id as string
+}
+
+export async function createProduct(db: Db, sellerId: string, input: { name: string; description?: string; amountCents: number; interval?: string | null; trialDays?: number }) {
+  if (!input.name.trim()) throw new AppError('missing', '상품 이름을 적어 주세요')
+  const { interval, trialDays } = checkPrice(input)
   return transaction(db, async (tx) => {
     const product = (await one(tx, 'insert into products (seller_id, name, description) values ($1,$2,$3) returning id',
       [sellerId, input.name.trim(), input.description ?? '']))!
-    const price = (await one(tx, 'insert into prices (product_id, amount_cents, interval) values ($1,$2,$3) returning id',
-      [product.id, input.amountCents, interval]))!
+    const price = (await one(tx, 'insert into prices (product_id, amount_cents, interval, trial_days) values ($1,$2,$3,$4) returning id',
+      [product.id, input.amountCents, interval, trialDays]))!
     return { productId: product.id as string, priceId: price.id as string }
   })
 }
 
 export const listProducts = (db: Db, sellerId: string) => rows(db, `select pr.id, pr.name, pr.active, p.id as price_id,
-    p.amount_cents, p.interval from products pr join prices p on p.product_id = pr.id and p.active
+    p.amount_cents, p.interval, p.trial_days from products pr join prices p on p.product_id = pr.id and p.active
   where pr.seller_id = $1 order by pr.created_at desc limit 100`, [sellerId])
 
 export async function createApiKey(db: Db, sellerId: string, name: string) {
