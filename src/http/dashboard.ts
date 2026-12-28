@@ -1,0 +1,181 @@
+import * as accounts from '../core/accounts.ts'
+import { balance } from '../core/ledger.ts'
+import { decidePayout } from '../core/payouts.ts'
+import { refund } from '../core/refunds.ts'
+import { setCancelled } from '../core/subscriptions.ts'
+import { one, rows } from '../db.ts'
+import { AppError, dollars, secret, sha256 } from '../util.ts'
+import { html, Html, page } from './html.ts'
+import { form, htmlResponse, limit, redirect, type Request, type Response, type Route } from './kit.ts'
+
+const cookie = (req: Request, token: string, age: number) =>
+  `session=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${age}${req.config.publicUrl.startsWith('https') ? '; Secure' : ''}`
+const day = (d: Date) => d.toISOString().slice(0, 10)
+
+type Me = Record<string, any>
+type Handler = (req: Request, me: Me, input: Record<string, string>) => Promise<Response>
+
+/** Signed-in pages. A POST must carry the session's CSRF token. */
+const signedIn = (run: Handler) => async (req: Request) => {
+  const me = await accounts.session(req.ctx.db, req.cookies.session ?? '')
+  if (!me) return redirect('/login')
+  const input = req.method === 'POST' ? form(req) : {}
+  if (req.method === 'POST' && input.csrf !== me.csrf) throw new AppError('csrf', '화면을 새로 고친 뒤 다시 해 주세요', 403)
+  return run(req, me, input)
+}
+const seller = (run: Handler) => signedIn(async (req, me, input) =>
+  me.seller_status === 'approved' ? run(req, me, input) : redirect('/dashboard'))
+const admin = (run: Handler) => signedIn(async (req, me, input) => {
+  if (!me.is_admin) throw new AppError('not_found', '없는 주소예요', 404)
+  return run(req, me, input)
+})
+
+const csrf = (me: Me) => html`<input type="hidden" name="csrf" value="${me.csrf}">`
+const action = (me: Me, to: string, label: string, extra: Html | string = '') =>
+  html`<form method="post" action="${to}">${csrf(me)}${extra}<button>${label}</button></form>`
+
+function view(req: Request, me: Me, title: string, body: Html) {
+  const links = me.seller_status === 'approved'
+    ? [['/dashboard', '홈'], ['/dashboard/products', '상품'], ['/dashboard/orders', '주문'], ['/dashboard/subscriptions', '구독'], ['/dashboard/payouts', '정산'], ['/dashboard/developers', '개발']]
+    : [['/dashboard', '홈']]
+  if (me.is_admin) links.push(['/admin', '운영'])
+  const nav = html`<nav>${links.map(([to, label]) => html`<a href="${to}">${label}</a>`)}${action(me, '/logout', '로그아웃')}</nav>`
+  return htmlResponse(page(title, body, { nav, test: req.ctx.provider.name === 'fake' }))
+}
+
+const credentials = (title: string, to: string, other: Html) => page(title, html`<form method="post" action="${to}">
+<label for="email">메일</label><input id="email" name="email" type="email" required autocomplete="email">
+<label for="password">비밀번호 (10자 이상)</label><input id="password" name="password" type="password" required minlength="10">
+<button>${title}</button></form><p>${other}</p>`)
+
+export const dashboardRoutes: Route[] = [
+  ['GET', /^\/$/, async () => redirect('/dashboard')],
+  ['GET', /^\/signup$/, async () => htmlResponse(credentials('가입하기', '/signup', html`<a href="/login">로그인</a>`))],
+  ['GET', /^\/login$/, async () => htmlResponse(credentials('로그인하기', '/login', html`<a href="/signup">가입하기</a>`))],
+  ['POST', /^\/(signup|login)$/, async (req) => {
+    limit(`auth:${req.ip}`)
+    const { email = '', password = '' } = form(req)
+    const userId = await (req.params[0] === 'signup' ? accounts.signUp : accounts.signIn)(req.ctx.db, email, password)
+    return redirect('/dashboard', cookie(req, await accounts.openSession(req.ctx.db, userId), 14 * 86_400))
+  }],
+  ['POST', /^\/logout$/, signedIn(async (req) => {
+    await req.ctx.db.query('delete from sessions where token_hash = $1', [sha256(req.cookies.session)])
+    return redirect('/login', cookie(req, '', 0))
+  })],
+  ['GET', /^\/dashboard$/, signedIn(async (req, me) => {
+    if (!me.seller_id || me.seller_status === 'rejected') {
+      return view(req, me, '판매자 심사 요청', html`${me.status_reason ? html`<p>거절 사유: ${me.status_reason}</p>` : ''}
+<form method="post" action="/dashboard/apply">${csrf(me)}<label for="name">상호</label><input id="name" name="name" required>
+<label for="website">웹사이트</label><input id="website" name="website" type="url" required placeholder="https://">
+<label for="description">무엇을 파나요</label><textarea id="description" name="description" required></textarea>
+<p class="sub">SaaS, 다운로드, 라이선스 상품만 받아요. <a href="/prohibited">팔 수 없는 상품</a></p><button>심사 요청하기</button></form>`)
+    }
+    if (me.seller_status === 'pending') return view(req, me, '심사 중', html`<p>사이트와 상품을 사람이 확인하고 있어요.</p>`)
+    if (me.seller_status === 'suspended') return view(req, me, '판매가 정지됐어요', html`<p>${me.status_reason ?? '문의해 주세요.'}</p>`)
+    const b = await balance(req.ctx.db, me.seller_id, req.ctx.now())
+    return view(req, me, me.seller_name, html`<section><p>지급 가능 <strong>${dollars(b.available)}</strong></p>
+<p>보류 중 ${dollars(b.held)}</p><p>적립금 ${dollars(b.reserve)}</p></section>`)
+  })],
+  ['POST', /^\/dashboard\/apply$/, signedIn(async (req, me, input) => {
+    await accounts.applySeller(req.ctx.db, me.user_id, { name: input.name ?? '', website: input.website ?? '', description: input.description ?? '' })
+    return redirect('/dashboard')
+  })],
+  ['GET', /^\/dashboard\/products$/, seller(async (req, me) => {
+    const products = await accounts.listProducts(req.ctx.db, me.seller_id)
+    return view(req, me, '상품', html`<ul>${products.map((p) => html`<li><strong>${p.name}</strong> ${dollars(p.amount_cents)}
+${p.interval ? ` / ${p.interval === 'month' ? '월' : '년'}` : ''}<p class="sub">price_id <code>${p.price_id}</code></p></li>`)}</ul>
+<h2>새 상품</h2><form method="post">${csrf(me)}<label for="name">이름</label><input id="name" name="name" required>
+<label for="amount">가격 (USD)</label><input id="amount" name="amount" type="number" min="1" step="0.01" required>
+<label for="interval">결제 주기</label><select id="interval" name="interval"><option value="">한 번</option><option value="month">매달</option><option value="year">매년</option></select>
+<button>상품 만들기</button></form>`)
+  })],
+  ['POST', /^\/dashboard\/products$/, seller(async (req, me, input) => {
+    await accounts.createProduct(req.ctx.db, me.seller_id, { name: input.name ?? '', amountCents: Math.round(Number(input.amount) * 100), interval: input.interval })
+    return redirect('/dashboard/products')
+  })],
+  ['GET', /^\/dashboard\/orders$/, seller(async (req, me) => {
+    const orders = await rows(req.ctx.db, `select o.*, c.email from orders o join customers c on c.id = o.customer_id
+      where o.seller_id = $1 order by o.created_at desc limit 50`, [me.seller_id])
+    return view(req, me, '주문', orders.length ? html`<ul>${orders.map((o) => html`<li>${day(o.created_at)} · ${o.email} · <strong>${dollars(o.total_cents)}</strong>
+<p class="sub">수수료 ${dollars(o.fee_cents)} · 세금 ${dollars(o.tax_cents)}${o.refunded_cents ? ` · 환불 ${dollars(o.refunded_cents)}` : ''}${o.status === 'disputed' ? ' · 분쟁 중' : ''}</p>
+${['paid', 'partially_refunded'].includes(o.status) ? action(me, `/dashboard/orders/${o.id}/refund`, `${dollars(o.total_cents - o.refunded_cents)} 환불하기`, html`<input type="hidden" name="key" value="${secret('rf')}">`) : ''}</li>`)}</ul>` : html`<p>아직 주문이 없어요. 상품을 만들고 API 로 결제창을 열면 여기에 보여요.</p>`)
+  })],
+  ['POST', /^\/dashboard\/orders\/([\w-]+)\/refund$/, seller(async (req, me, input) => {
+    await refund(req.ctx, req.params[0], { key: input.key, sellerId: me.seller_id })
+    return redirect('/dashboard/orders')
+  })],
+  ['GET', /^\/dashboard\/subscriptions$/, seller(async (req, me) => {
+    const subs = await rows(req.ctx.db, `select s.*, c.email from subscriptions s join customers c on c.id = s.customer_id
+      where s.seller_id = $1 order by s.created_at desc limit 50`, [me.seller_id])
+    const names: Record<string, string> = { active: '구독 중', past_due: '결제 실패', cancelled: '해지 예정', expired: '끝남' }
+    return view(req, me, '구독', subs.length ? html`<ul>${subs.map((s) => html`<li>${s.email} · ${names[s.status]}<p class="sub">기간 끝 ${day(s.current_period_end)}</p>
+${s.status === 'active' || s.status === 'past_due' ? action(me, `/dashboard/subscriptions/${s.id}/cancel`, '해지하기') : ''}</li>`)}</ul>` : html`<p>아직 구독이 없어요.</p>`)
+  })],
+  ['POST', /^\/dashboard\/subscriptions\/([\w-]+)\/cancel$/, seller(async (req, me) => {
+    await setCancelled(req.ctx, req.params[0], { sellerId: me.seller_id }, true)
+    return redirect('/dashboard/subscriptions')
+  })],
+  ['GET', /^\/dashboard\/payouts$/, seller(async (req, me) => {
+    const payouts = await rows(req.ctx.db, 'select * from payouts where seller_id = $1 order by created_at desc limit 50', [me.seller_id])
+    const names: Record<string, string> = { pending: '보내는 중', paid: '지급 완료', failed: '지급 실패' }
+    return view(req, me, '정산', html`<p class="sub">매달 14일과 28일에 $50 이상이면 정산해요.</p>
+<ul>${payouts.map((p) => html`<li>${day(p.created_at)} · ${dollars(p.amount_cents)} · ${names[p.status]}<p class="sub">${p.reference}</p></li>`)}</ul>`)
+  })],
+  ['GET', /^\/dashboard\/developers$/, seller(async (req, me) => developers(req, me, html``))],
+  ['POST', /^\/dashboard\/developers\/key$/, seller(async (req, me, input) => {
+    const key = await accounts.createApiKey(req.ctx.db, me.seller_id, input.name ?? '')
+    return developers(req, me, html`<section><p>지금 한 번만 보여 드려요.</p><code>${key}</code></section>`)
+  })],
+  ['POST', /^\/dashboard\/developers\/key\/([\w-]+)\/revoke$/, seller(async (req, me) => {
+    await req.ctx.db.query('update api_keys set revoked_at = now() where id::text = $1 and seller_id = $2', [req.params[0], me.seller_id])
+    return redirect('/dashboard/developers')
+  })],
+  ['POST', /^\/dashboard\/developers\/webhook$/, seller(async (req, me, input) => {
+    const signing = await accounts.addEndpoint(req.ctx.db, me.seller_id, input.url ?? '')
+    return developers(req, me, html`<section><p>서명 비밀값이에요. 지금 한 번만 보여 드려요.</p><code>${signing}</code></section>`)
+  })],
+  ['POST', /^\/dashboard\/developers\/delivery\/([\w-]+)$/, seller(async (req, me) => {
+    await req.ctx.db.query(`update webhook_deliveries d set next_attempt_at = now(), delivered_at = null, attempts = 0
+      from webhook_endpoints e where e.id = d.endpoint_id and d.id::text = $1 and e.seller_id = $2`, [req.params[0], me.seller_id])
+    return redirect('/dashboard/developers')
+  })],
+  ['GET', /^\/admin$/, admin(async (req, me) => {
+    const db = req.ctx.db
+    const sellers = await rows(db, `select s.*, u.email from sellers s join users u on u.id = s.owner_id
+      order by (s.status = 'pending') desc, s.created_at desc limit 100`)
+    const payouts = await rows(db, `select p.*, s.name from payouts p join sellers s on s.id = p.seller_id where p.status = 'pending' order by p.created_at limit 100`)
+    const disputes = await rows(db, `select d.*, s.name from disputes d join orders o on o.id = d.order_id join sellers s on s.id = o.seller_id where d.status = 'open' order by d.created_at limit 100`)
+    const totals = await rows(db, 'select account, sum(amount_cents) as total from ledger_entries group by account order by account')
+    return view(req, me, '운영', html`<h2>판매자</h2><ul>${sellers.map((s) => html`<li><strong>${s.name}</strong> · ${s.status}
+<p class="sub">${s.email} · ${s.website}</p><p>${s.description}</p>
+${action(me, `/admin/sellers/${s.id}`, '승인하기', html`<input type="hidden" name="status" value="approved">`)}
+${action(me, `/admin/sellers/${s.id}`, s.status === 'approved' ? '정지하기' : '거절하기', html`<input type="hidden" name="status" value="${s.status === 'approved' ? 'suspended' : 'rejected'}"><label>사유<input name="reason" required></label>`)}</li>`)}</ul>
+<h2>보낼 정산</h2><ul>${payouts.map((p) => html`<li>${p.name} · ${dollars(p.amount_cents)}
+${action(me, `/admin/payouts/${p.id}`, '보냄으로 표시하기', html`<input type="hidden" name="result" value="paid"><label>송금 번호<input name="reference" required></label>`)}
+${action(me, `/admin/payouts/${p.id}`, '실패로 표시하기', html`<input type="hidden" name="result" value="failed"><label>사유<input name="reference" required></label>`)}</li>`)}</ul>
+<h2>열린 분쟁</h2><ul>${disputes.map((d) => html`<li>${d.name} · ${dollars(d.amount_cents)} · <code>${d.id}</code></li>`)}</ul>
+<h2>원장 합계</h2><ul>${totals.map((t) => html`<li>${t.account} ${dollars(t.total)}</li>`)}</ul>`)
+  })],
+  ['POST', /^\/admin\/sellers\/([\w-]+)$/, admin(async (req, me, input) => {
+    if (!['approved', 'rejected', 'suspended'].includes(input.status)) throw new AppError('bad_status', '상태를 확인해 주세요')
+    await accounts.reviewSeller(req.ctx.db, req.params[0], input.status as 'approved', input.reason ?? '', me.user_id)
+    return redirect('/admin')
+  })],
+  ['POST', /^\/admin\/payouts\/([\w-]+)$/, admin(async (req, me, input) => {
+    await decidePayout(req.ctx, req.params[0], input.result === 'paid', input.reference ?? '', me.user_id)
+    return redirect('/admin')
+  })],
+]
+
+async function developers(req: Request, me: Me, notice: Html) {
+  const db = req.ctx.db
+  const keys = await rows(db, 'select * from api_keys where seller_id = $1 and revoked_at is null order by created_at desc limit 20', [me.seller_id])
+  const deliveries = await rows(db, `select d.* from webhook_deliveries d join webhook_endpoints e on e.id = d.endpoint_id
+    where e.seller_id = $1 order by d.created_at desc limit 30`, [me.seller_id])
+  const endpoint = await one(db, `select string_agg(url, ', ') as urls from webhook_endpoints where seller_id = $1 and active`, [me.seller_id])
+  return view(req, me, '개발', html`${notice}<h2>API 키</h2><ul>${keys.map((k) => html`<li>${k.name} <code>${k.prefix}…</code>${action(me, `/dashboard/developers/key/${k.id}/revoke`, '폐기하기')}</li>`)}</ul>
+${action(me, '/dashboard/developers/key', 'API 키 만들기', html`<label>이름<input name="name"></label>`)}
+<h2>웹훅</h2><p class="sub">${endpoint?.urls ?? '등록한 주소가 없어요.'}</p>
+${action(me, '/dashboard/developers/webhook', '웹훅 추가하기', html`<label>https 주소<input name="url" type="url" required></label>`)}
+<h2>전송 기록</h2><ul>${deliveries.map((d) => html`<li>${d.event} · ${d.delivered_at ? '전달됨' : `응답 ${d.last_status ?? '대기'}`}${action(me, `/dashboard/developers/delivery/${d.id}`, '다시 보내기')}</li>`)}</ul>`)
+}
