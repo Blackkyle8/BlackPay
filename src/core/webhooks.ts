@@ -1,6 +1,7 @@
 import { createHmac } from 'node:crypto'
 import { lookup } from 'node:dns/promises'
-import { BlockList, isIP } from 'node:net'
+import { request } from 'node:https'
+import { BlockList, isIP, type LookupFunction } from 'node:net'
 import { rows, type Db, type Tx } from '../db.ts'
 import { AppError } from '../util.ts'
 
@@ -9,7 +10,7 @@ const BACKOFF_MINUTES = [1, 5, 30, 120, 360, 1440]
 const blocked = new BlockList()
 for (const [net, bits] of [['0.0.0.0', 8], ['10.0.0.0', 8], ['100.64.0.0', 10], ['127.0.0.0', 8], ['169.254.0.0', 16], ['172.16.0.0', 12], ['192.168.0.0', 16], ['224.0.0.0', 3]] as const)
   blocked.addSubnet(net, bits, 'ipv4')
-for (const [net, bits] of [['::', 128], ['::1', 128], ['fc00::', 7], ['fe80::', 10], ['::ffff:0:0', 96]] as const)
+for (const [net, bits] of [['::', 128], ['::1', 128], ['fc00::', 7], ['fe80::', 10], ['64:ff9b::', 96], ['64:ff9b:1::', 48], ['2002::', 16]] as const)
   blocked.addSubnet(net, bits, 'ipv6')
 
 /** Only public https addresses, so a webhook cannot reach our own network. */
@@ -18,6 +19,11 @@ export async function assertPublicUrl(url: string): Promise<void> {
   if (parsed.protocol !== 'https:') throw new AppError('bad_url', 'https 주소를 넣어 주세요')
   const host = parsed.hostname.replace(/^\[|\]$/g, '')
   const addresses = isIP(host) ? [{ address: host, family: isIP(host) }] : await lookup(host, { all: true })
+  checkAddresses(addresses)
+}
+
+/** IPv4-mapped IPv6 addresses are matched against the IPv4 rules by BlockList itself. */
+function checkAddresses(addresses: { address: string; family: number }[]) {
   if (addresses.some((a) => blocked.check(a.address, a.family === 6 ? 'ipv6' : 'ipv4')))
     throw new AppError('bad_url', '공개된 주소를 넣어 주세요')
 }
@@ -33,10 +39,25 @@ export async function enqueue(tx: Tx, sellerId: string, event: string, data: unk
 
 export interface Sender { (url: string, body: string, headers: Record<string, string>): Promise<number> }
 
+/** The address is checked at the moment of connecting, so DNS cannot change in between. */
+const checkedLookup: LookupFunction = (host, options, callback) => {
+  lookup(host, { all: true }).then((addresses) => {
+    checkAddresses(addresses)
+    if (options.all) callback(null, addresses)
+    else callback(null, addresses[0].address, addresses[0].family)
+  }).catch((error) => callback(error, ''))
+}
+
 export const httpSender: Sender = async (url, body, headers) => {
   await assertPublicUrl(url)
-  const response = await fetch(url, { method: 'POST', body, headers, redirect: 'manual', signal: AbortSignal.timeout(10_000) })
-  return response.status
+  return new Promise((resolve, reject) => {
+    const sending = request(url, { method: 'POST', headers, lookup: checkedLookup, signal: AbortSignal.timeout(10_000) }, (response) => {
+      response.resume()
+      resolve(response.statusCode ?? 0)
+    })
+    sending.on('error', reject)
+    sending.end(body)
+  })
 }
 
 export async function deliver(db: Db, send: Sender = httpSender, now = new Date()) {

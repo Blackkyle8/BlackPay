@@ -13,7 +13,14 @@ export interface Request {
   cookies: Record<string, string>
   ip: string
 }
-export interface Config { publicUrl: string; stripePublishableKey?: string }
+export interface Config {
+  publicUrl: string
+  stripePublishableKey?: string
+  /** How many proxies in front of us add to X-Forwarded-For. 0 trusts none. */
+  proxyHops?: number
+  /** 64 hex characters; bank details are encrypted with it. */
+  payoutKey: string
+}
 export interface Response { status: number; headers: Record<string, string>; body: string }
 export type Route = [method: string, path: RegExp, run: (req: Request) => Promise<Response>]
 
@@ -47,6 +54,13 @@ export function send(res: ServerResponse, response: Response, secure: boolean) {
     ...response.headers,
   })
   res.end(response.body)
+}
+
+/** The address the outermost trusted proxy saw; anything before it is the caller's own claim. */
+export function clientIp(socket: string, forwarded: string | undefined, hops: number): string {
+  if (!hops) return socket
+  const chain = (forwarded ?? '').split(',').map((a) => a.trim()).filter(Boolean)
+  return chain[chain.length - hops] ?? socket
 }
 
 const hits = new Map<string, { count: number; reset: number }>()

@@ -7,13 +7,17 @@ import type { Context } from './sales.ts'
 /** Prepares payouts. A person sends the money and then marks each one paid. */
 export async function buildPayouts(ctx: Context) {
   const made: Record<string, any>[] = []
-  for (const seller of await rows(ctx.db, `select id from sellers where status = 'approved'`)) {
+  // No account, or one changed in the last three days, waits.
+  for (const seller of await rows(ctx.db, `select id from sellers where status = 'approved' and payout_account is not null
+      and payout_account_changed_at <= $1::timestamptz - interval '3 days'`, [ctx.now()])) {
     await transaction(ctx.db, async (tx) => {
       await tx.query('select 1 from sellers where id = $1 for update', [seller.id])
       if (await one(tx, `select 1 from payouts where seller_id = $1 and status = 'pending'`, [seller.id])) return
       const { available } = await balance(tx, seller.id, ctx.now())
       if (available < policy.payout.minimumCents) return
-      const payout = (await one(tx, 'insert into payouts (seller_id, amount_cents) values ($1,$2) returning *', [seller.id, available]))!
+      // The account is copied: what an admin pays is what was on file when the payout was made.
+      const payout = (await one(tx, `insert into payouts (seller_id, amount_cents, account)
+        select id, $2, payout_account from sellers where id = $1 returning *`, [seller.id, available]))!
       await post(tx, { sellerId: seller.id, payoutId: payout.id, memo: 'payout prepared' }, [
         { account: 'seller', amount: available },
         { account: 'payout_clearing', amount: -available },

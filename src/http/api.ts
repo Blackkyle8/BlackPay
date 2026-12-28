@@ -3,7 +3,7 @@ import { refund } from '../core/refunds.ts'
 import { createCheckout, publicOrder } from '../core/sales.ts'
 import { setCancelled } from '../core/subscriptions.ts'
 import { one, rows } from '../db.ts'
-import { AppError } from '../util.ts'
+import { AppError, sha256 } from '../util.ts'
 import { json, type Request, type Response, type Route } from './kit.ts'
 
 const api = (run: (req: Request, sellerId: string, body: any) => Promise<Response>) => async (req: Request) => {
@@ -32,16 +32,29 @@ export const apiRoutes: Route[] = [
   }), 201))],
   ['POST', /^\/v1\/checkouts$/, api(async (req, seller, body) => {
     const key = req.headers['idempotency-key'] as string | undefined
+    const hash = sha256(req.body)
     if (key) {
-      const saved = await one(req.ctx.db, 'select response from idempotency where seller_id = $1 and key = $2', [seller, key])
-      if (saved) return json(saved.response, 200)
+      // The row is claimed before anything is made, so two requests at once cannot both make one.
+      const claimed = await one(req.ctx.db, `insert into idempotency (seller_id, key, request_hash) values ($1,$2,$3)
+        on conflict do nothing returning key`, [seller, key, hash])
+      if (!claimed) {
+        const saved = await one(req.ctx.db, 'select response, request_hash from idempotency where seller_id = $1 and key = $2', [seller, key])
+        if (saved?.request_hash !== hash) throw new AppError('key_reused', '같은 Idempotency-Key 로 다른 요청을 보냈어요', 422)
+        if (!saved.response) throw new AppError('in_progress', '같은 요청을 처리하고 있어요', 409)
+        return json(saved.response, 200)
+      }
     }
-    const checkout = await createCheckout(req.ctx, seller, {
-      priceId: String(body.price_id ?? ''), email: body.email, custom: body.custom, successUrl: body.success_url,
-    })
-    const response = { id: checkout.id, url: `${req.config.publicUrl}/checkout/${checkout.id}`, expires_at: checkout.expires_at }
-    if (key) await req.ctx.db.query('insert into idempotency (seller_id, key, response) values ($1,$2,$3) on conflict do nothing', [seller, key, response])
-    return json(response, 201)
+    try {
+      const checkout = await createCheckout(req.ctx, seller, {
+        priceId: String(body.price_id ?? ''), email: body.email, custom: body.custom, successUrl: body.success_url,
+      })
+      const response = { id: checkout.id, url: `${req.config.publicUrl}/checkout/${checkout.id}`, expires_at: checkout.expires_at }
+      if (key) await req.ctx.db.query('update idempotency set response = $3 where seller_id = $1 and key = $2', [seller, key, response])
+      return json(response, 201)
+    } catch (error) {
+      if (key) await req.ctx.db.query('delete from idempotency where seller_id = $1 and key = $2 and response is null', [seller, key])
+      throw error
+    }
   })],
   ['GET', /^\/v1\/orders$/, api(async (req, seller) => {
     const { limit, before } = paging(req)
