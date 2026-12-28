@@ -24,6 +24,8 @@ import { migrate } from './migrate.ts'
 import { FakeProvider } from './providers/fake.ts'
 import { StripeProvider } from './providers/stripe.ts'
 
+// These tests erase the public schema, so they only ever run against a local database.
+if (!['127.0.0.1', 'localhost'].includes(new URL(process.env.DATABASE_URL!).hostname)) throw new Error('tests need a local database')
 const db = connect(process.env.DATABASE_URL!)
 const provider = new FakeProvider()
 let clock = new Date('2027-01-31T12:00:00Z')

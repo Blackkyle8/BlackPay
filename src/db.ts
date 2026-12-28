@@ -8,8 +8,25 @@ export type Db = pg.Pool
 export type Tx = pg.PoolClient | pg.Pool
 export type Row = Record<string, any>
 
-export function connect(url: string): Db {
-  const pool = new pg.Pool({ connectionString: url, max: 5 })
+export interface Shared {
+  /** Our own schema in a database that other services also use. */
+  schema: string
+  /** The database we expect to be in; anything else is refused. */
+  database: string
+  /** A session-mode port: a transaction pooler would forget the search path. */
+  port?: number
+}
+
+export function connect(url: string, shared?: Shared): Db {
+  if (shared && !/^[a-z][a-z0-9_]{0,62}$/.test(shared.schema)) throw new Error('bad schema name')
+  if (shared?.port) {
+    const parsed = new URL(url)
+    parsed.port = String(shared.port)
+    url = parsed.toString()
+  }
+  // Set when the connection is made, so no query can run before it. Only our schema:
+  // nothing of another service can be read or written by an unqualified name.
+  const pool = new pg.Pool({ connectionString: url, max: 5, ...(shared ? { options: `-c search_path=${shared.schema}` } : {}) })
   // An idle connection the database closed must not take the server down; the next query reconnects.
   pool.on('error', (error) => console.error('database connection lost', error.message))
   return pool
@@ -36,4 +53,13 @@ export async function transaction<T>(db: Db, run: (tx: pg.PoolClient) => Promise
   } finally {
     client.release()
   }
+}
+
+/** Makes our schema and refuses to start anywhere but in it. */
+export async function claimSchema(db: Db, shared: Shared) {
+  const found = (await one(db, 'select current_database() as name'))!
+  if (found.name !== shared.database) throw new Error(`connected to ${found.name}, not ${shared.database}`)
+  await db.query(`create schema if not exists "${shared.schema}"`)
+  const now = (await one(db, 'select current_schema() as name'))!
+  if (now.name !== shared.schema) throw new Error(`search path is ${now.name}, not ${shared.schema}`)
 }
