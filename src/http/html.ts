@@ -27,6 +27,7 @@ section,li{background:var(--card);border-radius:12px;padding:16px;margin:8px 0}
 ul{list-style:none;padding:0}
 label{display:block;margin:12px 0 4px;color:var(--sub);font-size:13px}
 input,select,textarea{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);font:inherit}
+input[type=checkbox]{width:auto;min-height:0;margin-right:8px}
 button{min-height:44px;padding:0 16px;margin-top:12px;border:0;border-radius:8px;background:#ff7500;color:#14161c;font:inherit;font-weight:600}
 nav form button{margin:0;background:none;color:var(--sub);font-weight:400}
 code{font-size:13px}.sub{color:var(--sub);font-size:13px}a{color:var(--main)}:focus-visible{outline:2px solid var(--main)}

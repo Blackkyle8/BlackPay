@@ -3,7 +3,7 @@ import { balance } from '../core/ledger.ts'
 import { changePassword, checkSecondFactor, newRecoveryCodes, sendVerification } from '../core/recovery.ts'
 import { queueMail } from '../core/mail.ts'
 import { decidePayout } from '../core/payouts.ts'
-import { checkTotp, newTotpSecret, open, seal } from '../core/security.ts'
+import { checkTotp, enableTotp, newTotpSecret, open, seal } from '../core/security.ts'
 import { refund } from '../core/refunds.ts'
 import { setCancelled } from '../core/subscriptions.ts'
 import { one, rows } from '../db.ts'
@@ -71,8 +71,9 @@ export const dashboardRoutes: Route[] = [
   ['POST', /^\/dashboard\/security$/, signedIn(async (req, me, input) => {
     limit(`totp:${me.user_id}`)
     if (me.totp_enabled) throw new AppError('exists', '이미 켜져 있어요', 409)
-    await checkTotp(req.ctx.db, me.user_id, input.code ?? '')
-    await req.ctx.db.query('update users set totp_enabled = true where id = $1', [me.user_id])
+    if (!me.email_verified) throw new AppError('unverified', '메일 주소를 먼저 확인해 주세요', 403)
+    await accounts.signIn(req.ctx.db, me.email, input.password ?? '')
+    await enableTotp(req.ctx.db, me.user_id, sha256(req.cookies.session), input.code ?? '')
     await queueMail(req.ctx.db, me.email, '[BlackPay] 2차 인증이 켜졌어요', '직접 켜지 않았다면 바로 알려 주세요.\n')
     return securityPage(req, { ...me, totp_enabled: true }, codesNotice(await newRecoveryCodes(req.ctx.db, me.user_id)))
   })],
@@ -192,13 +193,14 @@ async function securityPage(req: Request, me: Me, notice: Html) {
     return view(req, me, '보안', html`${notice}<p>2차 인증이 켜져 있어요.</p>
 <form method="post" action="/dashboard/security/codes">${csrf(me)}<label for="code">인증 번호</label><input id="code" name="code" inputmode="numeric" required><button>복구 코드 새로 받기</button></form>${password}`)
   }
-  let { totp_secret: key } = (await one(req.ctx.db, 'select totp_secret from users where id = $1', [me.user_id]))!
-  if (!key) {
-    key = newTotpSecret()
-    await req.ctx.db.query('update users set totp_secret = $2 where id = $1', [me.user_id, key])
+  if (!me.email_verified) {
+    return view(req, me, '보안', html`${notice}<p>2차 인증은 <a href="/dashboard">메일 주소를 확인한 뒤에</a> 켤 수 있어요.</p>${password}`)
   }
+  const key: string = me.totp_pending ?? newTotpSecret()
+  if (!me.totp_pending) await req.ctx.db.query('update sessions set totp_pending = $2 where token_hash = $1', [sha256(req.cookies.session), key])
   return view(req, me, '보안', html`${notice}<p>인증 앱에 아래 키를 직접 추가한 뒤, 보이는 6자리를 넣어 주세요.</p>
 <section><code>${key}</code></section>
 <p class="sub"><a href="otpauth://totp/BlackPay:${encodeURIComponent(me.email)}?secret=${key}&issuer=BlackPay">이 기기의 인증 앱으로 열기</a></p>
-<form method="post">${csrf(me)}<label for="code">인증 번호</label><input id="code" name="code" inputmode="numeric" required><button>2차 인증 켜기</button></form>${password}`)
+<form method="post">${csrf(me)}<label for="password">비밀번호</label><input id="password" name="password" type="password" required autocomplete="current-password">
+<label for="code">인증 번호</label><input id="code" name="code" inputmode="numeric" required><button>2차 인증 켜기</button></form>${password}`)
 }

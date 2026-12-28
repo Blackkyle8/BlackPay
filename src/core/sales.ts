@@ -31,6 +31,11 @@ export async function getCheckout(db: Tx, id: string) {
     join sellers s on s.id = c.seller_id where c.id::text = $1`, [id])
 }
 
+const REGIONS: Record<string, string[]> = {
+  US: 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA PR RI SC SD TN TX UT VT VA WA WV WI WY'.split(' '),
+  CA: 'AB BC MB NB NL NS NT NU ON PE QC SK YT'.split(' '),
+}
+
 export interface Buyer { email: string; country: string; postal?: string; region?: string }
 
 /**
@@ -46,8 +51,9 @@ export async function startPayment(ctx: Context, checkoutId: string, input: Buye
   if (!EMAIL.test(email) || email.length > 254) throw new AppError('bad_email', '메일 주소를 확인해 주세요')
   if (!/^[A-Z]{2}$/.test(country)) throw new AppError('bad_country', '나라를 골라 주세요')
   if (country === 'US' && !postal) throw new AppError('postal_required', '미국은 우편번호가 필요해요')
+  if (region && !REGIONS[country]?.includes(region)) throw new AppError('bad_region', '주 코드를 확인해 주세요')
   if (country === 'US' && !region) throw new AppError('region_required', '미국은 주 코드가 필요해요')
-  if (country === 'CA' && !postal && !region) throw new AppError('postal_required', '캐나다는 우편번호나 주가 필요해요')
+  if (country === 'CA' && !region) throw new AppError('region_required', '캐나다는 주 코드가 필요해요')
   const c = await getCheckout(ctx.db, checkoutId)
   if (!c) throw new AppError('not_found', '결제창을 찾지 못했어요', 404)
   if (c.status === 'complete') throw new AppError('already_paid', '이미 결제가 끝났어요', 409)

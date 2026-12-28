@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { one, rows, transaction, type Db } from '../db.ts'
+import { one, rows, transaction, type Db, type Tx } from '../db.ts'
 import { AppError } from '../util.ts'
 
 /** A calendar month in UTC, "2027-01". */
@@ -10,26 +10,40 @@ export function month(value: string): { from: Date; to: Date } {
   return { from: new Date(Date.UTC(year, m - 1, 1)), to: new Date(Date.UTC(year, m, 1)) }
 }
 
-/** Sales, tax taken and tax paid over in one month, by place. Refunds and disputes are netted off. */
+/**
+ * Sales and tax taken in one month, by place, refunds and disputes netted off.
+ * `paid` is what was paid over for that month, whenever it was sent.
+ */
 export async function taxReport(db: Db, period: string) {
   const { from, to } = month(period)
-  return rows(db, `select coalesce(o.country, l.country, '??') as country, coalesce(o.region, l.region, '') as region,
-      coalesce(sum(l.amount_cents) filter (where l.account = 'cash' and l.memo not in ('dispute fee','tax paid')), 0) as gross,
-      coalesce(-sum(l.amount_cents) filter (where l.account = 'tax_payable' and l.memo <> 'tax paid'), 0) as tax,
-      coalesce(sum(l.amount_cents) filter (where l.account = 'tax_payable' and l.memo = 'tax paid'), 0) as paid
-    from ledger_entries l left join orders o on o.id = l.order_id
-    where l.created_at >= $1 and l.created_at < $2 and l.account in ('cash','tax_payable') and (o.id is not null or l.memo = 'tax paid')
-    group by 1, 2 order by 1, 2`, [from, to])
+  return rows(db, `select country, region, coalesce(sum(gross),0) as gross, coalesce(sum(tax),0) as tax, coalesce(sum(paid),0) as paid from (
+      select coalesce(o.country, '??') as country, coalesce(o.region, '') as region,
+        case when l.account = 'cash' and l.memo <> 'dispute fee' then l.amount_cents else 0 end as gross,
+        case when l.account = 'tax_payable' then -l.amount_cents else 0 end as tax, 0 as paid
+      from ledger_entries l join orders o on o.id = l.order_id
+      where l.created_at >= $1 and l.created_at < $2 and l.account in ('cash','tax_payable')
+      union all
+      select country, region, 0, 0, amount_cents from tax_payments where period = $3 and cancelled_at is null
+    ) x group by 1, 2 order by 1, 2`, [from, to, period])
 }
 
 /** Tax still owed to each place, over all time. */
-export const taxOwed = (db: Db) => rows(db, `select coalesce(o.country, l.country, '??') as country,
+export const taxOwed = (db: Tx) => rows(db, `select coalesce(o.country, l.country, '??') as country,
     coalesce(o.region, l.region, '') as region, -sum(l.amount_cents) as owed
   from ledger_entries l left join orders o on o.id = l.order_id where l.account = 'tax_payable'
   group by 1, 2 having sum(l.amount_cents) <> 0 order by 1, 2`)
 
+type Place = { country: string; region: string }
+
+async function taxLines(tx: Tx, place: Place, amount: number, memo: string, now: Date) {
+  const txn = randomUUID()
+  for (const [account, value] of [['tax_payable', amount], ['cash', -amount]] as const)
+    await tx.query(`insert into ledger_entries (txn, account, amount_cents, memo, country, region, created_at, available_at)
+      values ($1,$2,$3,$4,$5,$6,$7,$7)`, [txn, account, value, memo, place.country, place.region, now])
+}
+
 /** Records tax already sent to an authority. It does not send money. */
-export async function recordTaxPayment(db: Db, input: { country: string; region?: string; period: string; amountCents: number; reference: string }, actor: string, now: Date) {
+export async function recordTaxPayment(db: Db, input: { country: string; region?: string; period: string; amountCents: number; reference: string; more?: boolean }, actor: string, now: Date) {
   const country = input.country.trim().toUpperCase()
   const region = input.region?.trim().toUpperCase() ?? ''
   const reference = input.reference.trim()
@@ -38,16 +52,28 @@ export async function recordTaxPayment(db: Db, input: { country: string; region?
   if (!Number.isInteger(input.amountCents) || input.amountCents <= 0) throw new AppError('bad_amount', '금액을 확인해 주세요')
   if (!reference) throw new AppError('missing', '납부 번호를 적어 주세요')
   await transaction(db, async (tx) => {
+    const owed = (await taxOwed(tx)).find((r) => r.country === country && r.region === region)?.owed ?? 0
+    if (input.amountCents > owed && !input.more)
+      throw new AppError('over_owed', '남은 세금보다 큰 금액이에요. 맞다면 확인 칸을 표시해 주세요', 409)
     const made = await one(tx, `insert into tax_payments (country, region, period, amount_cents, reference, actor, created_at)
       values ($1,$2,$3,$4,$5,$6,$7) on conflict do nothing returning id`, [country, region, input.period, input.amountCents, reference, actor, now])
     if (!made) throw new AppError('exists', '같은 납부 번호가 이미 있어요', 409)
-    const txn = randomUUID()
-    for (const [account, amount] of [['tax_payable', input.amountCents], ['cash', -input.amountCents]] as const)
-      await tx.query(`insert into ledger_entries (txn, account, amount_cents, memo, country, region, created_at, available_at)
-        values ($1,$2,$3,'tax paid',$4,$5,$6,$6)`, [txn, account, amount, country, region, now])
+    await taxLines(tx, { country, region }, input.amountCents, 'tax paid', now)
     await tx.query(`insert into audit_log (actor, action, target, detail) values ($1,'tax_paid',$2,$3)`, [actor, `${country} ${region} ${input.period}`, reference])
   })
 }
+
+/** Undoes a payment entered by mistake with an opposite entry; nothing is erased. */
+export async function cancelTaxPayment(db: Db, id: string, actor: string, now: Date) {
+  await transaction(db, async (tx) => {
+    const p = await one(tx, 'update tax_payments set cancelled_at = $2 where id::text = $1 and cancelled_at is null returning *', [id, now])
+    if (!p) throw new AppError('not_found', '취소할 납부 기록을 찾지 못했어요', 404)
+    await taxLines(tx, { country: p.country, region: p.region }, -Number(p.amount_cents), 'tax payment cancelled', now)
+    await tx.query(`insert into audit_log (actor, action, target, detail) values ($1,'tax_payment_cancelled',$2,$3)`, [actor, p.id, p.reference])
+  })
+}
+
+export const taxPayments = (db: Db) => rows(db, 'select * from tax_payments where cancelled_at is null order by created_at desc limit 50')
 
 export const JOURNAL_LIMIT = 100_000
 

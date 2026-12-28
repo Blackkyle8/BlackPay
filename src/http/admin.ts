@@ -107,7 +107,10 @@ ${['paid', 'partially_refunded'].includes(o.status) ? action(me, `/admin/orders/
 <form method="post" action="/admin/accounting/payments">${csrf(me)}<label for="country">나라 코드</label><input id="country" name="country" maxlength="2" required>
 <label for="region">주 코드 (있으면)</label><input id="region" name="region" maxlength="3"><label for="period">신고 달</label><input id="period" name="period" type="month" required>
 <label for="amount">금액 (USD)</label><input id="amount" name="amount" type="number" min="0.01" step="0.01" required>
-<label for="reference">납부 번호</label><input id="reference" name="reference" required><button>기록하기</button></form>`)
+<label for="reference">납부 번호</label><input id="reference" name="reference" required>
+<label><input type="checkbox" name="more" value="yes"> 남은 세금보다 커도 기록해요</label><button>기록하기</button></form>
+<h2>납부 기록</h2><ul>${(await accounting.taxPayments(req.ctx.db)).map((p) => html`<li>${p.country} ${p.region} · ${p.period} · ${dollars(p.amount_cents)}<p class="sub">${p.reference}</p>
+${action(me, `/admin/accounting/payments/${p.id}/cancel`, '잘못 적었어요, 취소하기')}</li>`)}</ul>`)
   })],
   ['GET', /^\/admin\/accounting\/tax\.csv$/, admin(async (req) => {
     const at = period(req)
@@ -121,8 +124,12 @@ ${['paid', 'partially_refunded'].includes(o.status) ? action(me, `/admin/orders/
   ['POST', /^\/admin\/accounting\/payments$/, admin(async (req, me, input) => {
     await accounting.recordTaxPayment(req.ctx.db, {
       country: input.country ?? '', region: input.region, period: input.period ?? '',
-      amountCents: Math.round(Number(input.amount) * 100), reference: input.reference ?? '',
+      amountCents: Math.round(Number(input.amount) * 100), reference: input.reference ?? '', more: input.more === 'yes',
     }, me.user_id, req.ctx.now())
+    return redirect('/admin/accounting')
+  })],
+  ['POST', /^\/admin\/accounting\/payments\/([\w-]+)\/cancel$/, admin(async (req, me) => {
+    await accounting.cancelTaxPayment(req.ctx.db, req.params[0], me.user_id, req.ctx.now())
     return redirect('/admin/accounting')
   })],
   ['GET', /^\/admin\/users$/, admin(async (req, me) => {
