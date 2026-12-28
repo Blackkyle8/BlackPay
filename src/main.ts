@@ -7,7 +7,8 @@ import { noticeRenewals, renewDue } from './core/subscriptions.ts'
 import { reportTax } from './core/tax.ts'
 import { deliver } from './core/webhooks.ts'
 import policy from '../config/policy.json' with { type: 'json' }
-import { connect, rows } from './db.ts'
+import { claimSchema, connect, rows, type Shared } from './db.ts'
+import { seedDemo } from './demo.ts'
 import { server } from './http/server.ts'
 import { migrate } from './migrate.ts'
 import { FakeProvider } from './providers/fake.ts'
@@ -19,13 +20,20 @@ function env(name: string): string {
   return value
 }
 
-const db = connect(env('DATABASE_URL'))
+// Sharing another service's database: everything below lives in one schema of it.
+const shared: Shared | undefined = process.env.DB_SCHEMA
+  ? { schema: process.env.DB_SCHEMA, database: env('DB_NAME'), port: Number(process.env.DB_PORT) || undefined }
+  : undefined
+const db = connect(env(process.env.DB_URL_ENV ?? 'DATABASE_URL'), shared)
+if (shared) await claimSchema(db, shared)
 await migrate(db)
 // The provider is named on purpose: a missing key must never fall back to test money.
 const kind = env('PROVIDER')
 if (kind !== 'fake' && kind !== 'stripe') throw new Error('PROVIDER is fake or stripe')
 const provider = kind === 'fake' ? new FakeProvider() : new StripeProvider(env('STRIPE_SECRET_KEY'), env('STRIPE_WEBHOOK_SECRET'))
 const ctx: Context = { db, provider, now: () => new Date() }
+// Ready-made accounts to look around with, in test mode only.
+if (kind === 'fake' && process.env.DEMO_PASSWORD) await seedDemo(ctx, process.env.DEMO_PASSWORD)
 // Printed mail holds sign-in links, so it is for test mode only.
 const mailKind = env('MAILER')
 if (mailKind !== 'resend' && !(mailKind === 'console' && kind === 'fake')) throw new Error('MAILER is resend, or console in test mode')
