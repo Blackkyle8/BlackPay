@@ -28,7 +28,7 @@ function paging(req: Request) {
 export const apiRoutes: Route[] = [
   ['GET', /^\/v1\/products$/, api(async (req, seller) => json({ data: await accounts.listProducts(req.ctx.db, seller) }))],
   ['POST', /^\/v1\/products$/, api(async (req, seller, body) => json(await accounts.createProduct(req.ctx.db, seller, {
-    name: String(body.name ?? ''), description: String(body.description ?? ''), amountCents: body.amount, interval: body.interval,
+    name: String(body.name ?? ''), description: String(body.description ?? ''), amountCents: body.amount, interval: body.interval, trialDays: body.trial_days,
   }), 201))],
   ['POST', /^\/v1\/checkouts$/, api(async (req, seller, body) => {
     const key = req.headers['idempotency-key'] as string | undefined
@@ -46,7 +46,7 @@ export const apiRoutes: Route[] = [
     }
     try {
       const checkout = await createCheckout(req.ctx, seller, {
-        priceId: String(body.price_id ?? ''), email: body.email, custom: body.custom, successUrl: body.success_url,
+        priceId: String(body.price_id ?? ''), email: body.email, custom: body.custom, successUrl: body.success_url, affiliate: body.affiliate,
       })
       const response = { id: checkout.id, url: `${req.config.publicUrl}/checkout/${checkout.id}`, expires_at: checkout.expires_at }
       if (key) await req.ctx.db.query('update idempotency set response = $3 where seller_id = $1 and key = $2', [seller, key, response])
@@ -81,6 +81,15 @@ export const apiRoutes: Route[] = [
   ['POST', /^\/v1\/subscriptions\/([\w-]+)\/(cancel|resume)$/, api(async (req, seller) =>
     json(await setCancelled(req.ctx, req.params[0], { sellerId: seller }, req.params[1] === 'cancel')))],
   ['POST', /^\/v1\/licenses\/validate$/, api(async (req, seller, body) => {
+    // A subscription (also one still on its free trial) is judged by the subscription itself.
+    const sub = await one(req.ctx.db, `select s.price_id, s.status, s.current_period_end,
+        (select status from orders where subscription_id = s.id order by created_at desc limit 1) as last_order
+      from subscriptions s where s.license_key = $1 and s.seller_id = $2`, [String(body.key ?? ''), seller])
+    if (sub) {
+      const live = sub.status === 'paused' ? sub.current_period_end > req.ctx.now() : sub.status !== 'expired'
+      const valid = live && !['refunded', 'disputed', 'lost'].includes(sub.last_order)
+      return json({ valid, price_id: valid ? sub.price_id : null })
+    }
     const order = await one(req.ctx.db, `select o.status, o.price_id, s.status as subscription_status
       from orders o left join subscriptions s on s.id = o.subscription_id where o.license_key = $1 and o.seller_id = $2`,
       [String(body.key ?? ''), seller])

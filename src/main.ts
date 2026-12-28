@@ -8,7 +8,7 @@ import { reportTax } from './core/tax.ts'
 import { deliver } from './core/webhooks.ts'
 import policy from '../config/policy.json' with { type: 'json' }
 import { claimSchema, connect, rows, type Shared } from './db.ts'
-import { seedDemo } from './demo.ts'
+import { seedDemo, seedOffers } from './demo.ts'
 import { server } from './http/server.ts'
 import { migrate } from './migrate.ts'
 import { FakeProvider } from './providers/fake.ts'
@@ -31,9 +31,12 @@ await migrate(db)
 const kind = env('PROVIDER')
 if (kind !== 'fake' && kind !== 'stripe') throw new Error('PROVIDER is fake or stripe')
 const provider = kind === 'fake' ? new FakeProvider() : new StripeProvider(env('STRIPE_SECRET_KEY'), env('STRIPE_WEBHOOK_SECRET'))
-const ctx: Context = { db, provider, now: () => new Date() }
+const ctx: Context = { db, provider, now: () => new Date(), publicUrl: process.env.PUBLIC_URL }
 // Ready-made accounts to look around with, in test mode only.
-if (kind === 'fake' && process.env.DEMO_PASSWORD) await seedDemo(ctx, process.env.DEMO_PASSWORD)
+if (kind === 'fake' && process.env.DEMO_PASSWORD) {
+  await seedDemo(ctx, process.env.DEMO_PASSWORD)
+  await seedOffers(ctx)
+}
 // Printed mail holds sign-in links, so it is for test mode only.
 const mailKind = env('MAILER')
 if (mailKind !== 'resend' && !(mailKind === 'console' && kind === 'fake')) throw new Error('MAILER is resend, or console in test mode')

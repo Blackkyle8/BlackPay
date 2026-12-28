@@ -42,6 +42,8 @@ export interface PaymentProvider {
   findInvoicePayment(customerId: string, invoiceId: string): Promise<PaymentResult | undefined>
   /** Saving a new card for later charges. */
   createSetup(customerId: string): Promise<{ setupId: string; clientSecret: string }>
+  /** A new customer whose card is saved without being charged, for a free trial. */
+  createTrialSetup(email: string, idempotencyKey: string): Promise<{ setupId: string; clientSecret: string; customerId: string }>
   getSetup(setupId: string): Promise<{ succeeded: boolean; customerId?: string; methodId?: string }>
   /** Records a tax calculation as a sale, so it appears in the tax reports. */
   recordTax(calculationId: string, reference: string): Promise<{ taxTransaction: string }>

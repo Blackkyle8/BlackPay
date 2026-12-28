@@ -58,6 +58,11 @@ export class FakeProvider implements PaymentProvider {
     return { setupId, clientSecret: `${setupId}_secret` }
   }
 
+  async createTrialSetup(email: string) {
+    const customerId = `fake_cus_${email}`
+    return { ...(await this.createSetup(customerId)), customerId }
+  }
+
   async getSetup(setupId: string) {
     const customerId = this.setups.get(setupId)
     return { succeeded: !!customerId, customerId, methodId: 'fake_card_new' }

@@ -10,6 +10,9 @@ export interface Request {
   params: string[]
   headers: IncomingMessage['headers']
   body: string
+  /** Set for a file upload, instead of `body`. */
+  fields?: Record<string, string>
+  file?: { name: string; bytes: Buffer }
   cookies: Record<string, string>
   ip: string
 }
@@ -21,7 +24,7 @@ export interface Config {
   /** 64 hex characters; bank details are encrypted with it. */
   payoutKey: string
 }
-export interface Response { status: number; headers: Record<string, string>; body: string }
+export interface Response { status: number; headers: Record<string, string>; body: string | Buffer }
 export type Route = [method: string, path: RegExp, run: (req: Request) => Promise<Response>]
 
 export const htmlResponse = (body: string, status = 200): Response =>
@@ -33,16 +36,41 @@ export const redirect = (to: string, cookie?: string): Response =>
 
 export const form = (req: Request): Record<string, string> => Object.fromEntries(new URLSearchParams(req.body))
 
-export async function readBody(message: IncomingMessage): Promise<string> {
+async function readBytes(message: IncomingMessage, max: number): Promise<Buffer> {
   const chunks: Buffer[] = []
   let size = 0
   for await (const chunk of message) {
     size += chunk.length
-    if (size > 100_000) throw new AppError('too_large', '요청이 너무 커요', 413)
+    if (size > max) throw new AppError('too_large', '요청이 너무 커요', 413)
     chunks.push(chunk)
   }
-  return Buffer.concat(chunks).toString('utf8')
+  return Buffer.concat(chunks)
 }
+
+export const readBody = async (message: IncomingMessage) => (await readBytes(message, 100_000)).toString('utf8')
+
+/** A form with one file, read with the platform's own parser. */
+export async function readUpload(message: IncomingMessage, max: number) {
+  const bytes = await readBytes(message, max + 100_000)
+  let data: FormData
+  try {
+    data = await new globalThis.Response(new Uint8Array(bytes), { headers: { 'content-type': message.headers['content-type'] ?? '' } }).formData()
+  } catch {
+    throw new AppError('bad_upload', '파일을 읽지 못했어요')
+  }
+  const fields: Record<string, string> = {}
+  let file: { name: string; bytes: Buffer } | undefined
+  for (const [name, value] of data) {
+    if (typeof value === 'string') fields[name] = value
+    else file = { name: value.name, bytes: Buffer.from(await value.arrayBuffer()) }
+  }
+  return { fields, file }
+}
+
+export const download = (name: string, data: Buffer): Response => ({
+  status: 200, body: data,
+  headers: { 'Content-Type': 'application/octet-stream', 'Content-Disposition': `attachment; filename*=UTF-8''${encodeURIComponent(name)}` },
+})
 
 export function send(res: ServerResponse, response: Response, secure: boolean) {
   res.writeHead(response.status, {
