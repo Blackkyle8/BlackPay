@@ -6,6 +6,7 @@ import type { AddressInfo } from 'node:net'
 import * as accounts from './core/accounts.ts'
 import { handleProviderEvent } from './core/events.ts'
 import { balance } from './core/ledger.ts'
+import { csv, taxOwed, taxReport } from './core/accounting.ts'
 import { sendMail } from './core/mail.ts'
 import { buildPayouts, decidePayout } from './core/payouts.ts'
 import { reconcile } from './core/reconcile.ts'
@@ -86,7 +87,7 @@ async function buy(priceId: string, email = 'buyer@example.com', country = 'KR')
   const path = `/checkout/${made.body.id}`
   const go = browser()
   assert.equal((await go(path)).status, 200)
-  assert.match((await go(path, { email, country, postal: '10001' })).text, /시험 결제하기/)
+  assert.match((await go(path, { email, country, postal: '10001', region: 'NY' })).text, /시험 결제하기/)
   assert.equal((await go(`${path}/test-pay`, {})).location, `${path}/done`)
   const done = await go(`${path}/done`)
   assert.match(done.text, /라이선스 키/)
@@ -98,6 +99,9 @@ const ledgerSum = async () => (await one(db, 'select coalesce(sum(amount_cents),
 test('a seller applies, is approved by an admin and makes a key', async () => {
   const seller = browser()
   await seller('/signup', { email: 'seller@example.com', password: 'a long password' })
+  assert.match((await seller('/dashboard')).text, /메일을 확인해 주세요/)
+  const mail = (await one(db, `select body from emails where recipient = 'seller@example.com' order by created_at desc`))!.body
+  await seller(mail.match(/\/verify\/verify_[\w-]+/)![0])
   await seller('/dashboard')
   await seller('/dashboard/apply', { name: '가게 <script>', website: 'https://shop.example', description: 'SaaS' })
   assert.match((await seller('/dashboard')).text, /심사 중/)
@@ -315,7 +319,7 @@ test('payments started at once cannot pass the new seller cap', async () => {
   await db.query('update sellers set approved_at = $2 where id = $1', [id, clock])
   const product = await accounts.createProduct(db, id, { name: '큰 것', amountCents: 600_000 })
   const made = await Promise.all([1, 2, 3].map(() => createCheckout(ctx, id, { priceId: product.priceId })))
-  const started = await Promise.allSettled(made.map((c, i) => startPayment(ctx, c.id, { email: `c${i}@example.com`, country: 'US', postal: '10001' })))
+  const started = await Promise.allSettled(made.map((c, i) => startPayment(ctx, c.id, { email: `c${i}@example.com`, country: 'US', postal: '10001', region: 'NY' })))
   assert.equal(started.filter((r) => r.status === 'fulfilled').length, 1)
 })
 
@@ -605,4 +609,85 @@ test('a past due subscription is billed once after a long stop', async () => {
   forward(90)
   for (let i = 0; i < 4; i++) await renewDue(ctx)
   assert.equal((await rows(db, 'select 1 from orders where subscription_id = $1', [order.subscription_id])).length, 2)
+})
+
+async function adminBrowser() {
+  await db.query('update users set totp_last_step = 0')
+  const { totp_secret: key } = (await one(db, `select totp_secret from users where email = 'boss@example.com'`))!
+  const go = browser()
+  await go('/login', { email: 'boss@example.com', password: 'a long password', code: totpCode(key, Math.floor(Date.now() / 30_000)) })
+  await go('/admin')
+  return go
+}
+
+const mailedLink = async (email: string, kind: string) =>
+  (await one(db, `select body from emails where recipient = $1 and body like $2 order by created_at desc limit 1`, [email, `%/${kind}/%`]))!
+    .body.match(new RegExp(`/${kind}/${kind}_[\\w-]+`))![0] as string
+
+test('tax is reported by country, exported and settled once', async () => {
+  clock = new Date('2029-03-10T00:00:00Z')
+  await buy(await product('한국', 1000), 'kr@example.com', 'KR')
+  await buy(await product('독일', 1000), 'de@example.com', 'DE')
+  const de = async () => (await taxReport(db, '2029-03')).find((r) => r.country === 'DE')!
+  assert.deepEqual([(await de()).gross, (await de()).tax], [1190, 190])
+  const go = await adminBrowser()
+  assert.match((await go('/admin/accounting?month=2029-03')).text, /DE/)
+  const file = await go('/admin/accounting/tax.csv?month=2029-03')
+  assert.match(file.text, /2029-03,DE,,11\.90,10\.00,1\.90,0\.00/)
+  assert.match((await go('/admin/accounting/journal.csv?month=2029-03')).text, /tax_payable/)
+  await go('/admin/accounting?month=2029-03')
+  const owedBefore = (await taxOwed(db)).find((r) => r.country === 'DE')!.owed
+  const payment = { country: 'DE', period: '2029-03', amount: '1.90', reference: 'ref-1' }
+  assert.equal((await go('/admin/accounting/payments', payment)).status, 303)
+  assert.equal((await go('/admin/accounting/payments', payment)).status, 409)
+  assert.equal((await taxOwed(db)).find((r) => r.country === 'DE')?.owed ?? 0, owedBefore - 190)
+  assert.equal((await de()).paid, 190)
+  assert.equal(await ledgerSum(), 0)
+  assert.equal((await go('/admin/accounting?month=nonsense')).status, 400)
+})
+
+test('a spreadsheet cannot be handed a formula', () => {
+  assert.equal(csv(['a'], [['=1+1'], [-5]]), "\uFEFFa\r\n'=1+1\r\n-5\r\n")
+})
+
+test('a forgotten password is reset by mail and old sessions end', async () => {
+  const old = browser()
+  await old('/signup', { email: 'forgot@example.com', password: 'a long password' })
+  const go = browser()
+  await go('/forgot', { email: 'forgot@example.com' })
+  const link = await mailedLink('forgot@example.com', 'reset')
+  await go(link, { password: 'another long password' })
+  assert.equal((await go(link, { password: 'third long password' })).status, 410)
+  assert.equal((await old('/dashboard')).location, '/login')
+  assert.equal((await browser()('/login', { email: 'forgot@example.com', password: 'another long password' })).status, 303)
+})
+
+test('a recovery code works once, and an admin can clear a lost second factor', async () => {
+  const user = browser()
+  await user('/signup', { email: 'lostphone@example.com', password: 'a long password' })
+  await user('/dashboard/security')
+  const { id, totp_secret: key } = (await one(db, `select id, totp_secret from users where email = 'lostphone@example.com'`))!
+  const shown = await user('/dashboard/security', { code: totpCode(key, Math.floor(Date.now() / 30_000)) })
+  const [first, second] = [...shown.text.matchAll(/<code>([0-9a-f]{16})<\/code>/g)].map((m) => m[1])
+  const login = (code: string) => browser()('/login', { email: 'lostphone@example.com', password: 'a long password', code })
+  assert.equal((await login(first)).status, 303)
+  assert.equal((await login(first)).status, 401)
+  const go = await adminBrowser()
+  await go('/admin/users?q=lostphone@example.com')
+  assert.equal((await go(`/admin/users/${id}/clear-2fa`, { reason: 'video call' })).status, 303)
+  assert.equal((await user('/dashboard')).location, '/login')
+  assert.equal((await login(second)).status, 303)
+})
+
+test('admin finds an order, sees its ledger and refunds it', async () => {
+  const order = await buy(await product('운영', 1500), 'findme@example.com')
+  const go = await adminBrowser()
+  assert.match((await go('/admin/orders?q=findme@example.com')).text, new RegExp(order.id))
+  const detail = await go(`/admin/orders/${order.id}`)
+  assert.match(detail.text, /fee_revenue/)
+  const key = detail.text.match(/name="key" value="([^"]+)"/)![1]
+  await go(`/admin/orders/${order.id}/refund`, { key })
+  assert.equal((await one(db, 'select status from orders where id = $1', [order.id]))!.status, 'refunded')
+  for (const path of ['/admin/audit', '/admin/failures', `/admin/sellers/${sellerId}`]) assert.equal((await go(path)).status, 200, path)
+  assert.equal((await browser()('/admin/orders')).location, '/login')
 })

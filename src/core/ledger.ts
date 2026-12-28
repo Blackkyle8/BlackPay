@@ -10,9 +10,9 @@ export async function post(tx: Tx, ref: { sellerId: string; orderId?: string; pa
   for (const line of lines) {
     if (line.amount === 0) continue
     await tx.query(
-      `insert into ledger_entries (txn, account, seller_id, amount_cents, available_at, order_id, payout_id, memo)
-       values ($1,$2,$3,$4,$5,$6,$7,$8)`,
-      [txn, line.account, ref.sellerId, line.amount, line.availableAt ?? now, ref.orderId ?? null, ref.payoutId ?? null, ref.memo],
+      `insert into ledger_entries (txn, account, seller_id, amount_cents, available_at, order_id, payout_id, memo, created_at)
+       values ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
+      [txn, line.account, ref.sellerId, line.amount, line.availableAt ?? now, ref.orderId ?? null, ref.payoutId ?? null, ref.memo, now],
     )
   }
 }

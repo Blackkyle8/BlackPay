@@ -29,7 +29,7 @@ export async function openSession(db: Db, userId: string) {
 }
 
 export async function session(db: Db, token: string) {
-  return one(db, `select u.id as user_id, u.email, u.is_admin, u.totp_enabled, s.csrf, x.id as seller_id, x.status as seller_status,
+  return one(db, `select u.id as user_id, u.email, u.is_admin, u.totp_enabled, u.email_verified, s.csrf, x.id as seller_id, x.status as seller_status,
       x.name as seller_name, x.status_reason
     from sessions s join users u on u.id = s.user_id left join sellers x on x.owner_id = u.id
     where s.token_hash = $1 and s.expires_at > now()`, [sha256(token)])

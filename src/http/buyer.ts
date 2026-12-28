@@ -65,7 +65,7 @@ export const buyerRoutes: Route[] = [
 <label for="email">메일</label><input id="email" name="email" type="email" required value="${c.email}">
 <label for="country">나라</label><select id="country" name="country">${COUNTRIES.map(([code, name]) => html`<option value="${code}">${name}</option>`)}</select>
 <label for="postal">우편번호 (미국·캐나다)</label><input id="postal" name="postal" autocomplete="postal-code" maxlength="12">
-<label for="region">주 코드 (캐나다, 예: ON)</label><input id="region" name="region" maxlength="3">
+<label for="region">주 코드 (미국·캐나다, 예: NY, ON)</label><input id="region" name="region" maxlength="3">
 <button>다음: 금액 확인</button></form>`, { test: test(req) }))
   }],
   ['POST', /^\/checkout\/([\w-]+)$/, async (req) => {
@@ -136,6 +136,15 @@ ${test(req) && links.length ? html`<ul>${links.map((l) => html`<li><a href="/por
   }],
   ['POST', /^\/portal\/([\w-]+)\/subscriptions\/([\w-]+)\/card$/, async (req) => saveCard(req, await cardSubscription(req), form(req).setup ?? '')],
   ['GET', /^\/portal\/([\w-]+)\/subscriptions\/([\w-]+)\/card\/done$/, async (req) => saveCard(req, await cardSubscription(req), req.url.searchParams.get('setup_intent') ?? '')],
+  ['GET', /^\/portal\/([\w-]+)\/orders\/([\w-]+)$/, async (req) => {
+    const customer = await portalCustomer(req)
+    const o = await one(req.ctx.db, `select o.*, pr.name, s.name as seller from orders o join prices p on p.id = o.price_id
+      join products pr on pr.id = p.product_id join sellers s on s.id = o.seller_id where o.id::text = $1 and o.customer_id = $2`, [req.params[1], customer.id])
+    if (!o) throw new AppError('not_found', '주문을 찾지 못했어요', 404)
+    return htmlResponse(page('영수증', html`<section><p>판매자 BlackPay · 공급자 ${o.seller}</p><p class="sub">주문 ${o.id} · ${o.created_at.toISOString().slice(0, 10)} · ${customer.email} · ${o.country} ${o.region}</p></section>
+<section><p>${o.name} ${dollars(o.subtotal_cents)}</p><p>세금 ${dollars(o.tax_cents)}</p><p><strong>합계 ${dollars(o.total_cents)}</strong></p>
+${o.refunded_cents ? html`<p>환불 ${dollars(o.refunded_cents)}</p>` : ''}</section><p class="sub">법정 세금계산서가 아니에요.</p>`, { test: test(req) }))
+  }],
   ['GET', /^\/portal\/([\w-]+)$/, async (req) => {
     const customer = await accounts.customerForToken(req.ctx.db, req.params[0])
     if (!customer) throw new AppError('expired_link', '링크가 만료됐어요. 다시 받아 주세요', 410)
@@ -149,7 +158,7 @@ ${s.status === 'expired' ? '' : html`<form method="post" action="/portal/${req.p
 <button>${s.status === 'cancelled' ? '계속 구독하기' : '구독 해지하기'}</button></form>
 <p><a href="/portal/${req.params[0]}/subscriptions/${s.id}/card">카드 바꾸기</a></p>`}</li>`)}</ul>` : html`<p class="sub">구독이 없어요.</p>`}
 <h2>결제 내역</h2><ul>${orders.map((o) => html`<li>${o.created_at.toISOString().slice(0, 10)} · ${dollars(o.total_cents)}
-${o.refunded_cents ? html` · 환불 ${dollars(o.refunded_cents)}` : ''}<p class="sub">라이선스 키 <code>${o.license_key}</code></p></li>`)}</ul>`))
+${o.refunded_cents ? html` · 환불 ${dollars(o.refunded_cents)}` : ''}<p><a href="/portal/${req.params[0]}/orders/${o.id}">영수증 보기</a></p><p class="sub">라이선스 키 <code>${o.license_key}</code></p></li>`)}</ul>`))
   }],
   ['POST', /^\/portal\/([\w-]+)\/subscriptions\/([\w-]+)\/(cancel|resume)$/, async (req) => {
     const customer = await accounts.customerForToken(req.ctx.db, req.params[0])

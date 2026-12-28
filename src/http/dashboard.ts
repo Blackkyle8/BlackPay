@@ -1,57 +1,25 @@
 import * as accounts from '../core/accounts.ts'
 import { balance } from '../core/ledger.ts'
+import { changePassword, checkSecondFactor, newRecoveryCodes, sendVerification } from '../core/recovery.ts'
 import { queueMail } from '../core/mail.ts'
 import { decidePayout } from '../core/payouts.ts'
-import { reconcile } from '../core/reconcile.ts'
 import { checkTotp, newTotpSecret, open, seal } from '../core/security.ts'
 import { refund } from '../core/refunds.ts'
 import { setCancelled } from '../core/subscriptions.ts'
 import { one, rows } from '../db.ts'
 import { AppError, dollars, secret, sha256 } from '../util.ts'
 import { html, Html, page } from './html.ts'
-import { form, htmlResponse, limit, redirect, type Request, type Response, type Route } from './kit.ts'
+import { form, htmlResponse, limit, redirect, type Request, type Route } from './kit.ts'
+import { action, csrf, day, seller, signedIn, view, type Me } from './shared.ts'
 
 const cookie = (req: Request, token: string, age: number) =>
   `session=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${age}${req.config.publicUrl.startsWith('https') ? '; Secure' : ''}`
-const day = (d: Date) => d.toISOString().slice(0, 10)
-
-type Me = Record<string, any>
-type Handler = (req: Request, me: Me, input: Record<string, string>) => Promise<Response>
-
-/** Signed-in pages. A POST must carry the session's CSRF token. */
-const signedIn = (run: Handler) => async (req: Request) => {
-  const me = await accounts.session(req.ctx.db, req.cookies.session ?? '')
-  if (!me) return redirect('/login')
-  const input = req.method === 'POST' ? form(req) : {}
-  if (req.method === 'POST' && input.csrf !== me.csrf) throw new AppError('csrf', '화면을 새로 고친 뒤 다시 해 주세요', 403)
-  return run(req, me, input)
-}
-const seller = (run: Handler) => signedIn(async (req, me, input) =>
-  me.seller_status === 'approved' ? run(req, me, input) : redirect('/dashboard'))
-const admin = (run: Handler) => signedIn(async (req, me, input) => {
-  if (!me.is_admin) throw new AppError('not_found', '없는 주소예요', 404)
-  if (!me.totp_enabled) return redirect('/dashboard/security')
-  return run(req, me, input)
-})
-
-const csrf = (me: Me) => html`<input type="hidden" name="csrf" value="${me.csrf}">`
-const action = (me: Me, to: string, label: string, extra: Html | string = '') =>
-  html`<form method="post" action="${to}">${csrf(me)}${extra}<button>${label}</button></form>`
-
-function view(req: Request, me: Me, title: string, body: Html) {
-  const links = me.seller_status === 'approved'
-    ? [['/dashboard', '홈'], ['/dashboard/security', '보안'], ['/dashboard/products', '상품'], ['/dashboard/orders', '주문'], ['/dashboard/subscriptions', '구독'], ['/dashboard/payouts', '정산'], ['/dashboard/developers', '개발']]
-    : [['/dashboard', '홈'], ['/dashboard/security', '보안']]
-  if (me.is_admin) links.push(['/admin', '운영'])
-  const nav = html`<nav>${links.map(([to, label]) => html`<a href="${to}">${label}</a>`)}${action(me, '/logout', '로그아웃')}</nav>`
-  return htmlResponse(page(title, body, { nav, test: req.ctx.provider.name === 'fake' }))
-}
 
 const credentials = (title: string, to: string, other: Html) => page(title, html`<form method="post" action="${to}">
 <label for="email">메일</label><input id="email" name="email" type="email" required autocomplete="email">
 <label for="password">비밀번호 (10자 이상)</label><input id="password" name="password" type="password" required minlength="10">
-${to === '/login' ? html`<label for="code">인증 번호 (2차 인증을 켠 경우)</label><input id="code" name="code" inputmode="numeric" autocomplete="one-time-code">` : ''}
-<button>${title}</button></form><p>${other}</p>`)
+${to === '/login' ? html`<label for="code">인증 번호나 복구 코드 (2차 인증을 켠 경우)</label><input id="code" name="code" autocomplete="one-time-code">` : ''}
+<button>${title}</button></form><p>${other}</p>${to === '/login' ? html`<p><a href="/forgot">비밀번호를 잊었어요</a></p>` : ''}`)
 
 export const dashboardRoutes: Route[] = [
   ['GET', /^\/$/, async () => redirect('/dashboard')],
@@ -61,9 +29,11 @@ export const dashboardRoutes: Route[] = [
     limit(`auth:${req.ip}`)
     const { email = '', password = '', code = '' } = form(req)
     limit(`auth-mail:${email.trim().toLowerCase()}`)
-    const userId = await (req.params[0] === 'signup' ? accounts.signUp : accounts.signIn)(req.ctx.db, email, password)
+    const signingUp = req.params[0] === 'signup'
+    const userId = await (signingUp ? accounts.signUp : accounts.signIn)(req.ctx.db, email, password)
+    if (signingUp) await sendVerification(req.ctx.db, userId, req.config.publicUrl)
     const user = (await one(req.ctx.db, 'select totp_enabled from users where id = $1', [userId]))!
-    if (user.totp_enabled) await checkTotp(req.ctx.db, userId, code)
+    if (user.totp_enabled) await checkSecondFactor(req.ctx.db, userId, code)
     return redirect('/dashboard', cookie(req, await accounts.openSession(req.ctx.db, userId), 14 * 86_400))
   }],
   ['POST', /^\/logout$/, signedIn(async (req) => {
@@ -71,6 +41,9 @@ export const dashboardRoutes: Route[] = [
     return redirect('/login', cookie(req, '', 0))
   })],
   ['GET', /^\/dashboard$/, signedIn(async (req, me) => {
+    if (!me.email_verified) {
+      return view(req, me, '메일을 확인해 주세요', html`<p>${me.email}로 보낸 링크를 눌러 주세요.</p>${action(me, '/dashboard/verify', '다시 보내기')}`)
+    }
     if (!me.seller_id || me.seller_status === 'rejected') {
       return view(req, me, '판매자 심사 요청', html`${me.status_reason ? html`<p>거절 사유: ${me.status_reason}</p>` : ''}
 <form method="post" action="/dashboard/apply">${csrf(me)}<label for="name">상호</label><input id="name" name="name" required>
@@ -84,28 +57,34 @@ export const dashboardRoutes: Route[] = [
     return view(req, me, me.seller_name, html`<section><p>지급 가능 <strong>${dollars(b.available)}</strong></p>
 <p>보류 중 ${dollars(b.held)}</p><p>적립금 ${dollars(b.reserve)}</p></section>`)
   })],
+  ['POST', /^\/dashboard\/verify$/, signedIn(async (req, me) => {
+    limit(`verify:${me.user_id}`, 3, 3_600_000)
+    await sendVerification(req.ctx.db, me.user_id, req.config.publicUrl)
+    return redirect('/dashboard')
+  })],
   ['POST', /^\/dashboard\/apply$/, signedIn(async (req, me, input) => {
+    if (!me.email_verified) throw new AppError('unverified', '메일 주소를 먼저 확인해 주세요', 403)
     await accounts.applySeller(req.ctx.db, me.user_id, { name: input.name ?? '', website: input.website ?? '', description: input.description ?? '' })
     return redirect('/dashboard')
   })],
-  ['GET', /^\/dashboard\/security$/, signedIn(async (req, me) => {
-    if (me.totp_enabled) return view(req, me, '보안', html`<p>2차 인증이 켜져 있어요.</p>`)
-    let { totp_secret: key } = (await one(req.ctx.db, 'select totp_secret from users where id = $1', [me.user_id]))!
-    if (!key) {
-      key = newTotpSecret()
-      await req.ctx.db.query('update users set totp_secret = $2 where id = $1', [me.user_id, key])
-    }
-    return view(req, me, '보안', html`<p>인증 앱에 아래 키를 직접 추가한 뒤, 보이는 6자리를 넣어 주세요.</p>
-<section><code>${key}</code></section>
-<p class="sub"><a href="otpauth://totp/BlackPay:${encodeURIComponent(me.email)}?secret=${key}&issuer=BlackPay">이 기기의 인증 앱으로 열기</a></p>
-<form method="post">${csrf(me)}<label for="code">인증 번호</label><input id="code" name="code" inputmode="numeric" required><button>2차 인증 켜기</button></form>`)
-  })],
+  ['GET', /^\/dashboard\/security$/, signedIn(async (req, me) => securityPage(req, me, html``))],
   ['POST', /^\/dashboard\/security$/, signedIn(async (req, me, input) => {
     limit(`totp:${me.user_id}`)
+    if (me.totp_enabled) throw new AppError('exists', '이미 켜져 있어요', 409)
     await checkTotp(req.ctx.db, me.user_id, input.code ?? '')
     await req.ctx.db.query('update users set totp_enabled = true where id = $1', [me.user_id])
     await queueMail(req.ctx.db, me.email, '[BlackPay] 2차 인증이 켜졌어요', '직접 켜지 않았다면 바로 알려 주세요.\n')
-    return redirect('/dashboard/security')
+    return securityPage(req, { ...me, totp_enabled: true }, codesNotice(await newRecoveryCodes(req.ctx.db, me.user_id)))
+  })],
+  ['POST', /^\/dashboard\/security\/codes$/, signedIn(async (req, me, input) => {
+    limit(`totp:${me.user_id}`)
+    await checkTotp(req.ctx.db, me.user_id, input.code ?? '')
+    return securityPage(req, me, codesNotice(await newRecoveryCodes(req.ctx.db, me.user_id)))
+  })],
+  ['POST', /^\/dashboard\/security\/password$/, signedIn(async (req, me, input) => {
+    limit(`password:${me.user_id}`)
+    await changePassword(req.ctx.db, me.user_id, input.current ?? '', input.next ?? '', req.cookies.session)
+    return securityPage(req, me, html`<p role="status">비밀번호를 바꿨어요. 다른 기기는 로그아웃됐어요.</p>`)
   })],
   ['POST', /^\/dashboard\/payouts\/account$/, seller(async (req, me, input) => {
     if (!me.totp_enabled) throw new AppError('totp_required', '정산 계좌를 바꾸려면 2차 인증을 먼저 켜 주세요', 403)
@@ -120,10 +99,6 @@ export const dashboardRoutes: Route[] = [
     await req.ctx.db.query(`insert into audit_log (actor, action, target) values ($1,'payout_account_changed',$2)`, [me.user_id, me.seller_id])
     await queueMail(req.ctx.db, me.email, '[BlackPay] 정산 계좌가 바뀌었어요', '직접 바꾸지 않았다면 바로 알려 주세요. 3일 동안은 새 계좌로 정산하지 않아요.\n')
     return redirect('/dashboard/payouts')
-  })],
-  ['POST', /^\/admin\/reconcile$/, admin(async (req, me) => {
-    const issues = await reconcile(req.ctx)
-    return view(req, me, '대조 결과', issues.length ? html`<ul>${issues.map((i) => html`<li>${i}</li>`)}</ul>` : html`<p>최근 30일 주문과 원장에서 어긋난 것이 없어요.</p>`)
   })],
   ['GET', /^\/dashboard\/products$/, seller(async (req, me) => {
     const products = await accounts.listProducts(req.ctx.db, me.seller_id)
@@ -191,35 +166,6 @@ ${me.totp_enabled ? html`<form method="post" action="/dashboard/payouts/account"
       from webhook_endpoints e where e.id = d.endpoint_id and d.id::text = $1 and e.seller_id = $2`, [req.params[0], me.seller_id])
     return redirect('/dashboard/developers')
   })],
-  ['GET', /^\/admin$/, admin(async (req, me) => {
-    const db = req.ctx.db
-    const sellers = await rows(db, `select s.*, u.email from sellers s join users u on u.id = s.owner_id
-      order by (s.status = 'pending') desc, s.created_at desc limit 100`)
-    const payouts = await rows(db, `select p.*, s.name from payouts p join sellers s on s.id = p.seller_id where p.status = 'pending' order by p.created_at limit 100`)
-    const disputes = await rows(db, `select d.*, s.name from disputes d join orders o on o.id = d.order_id join sellers s on s.id = o.seller_id where d.status = 'open' order by d.created_at limit 100`)
-    const totals = await rows(db, 'select account, sum(amount_cents) as total from ledger_entries group by account order by account')
-    return view(req, me, '운영', html`<h2>판매자</h2><ul>${sellers.map((s) => html`<li><strong>${s.name}</strong> · ${s.status}
-<p class="sub">${s.email} · ${s.website}</p><p>${s.description}</p>
-${action(me, `/admin/sellers/${s.id}`, '승인하기', html`<input type="hidden" name="status" value="approved">`)}
-${action(me, `/admin/sellers/${s.id}`, s.status === 'approved' ? '정지하기' : '거절하기', html`<input type="hidden" name="status" value="${s.status === 'approved' ? 'suspended' : 'rejected'}"><label>사유<input name="reason" required></label>`)}</li>`)}</ul>
-<h2>보낼 정산</h2><ul>${payouts.map((p) => html`<li>${p.name} · ${dollars(p.amount_cents)}
-${p.account_changed ? html`<p><strong>만든 뒤에 계좌가 바뀌었어요. 보내기 전에 판매자에게 확인해 주세요.</strong></p>` : ''}
-<p class="sub">${p.account ? Object.values(JSON.parse(open(p.account, req.config.payoutKey))).join(' · ') : ''}</p>
-${action(me, `/admin/payouts/${p.id}`, '보냄으로 표시하기', html`<input type="hidden" name="result" value="paid"><label>송금 번호<input name="reference" required></label>`)}
-${action(me, `/admin/payouts/${p.id}`, '실패로 표시하기', html`<input type="hidden" name="result" value="failed"><label>사유<input name="reference" required></label>`)}</li>`)}</ul>
-<h2>열린 분쟁</h2><ul>${disputes.map((d) => html`<li>${d.name} · ${dollars(d.amount_cents)} · <code>${d.id}</code></li>`)}</ul>
-${action(me, '/admin/reconcile', '결제사와 대조하기')}
-<h2>원장 합계</h2><ul>${totals.map((t) => html`<li>${t.account} ${dollars(t.total)}</li>`)}</ul>`)
-  })],
-  ['POST', /^\/admin\/sellers\/([\w-]+)$/, admin(async (req, me, input) => {
-    if (!['approved', 'rejected', 'suspended'].includes(input.status)) throw new AppError('bad_status', '상태를 확인해 주세요')
-    await accounts.reviewSeller(req.ctx.db, req.params[0], input.status as 'approved', input.reason ?? '', me.user_id)
-    return redirect('/admin')
-  })],
-  ['POST', /^\/admin\/payouts\/([\w-]+)$/, admin(async (req, me, input) => {
-    await decidePayout(req.ctx, req.params[0], input.result === 'paid', input.reference ?? '', me.user_id)
-    return redirect('/admin')
-  })],
 ]
 
 async function developers(req: Request, me: Me, notice: Html) {
@@ -233,4 +179,26 @@ ${action(me, '/dashboard/developers/key', 'API 키 만들기', html`<label>이�
 <h2>웹훅</h2><p class="sub">${endpoint?.urls ?? '등록한 주소가 없어요.'}</p>
 ${action(me, '/dashboard/developers/webhook', '웹훅 추가하기', html`<label>https 주소<input name="url" type="url" required></label>`)}
 <h2>전송 기록</h2><ul>${deliveries.map((d) => html`<li>${d.event} · ${d.delivered_at ? '전달됨' : `응답 ${d.last_status ?? '대기'}`}${action(me, `/dashboard/developers/delivery/${d.id}`, '다시 보내기')}</li>`)}</ul>`)
+}
+
+const codesNotice = (codes: string[]) => html`<section><p><strong>복구 코드예요. 지금 한 번만 보여 드려요.</strong></p>
+<p class="sub">인증 앱을 잃어버리면 하나씩 한 번만 쓸 수 있어요. 안전한 곳에 적어 두세요.</p>${codes.map((c) => html`<p><code>${c}</code></p>`)}</section>`
+
+async function securityPage(req: Request, me: Me, notice: Html) {
+  const password = html`<h2>비밀번호 바꾸기</h2><form method="post" action="/dashboard/security/password">${csrf(me)}
+<label for="current">지금 비밀번호</label><input id="current" name="current" type="password" required autocomplete="current-password">
+<label for="next">새 비밀번호 (10자 이상)</label><input id="next" name="next" type="password" required minlength="10" autocomplete="new-password"><button>바꾸기</button></form>`
+  if (me.totp_enabled) {
+    return view(req, me, '보안', html`${notice}<p>2차 인증이 켜져 있어요.</p>
+<form method="post" action="/dashboard/security/codes">${csrf(me)}<label for="code">인증 번호</label><input id="code" name="code" inputmode="numeric" required><button>복구 코드 새로 받기</button></form>${password}`)
+  }
+  let { totp_secret: key } = (await one(req.ctx.db, 'select totp_secret from users where id = $1', [me.user_id]))!
+  if (!key) {
+    key = newTotpSecret()
+    await req.ctx.db.query('update users set totp_secret = $2 where id = $1', [me.user_id, key])
+  }
+  return view(req, me, '보안', html`${notice}<p>인증 앱에 아래 키를 직접 추가한 뒤, 보이는 6자리를 넣어 주세요.</p>
+<section><code>${key}</code></section>
+<p class="sub"><a href="otpauth://totp/BlackPay:${encodeURIComponent(me.email)}?secret=${key}&issuer=BlackPay">이 기기의 인증 앱으로 열기</a></p>
+<form method="post">${csrf(me)}<label for="code">인증 번호</label><input id="code" name="code" inputmode="numeric" required><button>2차 인증 켜기</button></form>${password}`)
 }
