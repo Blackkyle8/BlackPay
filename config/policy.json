@@ -1,0 +1,8 @@
+{
+  "currency": "USD",
+  "price": { "percent": 7.0, "fixedCents": 50 },
+  "disputeFeeCents": 1500,
+  "newSeller": { "periodDays": 90, "holdDays": 30, "reservePercent": 10, "reserveDays": 180, "monthlyCapCents": 1000000 },
+  "seller": { "holdDays": 13, "reservePercent": 0 },
+  "payout": { "daysOfMonth": [14, 28], "minimumCents": 5000 }
+}
