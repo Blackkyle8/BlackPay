@@ -73,10 +73,18 @@ function browser() {
   return go
 }
 
+/** The code one step back, so the current one is still unused. The server refuses it once the
+ *  next 30 second step begins, so near the end of a step this waits for the new one. */
+async function previousCode(key: string) {
+  const left = 30_000 - (Date.now() % 30_000)
+  if (left < 3_000) await new Promise((done) => setTimeout(done, left))
+  return totpCode(key, Math.floor(Date.now() / 30_000) - 1)
+}
+
 async function enable2fa(go: ReturnType<typeof browser>, email: string) {
   await db.query('update users set email_verified = true where email = $1', [email])
   const key = (await go('/dashboard/security')).text.match(/<code>([A-Z2-7]{32})<\/code>/)![1]
-  await go('/dashboard/security', { password: 'a long password', code: totpCode(key, Math.floor(Date.now() / 30_000) - 1) })
+  await go('/dashboard/security', { password: 'a long password', code: await previousCode(key) })
   const { id } = (await one(db, 'select id from users where email = $1', [email]))!
   return { key, id }
 }
@@ -551,7 +559,7 @@ test('a changed bank account marks a waiting payout instead of returning its mon
   const { totp_secret: key } = (await one(db, `select totp_secret from users where email = 'seller@example.com'`))!
   const code = () => totpCode(key, Math.floor(Date.now() / 30_000))
   const seller = browser()
-  await seller('/login', { email: 'seller@example.com', password: 'a long password', code: totpCode(key, Math.floor(Date.now() / 30_000) - 1) })
+  await seller('/login', { email: 'seller@example.com', password: 'a long password', code: await previousCode(key) })
   await seller('/dashboard/payouts')
   assert.equal((await seller('/dashboard/payouts/account', { holder: 'Lee', bank: 'B', number: '999', code: code() })).status, 303)
   assert.deepEqual(await one(db, 'select status, account_changed from payouts where id = $1', [payout.id]), { status: 'pending', account_changed: true })
